@@ -1,4 +1,4 @@
-# Design Factory 0.2.0 | synthetic CAD and scene framework
+# Design Factory 0.3.0 | synthetic CAD and scene framework
 
 Run two explicit native tools from an agent-neutral Python CLI. FreeCAD produces an editable five-part table, STEP, a millimetre mesh, BOM, dimensioned SVG and provisional concept preview. Blender turns the verified mesh into an editable scene, CPU-rendered PNG and camera/light settings. It does not replace authoritative CAD. All included samples are synthetic and non-load-rated. Not for fabrication, structural evaluation, public uploads of personal files or untrusted CAD/scripts.
 
@@ -42,6 +42,33 @@ See `docs/B01_CONTRACT.md` and `examples/stock-cabinet.json`. The qualification
 driver creates exact task and approval hashes and captures independently
 verified native results. Do not use test fault hooks outside disposable synthetic CI.
 The modern workflow supports unprivileged synthetic pull-request qualification. See docs/PR-CI-PROPOSAL.md for its trust boundary.
+
+## B-02 stock assembly visualization
+
+`blender.render-stock-assembly` is a distinct schema-v2 route from stock CAD
+and legacy table rendering. It takes an approved B-01 concept and success
+manifest, plus their per-part mesh and metadata files. Provide independently
+approved concept and CAD manifest hashes. FreeCAD source and STEP remain
+authoritative upstream; Blender does not load or reopen them. The command
+produces separate assembled/exploded editable scenes, their PNGs and settings.
+The exploded figure illustrates part separation, not a physically valid
+assembly path, structural result, fabrication instruction, or guarantee that
+a very thin part is visually distinguishable at this resolution.
+
+On a disposable Linux x64 runner with the pinned native tools, try the
+standalone synthetic example (the workflow lists the upstream application
+downloads and exact byte hashes):
+
+    python3 -B ci/qualify_stock_scene.py /absolute/fresh-b02-evidence --freecad-python /absolute/freecad-python --freecad-lib /absolute/lib --blender /absolute/blender
+
+The driver demonstrates constructing and running both v2 tasks through the CLI
+and retaining approvals, results and independent native evidence. Rendering
+already verified stock inputs does not require a FreeCAD runtime. No personal
+models, external assets, custom scripts or new Python dependencies. See
+`docs/B02_CONTRACT.md`. B-02 passed bounded independent engineering review and hosted synthetic
+qualification. Fixed 480x360 previews may not distinguish extremely thin
+parts; editable geometry is independently verified. No physical or local-host
+acceptance is implied.
 
 ## License
 

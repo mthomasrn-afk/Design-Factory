@@ -28,6 +28,8 @@ from .joinery_scene import (OP as JOINERY_SCENE_OP, OUTPUTS as JOINERY_SCENE_OUT
                             INPUT_LIMITS as JOINERY_SCENE_INPUTS, validate_task as validate_joinery_scene_task)
 from .joinery_scene_adapter import adapt as joinery_scene_adapt
 
+from . import practical_wire as practical
+
 HERE=Path(__file__).resolve().parent
 MEDIA={"assembled-scene":"application/x-blender","exploded-scene":"application/x-blender",
        "assembled-render":"image/png","exploded-render":"image/png","native-cad":"application/x-freecad","step":"model/step","mesh":"application/json",
@@ -38,6 +40,10 @@ UNITS={"assembled-scene":"m","exploded-scene":"m","native-cad":"mm","step":"mm",
        "parts-mesh":"mm","parts":"mm","cutlist":"mm"}
 
 for role,(_,media,unit) in JOINERY_ROLES.items():
+    MEDIA.setdefault(role,media)
+    UNITS.setdefault(role,unit)
+
+for role,(_,media,unit) in practical.V5_ROLES.items():
     MEDIA.setdefault(role,media)
     UNITS.setdefault(role,unit)
 
@@ -231,6 +237,17 @@ def build(a,result):
     raw=json_load(task_path,65536)
     declared_version=raw.get("schema_version") if type(raw) is dict else None
     operation=raw.get("operation") if type(raw) is dict else None
+    new_practical=type(declared_version) is int and declared_version in practical.OPS
+    if new_practical:
+        if operation!=practical.OPS[declared_version]:
+            if operation in (*REGISTRY,STOCK_OP,STOCK_SCENE_OP,JOINERY_OP,JOINERY_SCENE_OP,*practical.OPS.values()):
+                raise JobError("invalid_input","INVALID_SCHEMA")
+            raise JobError("unsupported","UNKNOWN_OPERATION")
+        bind_task=sha(task_path,65536)
+        require(json_load(task_path,65536)==raw and sha(task_path,65536)==bind_task,"TASK_MUTATED")
+        result.update(schema_version=declared_version,operation=operation,task_sha256=bind_task[0])
+    elif operation in practical.OPS.values():
+        raise JobError("invalid_input","INVALID_SCHEMA")
     joinery=type(declared_version) is int and declared_version==3
     joinery_visual=type(declared_version) is int and declared_version==4
     if joinery_visual:
@@ -254,7 +271,8 @@ def build(a,result):
         raise JobError("invalid_input","INVALID_SCHEMA")
     is_stock=type(raw) is dict and type(raw.get("schema_version")) is int and raw["schema_version"]==2
     is_visual=is_stock and raw.get("operation")==STOCK_SCENE_OP
-    task=(validate_joinery_scene_task(raw,a.task) if joinery_visual else
+    task=(practical.task(raw,declared_version,a.task) if new_practical else
+          validate_joinery_scene_task(raw,a.task) if joinery_visual else
           (validate_joinery_task if joinery else validate_stock_scene_task if is_visual else
            (validate_task_v2 if is_stock else validate_task))(raw))
     if is_stock:
@@ -275,10 +293,11 @@ def build(a,result):
         for row in task["inputs"]:
             original=local_artifact(input_root,row["path"])
             role=row["role"]
-            limit=(JOINERY_SCENE_INPUTS[role] if joinery_visual else
+            limit=(practical.INPUTS[declared_version][role] if new_practical else
+                   JOINERY_SCENE_INPUTS[role] if joinery_visual else
                    65536 if joinery else STOCK_SCENE_INPUTS[role] if is_visual else 4<<20)
             b=bounded(original,limit)
-            if joinery_visual:
+            if joinery_visual or new_practical:
                 require(bool(b),"ARTIFACT_SIZE")
             d=hashlib.sha256(b).hexdigest()
             require(d==row["sha256"],"INPUT_HASH_MISMATCH")
@@ -287,13 +306,22 @@ def build(a,result):
                 f.write(b)
             staged[row["role"]]=p
             result["inputs"].append(dict(row,size=len(b)))
-            if joinery_visual:
+            if joinery_visual or new_practical:
                 originals[role]=original
                 source_ids[role]=(d,len(b))
-        concept=None if joinery_visual else json_load(staged["concept"],65536)
+        concept=None if joinery_visual or new_practical else json_load(staged["concept"],65536)
         require(hashlib.sha256(staged["concept"].read_bytes()).hexdigest()==a.approved_concept,
                 "UNAPPROVED_CONCEPT")
-        if joinery_visual:
+        if new_practical:
+            def check_practical_sources():
+                if sha(task_path,65536)!=bind_task or any(
+                        sha(path,practical.INPUTS[declared_version][r])!=source_ids[r] for r,path in originals.items()):
+                    raise JobError("failed","WORKER_MUTATED_INPUT")
+            assets,version,checks,metrics=practical.adapt(a,work,staged,generated,task["limits"],result["processes"],
+                version=declared_version,here=HERE,configure=configured_path,execute=execute,identity=identity,
+                source_check=check_practical_sources,source_ids=source_ids)
+            check_practical_sources()
+        elif joinery_visual:
             def check_source():
                 if sha(task_path,65536)!=bind_task or any(
                         sha(path,JOINERY_SCENE_INPUTS[role])!=source_ids[role] for role,path in originals.items()):
@@ -339,7 +367,7 @@ def build(a,result):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version",action="version",version="design-factory 0.5.0")
+    parser.add_argument("--version",action="version",version="design-factory 0.6.0")
     p=parser.add_subparsers(dest="cmd",required=True)
     p.add_parser("capabilities")
     r=p.add_parser("run")
@@ -349,7 +377,8 @@ def main():
         r.add_argument("--"+name)
     a=parser.parse_args()
     if a.cmd=="capabilities":
-        print(json.dumps({**REGISTRY,STOCK_OP:STOCK.assets,STOCK_SCENE_OP:STOCK_SCENE.assets,JOINERY_OP:{r:x[0] for r,x in JOINERY_ROLES.items()},JOINERY_SCENE_OP:JOINERY_SCENE_OUTPUTS},sort_keys=True))
+        print(json.dumps({**REGISTRY,STOCK_OP:STOCK.assets,STOCK_SCENE_OP:STOCK_SCENE.assets,JOINERY_OP:{r:x[0] for r,x in JOINERY_ROLES.items()},JOINERY_SCENE_OP:JOINERY_SCENE_OUTPUTS,**{
+            op:{r:row[0] for r,row in practical.ROLES[v].items()} for v,op in practical.OPS.items()}},sort_keys=True))
         return 0
     result={"schema_version":1,"task_id":None,"operation":None,"status":"failed","code":"UNPROVEN",
             "inputs":[],"artifacts":[],"processes":[]}

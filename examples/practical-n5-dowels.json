@@ -1,0 +1,166 @@
+{
+  "coordinate_frame": "right-handed z-up",
+  "joints": [
+    {
+      "first_feature_id": "dowel-1",
+      "first_id": "first",
+      "joint_id": "dowel-1",
+      "kind": "dowel_fit",
+      "pin_id": "dowel-1",
+      "radial_clearance_um": [
+        100,
+        100
+      ],
+      "second_feature_id": "dowel-1",
+      "second_id": "second",
+      "tip_clearance_um": [
+        200,
+        200
+      ]
+    },
+    {
+      "first_feature_id": "dowel-2",
+      "first_id": "first",
+      "joint_id": "dowel-2",
+      "kind": "dowel_fit",
+      "pin_id": "dowel-2",
+      "radial_clearance_um": [
+        100,
+        100
+      ],
+      "second_feature_id": "dowel-2",
+      "second_id": "second",
+      "tip_clearance_um": [
+        200,
+        200
+      ]
+    }
+  ],
+  "label": "Synthetic paired wooden dowels",
+  "parts": [
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "center_um": [
+            20000,
+            9000
+          ],
+          "depth_um": 12000,
+          "diameter_um": 8200,
+          "face": "l_max",
+          "feature_id": "dowel-1",
+          "kind": "blind_hole",
+          "tool_id": "drill-8200"
+        },
+        {
+          "center_um": [
+            40000,
+            9000
+          ],
+          "depth_um": 12000,
+          "diameter_um": 8200,
+          "face": "l_max",
+          "feature_id": "dowel-2",
+          "kind": "blind_hole",
+          "tool_id": "drill-8200"
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "first",
+      "position_um": [
+        0,
+        0,
+        0
+      ],
+      "stock_length_um": 100000,
+      "stock_thickness_um": 18000,
+      "stock_width_um": 60000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "center_um": [
+            20000,
+            9000
+          ],
+          "depth_um": 12000,
+          "diameter_um": 8200,
+          "face": "l_min",
+          "feature_id": "dowel-1",
+          "kind": "blind_hole",
+          "tool_id": "drill-8200"
+        },
+        {
+          "center_um": [
+            40000,
+            9000
+          ],
+          "depth_um": 12000,
+          "diameter_um": 8200,
+          "face": "l_min",
+          "feature_id": "dowel-2",
+          "kind": "blind_hole",
+          "tool_id": "drill-8200"
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "second",
+      "position_um": [
+        100000,
+        0,
+        0
+      ],
+      "stock_length_um": 100000,
+      "stock_thickness_um": 18000,
+      "stock_width_um": 60000
+    }
+  ],
+  "pins": [
+    {
+      "axis": "x",
+      "diameter_um": 8000,
+      "length_um": 23600,
+      "material_id": "beech",
+      "pin_id": "dowel-1",
+      "start_center_um": [
+        88200,
+        20000,
+        9000
+      ]
+    },
+    {
+      "axis": "x",
+      "diameter_um": 8000,
+      "length_um": 23600,
+      "material_id": "beech",
+      "pin_id": "dowel-2",
+      "start_center_um": [
+        88200,
+        40000,
+        9000
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "tools": [
+    {
+      "diameter_um": 8200,
+      "kind": "drill_bit",
+      "max_depth_um": 30000,
+      "tool_id": "drill-8200"
+    }
+  ],
+  "unit": "um"
+}

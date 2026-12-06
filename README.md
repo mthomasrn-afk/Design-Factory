@@ -1,4 +1,4 @@
-# Design Factory 0.5.0 candidate | synthetic CAD and scene framework
+# Design Factory 0.6.0 candidate | synthetic CAD and scene framework
 
 Run two explicit native tools from an agent-neutral Python CLI. FreeCAD produces an editable five-part table, STEP, a millimetre mesh, BOM, dimensioned SVG and provisional concept preview. Blender turns the verified mesh into an editable scene, CPU-rendered PNG and camera/light settings. It does not replace authoritative CAD. All included samples are synthetic and non-load-rated. Not for fabrication, structural evaluation, public uploads of personal files or untrusted CAD/scripts.
 
@@ -135,3 +135,13 @@ and consult the upstream drawings and machining schedule for dimensions.
 See [the v4 contract and synthetic cabinet walkthrough](docs/B03V_CONTRACT.md).
 No arbitrary meshes, mechanical machining, or Blender-to-CAD feedback; the
 existing v1–v3 operations and contracts remain available without migration.
+
+## B-03-J: practical woodworking joinery
+
+The v5 FreeCAD and v6 Blender routes add round blind/through holes and
+patterns, stepped counterbores and 90° countersinks, square mortise/straight
+tenon, perpendicular half-laps and explicit wooden dowel pairs. They model
+nominal woodworking geometry; source CAD remains dimensional authority.
+See [the practical joinery contract and reproducible fixtures](docs/B03J_CONTRACT.md).
+No mechanical features, angled cuts, dovetails, arbitrary profiles, CAM,
+engineering fit guarantees or changes to the accepted v1–v4 routes.

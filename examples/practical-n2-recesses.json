@@ -1,0 +1,116 @@
+{
+  "coordinate_frame": "right-handed z-up",
+  "joints": [],
+  "label": "Synthetic stepped recesses",
+  "parts": [
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "center_um": [
+            40000,
+            40000
+          ],
+          "face": "t_max",
+          "feature_id": "bore-through",
+          "kind": "counterbore",
+          "mouth_diameter_um": 8000,
+          "pilot_diameter_um": 4000,
+          "recess_depth_um": 4000,
+          "recess_tool_id": "bore",
+          "termination": "through",
+          "tool_id": "drill-4000"
+        },
+        {
+          "center_um": [
+            100000,
+            40000
+          ],
+          "face": "t_max",
+          "feature_id": "sink-through",
+          "included_angle_deg": 90,
+          "kind": "countersink",
+          "mouth_diameter_um": 8000,
+          "pilot_diameter_um": 4000,
+          "recess_tool_id": "sink",
+          "termination": "through",
+          "tool_id": "drill-4000"
+        },
+        {
+          "center_um": [
+            160000,
+            40000
+          ],
+          "depth_um": 10000,
+          "face": "t_min",
+          "feature_id": "bore-blind",
+          "kind": "counterbore",
+          "mouth_diameter_um": 8000,
+          "pilot_diameter_um": 4000,
+          "recess_depth_um": 3000,
+          "recess_tool_id": "bore",
+          "termination": "blind",
+          "tool_id": "drill-4000"
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "panel",
+      "position_um": [
+        0,
+        0,
+        0
+      ],
+      "stock_length_um": 240000,
+      "stock_thickness_um": 18000,
+      "stock_width_um": 120000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "companion",
+      "position_um": [
+        260000,
+        0,
+        0
+      ],
+      "stock_length_um": 60000,
+      "stock_thickness_um": 18000,
+      "stock_width_um": 40000
+    }
+  ],
+  "pins": [],
+  "schema_version": 1,
+  "tools": [
+    {
+      "diameter_um": 4000,
+      "kind": "drill_bit",
+      "max_depth_um": 30000,
+      "tool_id": "drill-4000"
+    },
+    {
+      "diameter_um": 8000,
+      "kind": "counterbore_bit",
+      "max_depth_um": 8000,
+      "tool_id": "bore"
+    },
+    {
+      "included_angle_deg": 90,
+      "kind": "countersink_bit",
+      "max_depth_um": 8000,
+      "max_diameter_um": 9000,
+      "tool_id": "sink"
+    }
+  ],
+  "unit": "um"
+}

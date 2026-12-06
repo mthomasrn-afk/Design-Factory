@@ -20,6 +20,10 @@ from .stock_oracle import verify_exchange
 from .stock_scene import (DESCRIPTOR as STOCK_SCENE, OP as STOCK_SCENE_OP, INPUT_LIMITS as STOCK_SCENE_INPUTS,
                           validate_task as validate_stock_scene_task, lineage as stock_lineage)
 
+from .joinery_contract import OP as JOINERY_OP, ROLES as JOINERY_ROLES, validate as validate_joinery, validate_task as validate_joinery_task
+from .joinery_oracle import evaluate as joinery_evaluate, preflight as joinery_preflight
+from .joinery_adapter import adapt as joinery_adapt
+
 HERE=Path(__file__).resolve().parent
 MEDIA={"assembled-scene":"application/x-blender","exploded-scene":"application/x-blender",
        "assembled-render":"image/png","exploded-render":"image/png","native-cad":"application/x-freecad","step":"model/step","mesh":"application/json",
@@ -28,6 +32,10 @@ MEDIA={"assembled-scene":"application/x-blender","exploded-scene":"application/x
        "native-scene":"application/x-blender","render":"image/png","scene-settings":"application/json"}
 UNITS={"assembled-scene":"m","exploded-scene":"m","native-cad":"mm","step":"mm","mesh":"mm","drawing":"mm","bom":"mm","native-scene":"m","scene-settings":"m",
        "parts-mesh":"mm","parts":"mm","cutlist":"mm"}
+
+for role,(_,media,unit) in JOINERY_ROLES.items():
+    MEDIA.setdefault(role,media)
+    UNITS.setdefault(role,unit)
 
 def execute(argv,work,limits,records,*,scratch_mib=0):
     info=run(argv,work,limits,scratch_mib=scratch_mib)
@@ -215,10 +223,23 @@ def build(a,result):
     require(input_root!=output_root and input_root not in output_root.parents and output_root not in input_root.parents,
             "OVERLAPPING_ROOTS")
     require(Path(a.task).name==a.task,"INVALID_TASK_PATH")
-    raw=json_load(local_artifact(input_root,a.task),65536)
+    task_path=local_artifact(input_root,a.task)
+    raw=json_load(task_path,65536)
+    declared_version=raw.get("schema_version") if type(raw) is dict else None
+    operation=raw.get("operation") if type(raw) is dict else None
+    joinery=type(declared_version) is int and declared_version==3
+    if joinery:
+        if operation in (*REGISTRY,STOCK_OP,STOCK_SCENE_OP):
+            raise JobError("invalid_input","INVALID_SCHEMA")
+        if operation==JOINERY_OP:
+            bind_task=sha(task_path,65536)
+            require(json_load(task_path,65536)==raw and sha(task_path,65536)==bind_task,"TASK_MUTATED")
+            result.update(schema_version=3,operation=JOINERY_OP,task_sha256=bind_task[0])
+    elif operation==JOINERY_OP:
+        raise JobError("invalid_input","INVALID_SCHEMA")
     is_stock=type(raw) is dict and type(raw.get("schema_version")) is int and raw["schema_version"]==2
     is_visual=is_stock and raw.get("operation")==STOCK_SCENE_OP
-    task=(validate_stock_scene_task if is_visual else (validate_task_v2 if is_stock else validate_task))(raw)
+    task=(validate_joinery_task if joinery else validate_stock_scene_task if is_visual else (validate_task_v2 if is_stock else validate_task))(raw)
     if is_stock:
         result["schema_version"]=2
     result["task_id"]=task["task_id"]
@@ -234,7 +255,7 @@ def build(a,result):
         staged={}
         for row in task["inputs"]:
             original=local_artifact(input_root,row["path"])
-            b=bounded(original,STOCK_SCENE_INPUTS[row["role"]] if is_visual else 4<<20)
+            b=bounded(original,65536 if joinery else (STOCK_SCENE_INPUTS[row["role"]] if is_visual else 4<<20))
             d=hashlib.sha256(b).hexdigest()
             require(d==row["sha256"],"INPUT_HASH_MISMATCH")
             p=work/("input-"+row["role"]+".json")
@@ -245,9 +266,18 @@ def build(a,result):
         concept=json_load(staged["concept"],65536)
         require(hashlib.sha256(staged["concept"].read_bytes()).hexdigest()==a.approved_concept,
                 "UNAPPROVED_CONCEPT")
-        spec=(STOCK.concept_validator if is_stock else validate_concept)(concept)
-        adapt=stock_scene if is_visual else (stock_cad if is_stock else (cad if task["operation"]=="freecad.build-table" else scene))
-        assets,version,checks,metrics=adapt(a,work,staged,generated,spec,task["limits"],result["processes"])
+        if joinery:
+            spec=validate_joinery(concept)
+            oracle=joinery_evaluate(spec)
+            expected=joinery_preflight(oracle,a.approved_concept)
+            assets,version,checks,metrics=joinery_adapt(a,work,staged,generated,oracle,expected,task["limits"],
+                result["processes"],here=HERE,configure=configured_path,execute=execute,identity=identity)
+            if sha(task_path,65536)!=bind_task or sha(original,65536)!=(row["sha256"],len(b)):
+                raise JobError("failed","WORKER_MUTATED_INPUT")
+        else:
+            spec=(STOCK.concept_validator if is_stock else validate_concept)(concept)
+            adapt=stock_scene if is_visual else (stock_cad if is_stock else (cad if task["operation"]=="freecad.build-table" else scene))
+            assets,version,checks,metrics=adapt(a,work,staged,generated,spec,task["limits"],result["processes"])
         if {p.name for p in generated.iterdir()}!={p.name for p in assets.values()}:
             raise JobError("failed","UNEXPECTED_ARTIFACT")
         manifest=identity(assets,task["limits"]["artifact_mib"]<<20)
@@ -272,7 +302,7 @@ def build(a,result):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version",action="version",version="design-factory 0.3.0")
+    parser.add_argument("--version",action="version",version="design-factory 0.4.0")
     p=parser.add_subparsers(dest="cmd",required=True)
     p.add_parser("capabilities")
     r=p.add_parser("run")
@@ -282,7 +312,7 @@ def main():
         r.add_argument("--"+name)
     a=parser.parse_args()
     if a.cmd=="capabilities":
-        print(json.dumps({**REGISTRY,STOCK_OP:STOCK.assets,STOCK_SCENE_OP:STOCK_SCENE.assets},sort_keys=True))
+        print(json.dumps({**REGISTRY,STOCK_OP:STOCK.assets,STOCK_SCENE_OP:STOCK_SCENE.assets,JOINERY_OP:{r:x[0] for r,x in JOINERY_ROLES.items()}},sort_keys=True))
         return 0
     result={"schema_version":1,"task_id":None,"operation":None,"status":"failed","code":"UNPROVEN",
             "inputs":[],"artifacts":[],"processes":[]}

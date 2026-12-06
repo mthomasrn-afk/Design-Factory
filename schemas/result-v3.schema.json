@@ -1,0 +1,1483 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 3
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+        },
+        "operation": {
+          "const": "freecad.build-joinery-assembly"
+        },
+        "task_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "const": "concept"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65536
+              }
+            },
+            "required": [
+              "role",
+              "path",
+              "sha256",
+              "size"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "processes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "exit": {
+                "type": "integer"
+              },
+              "timed_out": {
+                "type": "boolean"
+              },
+              "seconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "peak_rss_kib": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "log": {
+                "type": "string"
+              },
+              "log_at_limit": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "exit",
+              "timed_out",
+              "seconds",
+              "peak_rss_kib",
+              "log",
+              "log_at_limit"
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "status": {
+          "const": "success"
+        },
+        "code": {
+          "const": "OK"
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "native-cad"
+                  },
+                  "path": {
+                    "const": "assembly.FCStd"
+                  },
+                  "media_type": {
+                    "const": "application/x-freecad"
+                  },
+                  "unit": {
+                    "const": "mm"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "step"
+                  },
+                  "path": {
+                    "const": "assembly.step"
+                  },
+                  "media_type": {
+                    "const": "model/step"
+                  },
+                  "unit": {
+                    "const": "mm"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "joinery-parts"
+                  },
+                  "path": {
+                    "const": "joinery-parts.json"
+                  },
+                  "media_type": {
+                    "const": "application/json"
+                  },
+                  "unit": {
+                    "const": "um"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "joinery-mesh"
+                  },
+                  "path": {
+                    "const": "joinery-mesh.json"
+                  },
+                  "media_type": {
+                    "const": "application/json"
+                  },
+                  "unit": {
+                    "const": "um"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "joint-fit"
+                  },
+                  "path": {
+                    "const": "joint-fit.json"
+                  },
+                  "media_type": {
+                    "const": "application/json"
+                  },
+                  "unit": {
+                    "const": "um"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "bom"
+                  },
+                  "path": {
+                    "const": "bom.csv"
+                  },
+                  "media_type": {
+                    "const": "text/csv"
+                  },
+                  "unit": {
+                    "const": "mm"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "cutlist"
+                  },
+                  "path": {
+                    "const": "cutlist.csv"
+                  },
+                  "media_type": {
+                    "const": "text/csv"
+                  },
+                  "unit": {
+                    "const": "mm"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "machining"
+                  },
+                  "path": {
+                    "const": "machining.csv"
+                  },
+                  "media_type": {
+                    "const": "text/csv"
+                  },
+                  "unit": {
+                    "const": "mm"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "drawing"
+                  },
+                  "path": {
+                    "const": "drawing.svg"
+                  },
+                  "media_type": {
+                    "const": "image/svg+xml"
+                  },
+                  "unit": {
+                    "const": "mm"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 9,
+          "maxItems": 9,
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "native-cad"
+                  },
+                  "path": {
+                    "const": "assembly.FCStd"
+                  },
+                  "media_type": {
+                    "const": "application/x-freecad"
+                  },
+                  "unit": {
+                    "const": "mm"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "step"
+                  },
+                  "path": {
+                    "const": "assembly.step"
+                  },
+                  "media_type": {
+                    "const": "model/step"
+                  },
+                  "unit": {
+                    "const": "mm"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "joinery-parts"
+                  },
+                  "path": {
+                    "const": "joinery-parts.json"
+                  },
+                  "media_type": {
+                    "const": "application/json"
+                  },
+                  "unit": {
+                    "const": "um"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "joinery-mesh"
+                  },
+                  "path": {
+                    "const": "joinery-mesh.json"
+                  },
+                  "media_type": {
+                    "const": "application/json"
+                  },
+                  "unit": {
+                    "const": "um"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "joint-fit"
+                  },
+                  "path": {
+                    "const": "joint-fit.json"
+                  },
+                  "media_type": {
+                    "const": "application/json"
+                  },
+                  "unit": {
+                    "const": "um"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "bom"
+                  },
+                  "path": {
+                    "const": "bom.csv"
+                  },
+                  "media_type": {
+                    "const": "text/csv"
+                  },
+                  "unit": {
+                    "const": "mm"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "cutlist"
+                  },
+                  "path": {
+                    "const": "cutlist.csv"
+                  },
+                  "media_type": {
+                    "const": "text/csv"
+                  },
+                  "unit": {
+                    "const": "mm"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "machining"
+                  },
+                  "path": {
+                    "const": "machining.csv"
+                  },
+                  "media_type": {
+                    "const": "text/csv"
+                  },
+                  "unit": {
+                    "const": "mm"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "drawing"
+                  },
+                  "path": {
+                    "const": "drawing.svg"
+                  },
+                  "media_type": {
+                    "const": "image/svg+xml"
+                  },
+                  "unit": {
+                    "const": "mm"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "media_type",
+                  "unit",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        },
+        "tool_version": {
+          "const": "26.3.0"
+        },
+        "concept_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "checks": {
+          "const": [
+            "joinery-concept-geometry",
+            "joinery-exchange-geometry",
+            "joinery-fit-verified",
+            "joinery-native-reopened",
+            "joinery-native-feature-history",
+            "joinery-native-intermediate-solids",
+            "joinery-native-solid-equivalence",
+            "joinery-step-reopened",
+            "joinery-step-solid-equivalence",
+            "joinery-native-and-step-contact",
+            "joinery-inputs-and-artifacts-immutable"
+          ]
+        },
+        "measurements": {
+          "type": "object",
+          "properties": {
+            "tool_version": {
+              "const": "26.3.0"
+            },
+            "checks": {
+              "const": [
+                "joinery-native-reopened",
+                "joinery-native-feature-history",
+                "joinery-native-intermediate-solids",
+                "joinery-native-solid-equivalence",
+                "joinery-step-reopened",
+                "joinery-step-solid-equivalence",
+                "joinery-native-and-step-contact"
+              ]
+            },
+            "native": {
+              "type": "object",
+              "minProperties": 2,
+              "maxProperties": 16,
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+              },
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "bounds_mm": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -0.001,
+                      "maximum": 8192.001
+                    },
+                    "minItems": 6,
+                    "maxItems": 6
+                  },
+                  "volume_mm3": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 68719476736.1
+                  },
+                  "missing_mm3": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 0.1
+                  },
+                  "excess_mm3": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 0.1
+                  },
+                  "coverage_um2": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)$"
+                  },
+                  "stages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "bounds_mm": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": -0.001,
+                            "maximum": 8192.001
+                          },
+                          "minItems": 6,
+                          "maxItems": 6
+                        },
+                        "volume_mm3": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 68719476736.1
+                        },
+                        "missing_mm3": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.1
+                        },
+                        "excess_mm3": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.1
+                        },
+                        "coverage_um2": {
+                          "type": "string",
+                          "pattern": "^(0|[1-9][0-9]*)$"
+                        }
+                      },
+                      "required": [
+                        "bounds_mm",
+                        "volume_mm3",
+                        "missing_mm3",
+                        "excess_mm3",
+                        "coverage_um2"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 9
+                  }
+                },
+                "required": [
+                  "bounds_mm",
+                  "volume_mm3",
+                  "missing_mm3",
+                  "excess_mm3",
+                  "coverage_um2",
+                  "stages"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "step": {
+              "type": "object",
+              "minProperties": 2,
+              "maxProperties": 16,
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+              },
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "bounds_mm": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -0.001,
+                      "maximum": 8192.001
+                    },
+                    "minItems": 6,
+                    "maxItems": 6
+                  },
+                  "volume_mm3": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 68719476736.1
+                  },
+                  "missing_mm3": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 0.1
+                  },
+                  "excess_mm3": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 0.1
+                  },
+                  "coverage_um2": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)$"
+                  }
+                },
+                "required": [
+                  "bounds_mm",
+                  "volume_mm3",
+                  "missing_mm3",
+                  "excess_mm3",
+                  "coverage_um2"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "native_contacts": {
+              "type": "object",
+              "properties": {
+                "pairs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "part_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "uniqueItems": true
+                      },
+                      "intersection_mm3": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 0.001
+                      },
+                      "face_contact_area_um2": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 402653184000000
+                      }
+                    },
+                    "required": [
+                      "part_ids",
+                      "intersection_mm3",
+                      "face_contact_area_um2"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 120
+                },
+                "joints": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "joint_id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+                      },
+                      "penetration_um": {
+                        "type": "integer",
+                        "minimum": 1000,
+                        "maximum": 4096000,
+                        "multipleOf": 10
+                      },
+                      "engaged_run_um": {
+                        "type": "integer",
+                        "minimum": 1000,
+                        "maximum": 4096000,
+                        "multipleOf": 10
+                      },
+                      "walls": {
+                        "type": "object",
+                        "properties": {
+                          "low": {
+                            "type": "object",
+                            "properties": {
+                              "present": {
+                                "type": "boolean"
+                              },
+                              "gap_um": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 2000,
+                                "multipleOf": 10
+                              },
+                              "contact_area_um2": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 67108864000000
+                              }
+                            },
+                            "required": [
+                              "present",
+                              "gap_um",
+                              "contact_area_um2"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "high": {
+                            "type": "object",
+                            "properties": {
+                              "present": {
+                                "type": "boolean"
+                              },
+                              "gap_um": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 2000,
+                                "multipleOf": 10
+                              },
+                              "contact_area_um2": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 67108864000000
+                              }
+                            },
+                            "required": [
+                              "present",
+                              "gap_um",
+                              "contact_area_um2"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "bottom": {
+                            "type": "object",
+                            "properties": {
+                              "present": {
+                                "type": "boolean"
+                              },
+                              "gap_um": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 2000,
+                                "multipleOf": 10
+                              },
+                              "contact_area_um2": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 67108864000000
+                              }
+                            },
+                            "required": [
+                              "present",
+                              "gap_um",
+                              "contact_area_um2"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "low",
+                          "high",
+                          "bottom"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "joint_id",
+                      "penetration_um",
+                      "engaged_run_um",
+                      "walls"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 32
+                }
+              },
+              "required": [
+                "pairs",
+                "joints"
+              ],
+              "additionalProperties": false
+            },
+            "step_contacts": {
+              "type": "object",
+              "properties": {
+                "pairs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "part_ids": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "uniqueItems": true
+                      },
+                      "intersection_mm3": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 0.001
+                      },
+                      "face_contact_area_um2": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 402653184000000
+                      }
+                    },
+                    "required": [
+                      "part_ids",
+                      "intersection_mm3",
+                      "face_contact_area_um2"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 120
+                },
+                "joints": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "joint_id": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+                      },
+                      "penetration_um": {
+                        "type": "integer",
+                        "minimum": 1000,
+                        "maximum": 4096000,
+                        "multipleOf": 10
+                      },
+                      "engaged_run_um": {
+                        "type": "integer",
+                        "minimum": 1000,
+                        "maximum": 4096000,
+                        "multipleOf": 10
+                      },
+                      "walls": {
+                        "type": "object",
+                        "properties": {
+                          "low": {
+                            "type": "object",
+                            "properties": {
+                              "present": {
+                                "type": "boolean"
+                              },
+                              "gap_um": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 2000,
+                                "multipleOf": 10
+                              },
+                              "contact_area_um2": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 67108864000000
+                              }
+                            },
+                            "required": [
+                              "present",
+                              "gap_um",
+                              "contact_area_um2"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "high": {
+                            "type": "object",
+                            "properties": {
+                              "present": {
+                                "type": "boolean"
+                              },
+                              "gap_um": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 2000,
+                                "multipleOf": 10
+                              },
+                              "contact_area_um2": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 67108864000000
+                              }
+                            },
+                            "required": [
+                              "present",
+                              "gap_um",
+                              "contact_area_um2"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "bottom": {
+                            "type": "object",
+                            "properties": {
+                              "present": {
+                                "type": "boolean"
+                              },
+                              "gap_um": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 2000,
+                                "multipleOf": 10
+                              },
+                              "contact_area_um2": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 67108864000000
+                              }
+                            },
+                            "required": [
+                              "present",
+                              "gap_um",
+                              "contact_area_um2"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "low",
+                          "high",
+                          "bottom"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "joint_id",
+                      "penetration_um",
+                      "engaged_run_um",
+                      "walls"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 32
+                }
+              },
+              "required": [
+                "pairs",
+                "joints"
+              ],
+              "additionalProperties": false
+            },
+            "complexity": {
+              "type": "object",
+              "properties": {
+                "cells": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16384
+                },
+                "cuboids": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1024
+                },
+                "triangles": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 65536
+                },
+                "vertices": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32768
+                }
+              },
+              "required": [
+                "cells",
+                "cuboids",
+                "triangles",
+                "vertices"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool_version",
+            "checks",
+            "native",
+            "step",
+            "native_contacts",
+            "step_contacts",
+            "complexity"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "task_id",
+        "operation",
+        "task_sha256",
+        "inputs",
+        "processes",
+        "status",
+        "code",
+        "artifacts",
+        "tool_version",
+        "concept_sha256",
+        "checks",
+        "measurements"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 3
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operation": {
+          "const": "freecad.build-joinery-assembly"
+        },
+        "task_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "const": "concept"
+              },
+              "path": {
+                "type": "string",
+                "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65536
+              }
+            },
+            "required": [
+              "role",
+              "path",
+              "sha256",
+              "size"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 1
+        },
+        "processes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "exit": {
+                "type": "integer"
+              },
+              "timed_out": {
+                "type": "boolean"
+              },
+              "seconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "peak_rss_kib": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "log": {
+                "type": "string"
+              },
+              "log_at_limit": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "exit",
+              "timed_out",
+              "seconds",
+              "peak_rss_kib",
+              "log",
+              "log_at_limit"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 2
+        },
+        "status": {
+          "enum": [
+            "invalid_input",
+            "failed",
+            "timeout",
+            "blocked",
+            "unsupported"
+          ]
+        },
+        "code": {
+          "type": "string"
+        },
+        "artifacts": {
+          "const": []
+        }
+      },
+      "required": [
+        "schema_version",
+        "task_id",
+        "operation",
+        "task_sha256",
+        "inputs",
+        "processes",
+        "status",
+        "code",
+        "artifacts"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

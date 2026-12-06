@@ -1,4 +1,4 @@
-# Design Factory 0.3.0 | synthetic CAD and scene framework
+# Design Factory 0.4.0 candidate | synthetic CAD and scene framework
 
 Run two explicit native tools from an agent-neutral Python CLI. FreeCAD produces an editable five-part table, STEP, a millimetre mesh, BOM, dimensioned SVG and provisional concept preview. Blender turns the verified mesh into an editable scene, CPU-rendered PNG and camera/light settings. It does not replace authoritative CAD. All included samples are synthetic and non-load-rated. Not for fabrication, structural evaluation, public uploads of personal files or untrusted CAD/scripts.
 
@@ -73,3 +73,50 @@ acceptance is implied.
 ## License
 
 Design Factory's original source, scripts, workflows, schemas, documentation and synthetic examples are licensed under **GNU GPL-3.0-or-later**: version 3 of the GNU General Public License, or (at your option) any later version published by the Free Software Foundation. See [LICENSE](LICENSE) for the full license and [NOTICE.md](NOTICE.md) for scope, third-party dependencies and attribution. There is no warranty, to the extent permitted by applicable law. FreeCAD and Blender remain separately licensed upstream applications; neither is distributed in this repository.
+
+## B-03: nominal woodworking joinery
+
+Use `freecad.build-joinery-assembly` (task/result v3) for approved synthetic or
+operator-prepared concepts containing rectangular boards, full-run dados or
+rabbets, and explicit mating pairs. Input geometry is integer micrometres in
+10 µm increments; `1 inch = 25400 µm` exactly. For example, 3/4 inch is
+19050 µm. Convert once during concept preparation. The operation returns
+editable native CAD, final-solid STEP, a derived closed mesh, stock/finished
+metadata, nominal gap/contact results, BOM, cutlist, machining schedule, and
+two-face SVG machining details.
+
+This is **nominal geometry, not fabrication approval or machining
+instructions**. Declared tool capacities are checks on the approved input,
+not recommendations. No physical fit, assembly path, structural capacity,
+toolpath, or optimization is implied. The old stock renderer does not accept
+joinery data. See [the v3 contract](docs/B03_CONTRACT.md) and the
+[synthetic cabinet](examples/joinery-cabinet.json).
+
+Example using a trusted FreeCAD 26.3.0 Python executable and module directory:
+
+```sh
+set -eu
+work=$(mktemp -d)
+mkdir "$work/in" "$work/out"
+cp examples/joinery-cabinet.json "$work/in/concept.json"
+approved=$(sha256sum "$work/in/concept.json" | cut -d ' ' -f 1)
+python3 -B - "$work/in/task.json" "$approved" <<'PY'
+import json, sys
+from design_factory.joinery_contract import OP, ROLES
+with open(sys.argv[1], "x") as f:
+    json.dump(dict(schema_version=3, task_id="joinery-cabinet", operation=OP,
+                   concept_sha256=sys.argv[2], parameters={"unit":"um"},
+                   inputs=[dict(role="concept", path="concept.json", sha256=sys.argv[2])],
+                   outputs=list(ROLES), limits=dict(seconds=75,memory_mib=4096,artifact_mib=48)),f)
+PY
+python3 -B -m design_factory run --task task.json --input-root "$work/in" \
+  --output-root "$work/out" --approved-concept "$approved" \
+  --freecad-python /absolute/freecad-python --freecad-lib /absolute/freecad-lib
+```
+
+For real designs, use a separately trusted approval digest rather than
+automatically approving the file presented to the CLI. Do not modify a
+completed job directory. Copy its FCStd into scratch for edits; edits no
+longer match the evidence and require a separately approved concept/rebuild
+for a new verified result. See the workflow for the bounded hosted native
+test and targeted predecessor smoke commands.

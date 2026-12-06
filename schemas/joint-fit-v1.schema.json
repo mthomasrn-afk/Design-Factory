@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "unit": {
+      "const": "um"
+    },
+    "coordinate_frame": {
+      "const": "right-handed z-up"
+    },
+    "concept_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "joints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "joint_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "host_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "feature_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "guest_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "side_clearance_low_um": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000,
+            "multipleOf": 10
+          },
+          "side_clearance_high_um": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000,
+            "multipleOf": 10
+          },
+          "bottom_clearance_um": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000,
+            "multipleOf": 10
+          },
+          "engagement_bounds_local_um": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8192000,
+              "multipleOf": 10
+            },
+            "minItems": 6,
+            "maxItems": 6
+          },
+          "penetration_um": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 4096000,
+            "multipleOf": 10
+          },
+          "engaged_run_um": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 4096000,
+            "multipleOf": 10
+          },
+          "run_overhang_low_um": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8192000,
+            "multipleOf": 10
+          },
+          "run_overhang_high_um": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 8192000,
+            "multipleOf": 10
+          },
+          "raw_overlap_volume_um3": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "finished_intersection_volume_um3": {
+            "const": "0"
+          },
+          "walls": {
+            "type": "object",
+            "properties": {
+              "low": {
+                "type": "object",
+                "properties": {
+                  "present": {
+                    "type": "boolean"
+                  },
+                  "gap_um": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2000,
+                    "multipleOf": 10
+                  },
+                  "contact_area_um2": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 67108864000000
+                  }
+                },
+                "required": [
+                  "present",
+                  "gap_um",
+                  "contact_area_um2"
+                ],
+                "additionalProperties": false
+              },
+              "high": {
+                "type": "object",
+                "properties": {
+                  "present": {
+                    "type": "boolean"
+                  },
+                  "gap_um": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2000,
+                    "multipleOf": 10
+                  },
+                  "contact_area_um2": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 67108864000000
+                  }
+                },
+                "required": [
+                  "present",
+                  "gap_um",
+                  "contact_area_um2"
+                ],
+                "additionalProperties": false
+              },
+              "bottom": {
+                "type": "object",
+                "properties": {
+                  "present": {
+                    "type": "boolean"
+                  },
+                  "gap_um": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2000,
+                    "multipleOf": 10
+                  },
+                  "contact_area_um2": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 67108864000000
+                  }
+                },
+                "required": [
+                  "present",
+                  "gap_um",
+                  "contact_area_um2"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "low",
+              "high",
+              "bottom"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "joint_id",
+          "host_id",
+          "feature_id",
+          "guest_id",
+          "side_clearance_low_um",
+          "side_clearance_high_um",
+          "bottom_clearance_um",
+          "engagement_bounds_local_um",
+          "penetration_um",
+          "engaged_run_um",
+          "run_overhang_low_um",
+          "run_overhang_high_um",
+          "raw_overlap_volume_um3",
+          "finished_intersection_volume_um3",
+          "walls"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 32
+    },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "part_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          },
+          "raw_overlap_volume_um3": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)$"
+          },
+          "finished_intersection_volume_um3": {
+            "const": "0"
+          },
+          "finished_face_contact_area_um2": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 402653184000000
+          }
+        },
+        "required": [
+          "part_ids",
+          "raw_overlap_volume_um3",
+          "finished_intersection_volume_um3",
+          "finished_face_contact_area_um2"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 120
+    }
+  },
+  "required": [
+    "schema_version",
+    "unit",
+    "coordinate_frame",
+    "concept_sha256",
+    "joints",
+    "pairs"
+  ],
+  "additionalProperties": false
+}

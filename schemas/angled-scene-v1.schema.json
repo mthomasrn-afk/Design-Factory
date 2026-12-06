@@ -1,0 +1,683 @@
+{
+  "$defs": {
+    "quantity": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "numerator": {
+              "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+              "minimum": -1000000000000000000000000000000000000000000000000000000000000,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "numerator",
+            "denominator"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "hi": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "numerator": {
+                  "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+                  "minimum": -1000000000000000000000000000000000000000000000000000000000000,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "numerator",
+                "denominator"
+              ],
+              "type": "object"
+            },
+            "lo": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "numerator": {
+                  "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+                  "minimum": -1000000000000000000000000000000000000000000000000000000000000,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "numerator",
+                "denominator"
+              ],
+              "type": "object"
+            },
+            "method": {
+              "const": "outward-rational-24"
+            }
+          },
+          "required": [
+            "lo",
+            "hi",
+            "method"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "coordinate_frame": {
+      "const": "right-handed z-up"
+    },
+    "layout": {
+      "additionalProperties": false,
+      "properties": {
+        "claim": {
+          "const": "presentation-only"
+        },
+        "columns": {
+          "maximum": 4,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "gap_um": {
+          "maximum": 204800,
+          "minimum": 1000,
+          "type": "integer"
+        },
+        "kind": {
+          "const": "separated-grid-v1"
+        },
+        "order": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "pitch_um": {
+          "items": {
+            "maximum": 24000000,
+            "minimum": -24000000,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "rows": {
+          "maximum": 4,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "columns",
+        "rows",
+        "gap_um",
+        "pitch_um",
+        "order",
+        "claim"
+      ],
+      "type": "object"
+    },
+    "operation": {
+      "const": "blender.render-angled-woodworking-assembly"
+    },
+    "parts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "axes": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/quantity"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "cad_volume_um3": {
+            "$ref": "#/$defs/quantity"
+          },
+          "feature_ids": {
+            "items": {
+              "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+              "type": "string"
+            },
+            "maxItems": 32,
+            "minItems": 0,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "grain_axis": {
+            "enum": [
+              "x",
+              "y",
+              "z",
+              "l"
+            ]
+          },
+          "material_id": {
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+            "type": "string"
+          },
+          "mesh_bounds_um": {
+            "items": {
+              "maximum": 4096000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 6,
+            "minItems": 6,
+            "type": "array"
+          },
+          "mesh_volume_um3": {
+            "pattern": "^[0-9]+/[1-9][0-9]*$",
+            "type": "string"
+          },
+          "origin_um": {
+            "items": {
+              "$ref": "#/$defs/quantity"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "part_id": {
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+            "type": "string"
+          },
+          "pivot_um": {
+            "items": {
+              "maximum": 4096000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "stock_bounds_um": {
+            "items": {
+              "maximum": 24000000,
+              "minimum": -24000000,
+              "type": "integer"
+            },
+            "maxItems": 6,
+            "minItems": 6,
+            "type": "array"
+          },
+          "stock_size_um": {
+            "items": {
+              "$ref": "#/$defs/quantity"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          }
+        },
+        "required": [
+          "part_id",
+          "material_id",
+          "grain_axis",
+          "origin_um",
+          "axes",
+          "stock_size_um",
+          "stock_bounds_um",
+          "mesh_bounds_um",
+          "pivot_um",
+          "cad_volume_um3",
+          "mesh_volume_um3",
+          "feature_ids"
+        ],
+        "type": "object"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "policy": {
+      "const": {
+        "cad_authority": "FreeCAD",
+        "max_quantization_um": 1,
+        "max_transfer_um": 5,
+        "proxy": "planar-quantized-not-dimensional"
+      }
+    },
+    "render": {
+      "additionalProperties": false,
+      "properties": {
+        "color_mode": {
+          "const": "RGB"
+        },
+        "device": {
+          "const": "CPU"
+        },
+        "engine": {
+          "const": "CYCLES"
+        },
+        "format": {
+          "const": "PNG"
+        },
+        "height": {
+          "const": 360
+        },
+        "samples": {
+          "const": 12
+        },
+        "seed": {
+          "const": 7
+        },
+        "threads": {
+          "const": 2
+        },
+        "width": {
+          "const": 480
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "engine",
+        "device",
+        "samples",
+        "seed",
+        "threads",
+        "format",
+        "color_mode"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "source_unit": {
+      "const": "um"
+    },
+    "states": {
+      "additionalProperties": false,
+      "properties": {
+        "assembled": {
+          "additionalProperties": false,
+          "properties": {
+            "camera": {
+              "additionalProperties": false,
+              "properties": {
+                "location_m": {
+                  "items": {
+                    "maximum": 32768,
+                    "minimum": -32768,
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "ortho_scale_m": {
+                  "maximum": 100,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "rotation_quaternion": {
+                  "items": {
+                    "maximum": 1,
+                    "minimum": -1,
+                    "type": "number"
+                  },
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "location_m",
+                "rotation_quaternion",
+                "ortho_scale_m"
+              ],
+              "type": "object"
+            },
+            "lights": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "energy_w": {
+                    "maximum": 1000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "location_m": {
+                    "items": {
+                      "maximum": 32768,
+                      "minimum": -32768,
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "name": {
+                    "enum": [
+                      "StudioFill",
+                      "StudioKey"
+                    ]
+                  },
+                  "size_m": {
+                    "maximum": 100,
+                    "minimum": 0,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "name",
+                  "location_m",
+                  "energy_w",
+                  "size_m"
+                ],
+                "type": "object"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "parts": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "displacement_um": {
+                    "items": {
+                      "maximum": 24000000,
+                      "minimum": -24000000,
+                      "type": "integer"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "inverse_displacement_um": {
+                    "items": {
+                      "maximum": 24000000,
+                      "minimum": -24000000,
+                      "type": "integer"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "mesh_bounds_um": {
+                    "items": {
+                      "maximum": 24000000,
+                      "minimum": -24000000,
+                      "type": "integer"
+                    },
+                    "maxItems": 6,
+                    "minItems": 6,
+                    "type": "array"
+                  },
+                  "part_id": {
+                    "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "part_id",
+                  "displacement_um",
+                  "inverse_displacement_um",
+                  "mesh_bounds_um"
+                ],
+                "type": "object"
+              },
+              "maxItems": 16,
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "camera",
+            "lights",
+            "parts"
+          ],
+          "type": "object"
+        },
+        "exploded": {
+          "additionalProperties": false,
+          "properties": {
+            "camera": {
+              "additionalProperties": false,
+              "properties": {
+                "location_m": {
+                  "items": {
+                    "maximum": 32768,
+                    "minimum": -32768,
+                    "type": "number"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "ortho_scale_m": {
+                  "maximum": 100,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "rotation_quaternion": {
+                  "items": {
+                    "maximum": 1,
+                    "minimum": -1,
+                    "type": "number"
+                  },
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "location_m",
+                "rotation_quaternion",
+                "ortho_scale_m"
+              ],
+              "type": "object"
+            },
+            "lights": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "energy_w": {
+                    "maximum": 1000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "location_m": {
+                    "items": {
+                      "maximum": 32768,
+                      "minimum": -32768,
+                      "type": "number"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "name": {
+                    "enum": [
+                      "StudioFill",
+                      "StudioKey"
+                    ]
+                  },
+                  "size_m": {
+                    "maximum": 100,
+                    "minimum": 0,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "name",
+                  "location_m",
+                  "energy_w",
+                  "size_m"
+                ],
+                "type": "object"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "parts": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "displacement_um": {
+                    "items": {
+                      "maximum": 24000000,
+                      "minimum": -24000000,
+                      "type": "integer"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "inverse_displacement_um": {
+                    "items": {
+                      "maximum": 24000000,
+                      "minimum": -24000000,
+                      "type": "integer"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "mesh_bounds_um": {
+                    "items": {
+                      "maximum": 24000000,
+                      "minimum": -24000000,
+                      "type": "integer"
+                    },
+                    "maxItems": 6,
+                    "minItems": 6,
+                    "type": "array"
+                  },
+                  "part_id": {
+                    "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "part_id",
+                  "displacement_um",
+                  "inverse_displacement_um",
+                  "mesh_bounds_um"
+                ],
+                "type": "object"
+              },
+              "maxItems": 16,
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "camera",
+            "lights",
+            "parts"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "assembled",
+        "exploded"
+      ],
+      "type": "object"
+    },
+    "trace": {
+      "additionalProperties": false,
+      "properties": {
+        "angled_fit_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "angled_mesh_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "angled_parts_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "cad_manifest_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "cad_task_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "concept_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "native_cad_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "step_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "concept_sha256",
+        "cad_manifest_sha256",
+        "cad_task_sha256",
+        "angled_parts_sha256",
+        "angled_mesh_sha256",
+        "angled_fit_sha256",
+        "native_cad_sha256",
+        "step_sha256"
+      ],
+      "type": "object"
+    },
+    "unit": {
+      "const": "m"
+    }
+  },
+  "required": [
+    "schema_version",
+    "operation",
+    "unit",
+    "source_unit",
+    "coordinate_frame",
+    "trace",
+    "render",
+    "layout",
+    "policy",
+    "parts",
+    "states"
+  ],
+  "type": "object"
+}

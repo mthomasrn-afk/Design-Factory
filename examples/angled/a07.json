@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "unit": "um",
+  "coordinate_frame": "right-handed z-up",
+  "label": "Straight bevel stock",
+  "kind": "straight_stock",
+  "specification": {
+    "parts": [
+      {
+        "part_id": "beveled",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          0,
+          10000,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "bevel",
+        "ends": {
+          "min": {
+            "at_zero_um": 12500,
+            "at_max_um": 27000
+          },
+          "max": {
+            "at_zero_um": 242000,
+            "at_max_um": 220300
+          }
+        }
+      }
+    ]
+  }
+}

@@ -155,3 +155,10 @@ the resulting concept before running the ordinary CAD command. From approved
 CAD results, generate metric, fractional-inch, decimal-inch and both dual
 profiles without rebuilding or changing geometry. See the
 [measurement contract and command walkthrough](docs/B03U_CONTRACT.md).
+
+## Straight angled woodworking (v7/v8)
+
+Convex polygon frames, straight miter/bevel end planes and orthogonal
+through dovetails have separate, additive routes. See the [B-03-A
+contract](docs/B03A_CONTRACT.md) for limits, editable native history,
+measurement v2 and reproducible qualification commands.

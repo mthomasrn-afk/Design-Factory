@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "unit": "um",
+  "coordinate_frame": "right-handed z-up",
+  "label": "Regular square",
+  "kind": "polygon_frame",
+  "specification": {
+    "member_width_um": 25000,
+    "thickness_um": 19050,
+    "material_id": "oak",
+    "origin_um": [
+      350000,
+      350000,
+      40000
+    ],
+    "form": "regular",
+    "sides": 4,
+    "outer_side_um": 200000,
+    "first_edge_direction": "+X"
+  }
+}

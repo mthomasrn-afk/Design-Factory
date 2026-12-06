@@ -1,0 +1,498 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "coordinate_frame": {
+          "const": "right-handed z-up"
+        },
+        "kind": {
+          "const": "polygon_frame"
+        },
+        "label": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9 ._-]{0,47}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "specification": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "first_edge_direction": {
+                  "const": "+X"
+                },
+                "form": {
+                  "const": "regular"
+                },
+                "material_id": {
+                  "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+                  "type": "string"
+                },
+                "member_width_um": {
+                  "maximum": 200000,
+                  "minimum": 5000,
+                  "multipleOf": 10,
+                  "type": "integer"
+                },
+                "origin_um": {
+                  "items": {
+                    "maximum": 4096000,
+                    "minimum": 0,
+                    "multipleOf": 10,
+                    "type": "integer"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "outer_side_um": {
+                  "maximum": 4096000,
+                  "minimum": 20000,
+                  "multipleOf": 10,
+                  "type": "integer"
+                },
+                "sides": {
+                  "enum": [
+                    3,
+                    4,
+                    6,
+                    8
+                  ]
+                },
+                "thickness_um": {
+                  "maximum": 100000,
+                  "minimum": 5000,
+                  "multipleOf": 10,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "form",
+                "sides",
+                "outer_side_um",
+                "first_edge_direction",
+                "member_width_um",
+                "thickness_um",
+                "material_id",
+                "origin_um"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "form": {
+                  "const": "explicit_convex"
+                },
+                "material_id": {
+                  "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+                  "type": "string"
+                },
+                "member_width_um": {
+                  "maximum": 200000,
+                  "minimum": 5000,
+                  "multipleOf": 10,
+                  "type": "integer"
+                },
+                "origin_um": {
+                  "items": {
+                    "maximum": 4096000,
+                    "minimum": 0,
+                    "multipleOf": 10,
+                    "type": "integer"
+                  },
+                  "maxItems": 3,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "thickness_um": {
+                  "maximum": 100000,
+                  "minimum": 5000,
+                  "multipleOf": 10,
+                  "type": "integer"
+                },
+                "vertices_um": {
+                  "items": {
+                    "items": {
+                      "maximum": 4096000,
+                      "minimum": -4096000,
+                      "multipleOf": 10,
+                      "type": "integer"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "maxItems": 12,
+                  "minItems": 3,
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "form",
+                "vertices_um",
+                "member_width_um",
+                "thickness_um",
+                "material_id",
+                "origin_um"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "unit": {
+          "const": "um"
+        }
+      },
+      "required": [
+        "schema_version",
+        "unit",
+        "coordinate_frame",
+        "label",
+        "kind",
+        "specification"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "coordinate_frame": {
+          "const": "right-handed z-up"
+        },
+        "kind": {
+          "const": "straight_stock"
+        },
+        "label": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9 ._-]{0,47}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "specification": {
+          "additionalProperties": false,
+          "properties": {
+            "parts": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "axis_permutation": {
+                    "enum": [
+                      [
+                        "x",
+                        "y",
+                        "z"
+                      ],
+                      [
+                        "y",
+                        "z",
+                        "x"
+                      ],
+                      [
+                        "z",
+                        "x",
+                        "y"
+                      ],
+                      [
+                        "y",
+                        "-x",
+                        "z"
+                      ]
+                    ]
+                  },
+                  "cut_family": {
+                    "enum": [
+                      "miter",
+                      "bevel"
+                    ]
+                  },
+                  "ends": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "max": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "at_max_um": {
+                            "maximum": 4096000,
+                            "minimum": 0,
+                            "multipleOf": 10,
+                            "type": "integer"
+                          },
+                          "at_zero_um": {
+                            "maximum": 4096000,
+                            "minimum": 0,
+                            "multipleOf": 10,
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "at_zero_um",
+                          "at_max_um"
+                        ],
+                        "type": "object"
+                      },
+                      "min": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "at_max_um": {
+                            "maximum": 4096000,
+                            "minimum": 0,
+                            "multipleOf": 10,
+                            "type": "integer"
+                          },
+                          "at_zero_um": {
+                            "maximum": 4096000,
+                            "minimum": 0,
+                            "multipleOf": 10,
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "at_zero_um",
+                          "at_max_um"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "min",
+                      "max"
+                    ],
+                    "type": "object"
+                  },
+                  "grain_axis": {
+                    "enum": [
+                      "x",
+                      "y",
+                      "z"
+                    ]
+                  },
+                  "material_id": {
+                    "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+                    "type": "string"
+                  },
+                  "part_id": {
+                    "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+                    "type": "string"
+                  },
+                  "position_um": {
+                    "items": {
+                      "maximum": 4096000,
+                      "minimum": 0,
+                      "multipleOf": 10,
+                      "type": "integer"
+                    },
+                    "maxItems": 3,
+                    "minItems": 3,
+                    "type": "array"
+                  },
+                  "stock_length_um": {
+                    "maximum": 4096000,
+                    "minimum": 5000,
+                    "multipleOf": 10,
+                    "type": "integer"
+                  },
+                  "stock_thickness_um": {
+                    "maximum": 4096000,
+                    "minimum": 5000,
+                    "multipleOf": 10,
+                    "type": "integer"
+                  },
+                  "stock_width_um": {
+                    "maximum": 4096000,
+                    "minimum": 5000,
+                    "multipleOf": 10,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "part_id",
+                  "material_id",
+                  "stock_length_um",
+                  "stock_width_um",
+                  "stock_thickness_um",
+                  "position_um",
+                  "axis_permutation",
+                  "grain_axis",
+                  "cut_family",
+                  "ends"
+                ],
+                "type": "object"
+              },
+              "maxItems": 16,
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "parts"
+          ],
+          "type": "object"
+        },
+        "unit": {
+          "const": "um"
+        }
+      },
+      "required": [
+        "schema_version",
+        "unit",
+        "coordinate_frame",
+        "label",
+        "kind",
+        "specification"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "coordinate_frame": {
+          "const": "right-handed z-up"
+        },
+        "kind": {
+          "const": "through_dovetail"
+        },
+        "label": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9 ._-]{0,47}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "specification": {
+          "additionalProperties": false,
+          "properties": {
+            "clearance_um": {
+              "maximum": 500,
+              "minimum": 0,
+              "multipleOf": 10,
+              "type": "integer"
+            },
+            "end_margin_um": {
+              "maximum": 4096000,
+              "minimum": 3000,
+              "multipleOf": 10,
+              "type": "integer"
+            },
+            "origin_um": {
+              "items": {
+                "maximum": 4096000,
+                "minimum": 0,
+                "multipleOf": 10,
+                "type": "integer"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "pin_body_length_um": {
+              "maximum": 4096000,
+              "minimum": 20000,
+              "multipleOf": 10,
+              "type": "integer"
+            },
+            "pin_material_id": {
+              "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+              "type": "string"
+            },
+            "pin_part_id": {
+              "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+              "type": "string"
+            },
+            "pin_thickness_um": {
+              "maximum": 4096000,
+              "minimum": 5000,
+              "multipleOf": 10,
+              "type": "integer"
+            },
+            "root_width_um": {
+              "maximum": 4096000,
+              "minimum": 5000,
+              "multipleOf": 10,
+              "type": "integer"
+            },
+            "slope_denominator": {
+              "maximum": 4096000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "slope_numerator": {
+              "maximum": 4096000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "tail_body_length_um": {
+              "maximum": 4096000,
+              "minimum": 20000,
+              "multipleOf": 10,
+              "type": "integer"
+            },
+            "tail_count": {
+              "maximum": 8,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "tail_material_id": {
+              "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+              "type": "string"
+            },
+            "tail_part_id": {
+              "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+              "type": "string"
+            },
+            "tail_thickness_um": {
+              "maximum": 4096000,
+              "minimum": 5000,
+              "multipleOf": 10,
+              "type": "integer"
+            },
+            "width_um": {
+              "maximum": 4096000,
+              "minimum": 5000,
+              "multipleOf": 10,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "tail_part_id",
+            "pin_part_id",
+            "tail_material_id",
+            "pin_material_id",
+            "width_um",
+            "tail_thickness_um",
+            "pin_thickness_um",
+            "tail_body_length_um",
+            "pin_body_length_um",
+            "tail_count",
+            "root_width_um",
+            "end_margin_um",
+            "slope_numerator",
+            "slope_denominator",
+            "clearance_um",
+            "origin_um"
+          ],
+          "type": "object"
+        },
+        "unit": {
+          "const": "um"
+        }
+      },
+      "required": [
+        "schema_version",
+        "unit",
+        "coordinate_frame",
+        "label",
+        "kind",
+        "specification"
+      ],
+      "type": "object"
+    }
+  ]
+}

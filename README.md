@@ -1,4 +1,4 @@
-# Design Factory 0.4.0 candidate | synthetic CAD and scene framework
+# Design Factory 0.5.0 candidate | synthetic CAD and scene framework
 
 Run two explicit native tools from an agent-neutral Python CLI. FreeCAD produces an editable five-part table, STEP, a millimetre mesh, BOM, dimensioned SVG and provisional concept preview. Blender turns the verified mesh into an editable scene, CPU-rendered PNG and camera/light settings. It does not replace authoritative CAD. All included samples are synthetic and non-load-rated. Not for fabrication, structural evaluation, public uploads of personal files or untrusted CAD/scripts.
 
@@ -120,3 +120,18 @@ completed job directory. Copy its FCStd into scratch for edits; edits no
 longer match the evidence and require a separately approved concept/rebuild
 for a new verified result. See the workflow for the bounded hosted native
 test and targeted predecessor smoke commands.
+
+## B-03-V: woodworking joinery visualization
+
+The separate v4 command `blender.render-joinery-assembly` makes two editable
+Blender scenes and matching PNGs from authorized v3 **finished** woodworking
+geometry. It retains exact dado/rabbet meshes, IDs, material and grain records,
+and nominal joint metadata. The separated grid keeps all parts in their
+original orientation and is only a presentation, not a disassembly trajectory.
+FreeCAD remains the dimensional authority. Small or occluded grooves can be
+hard to read in the fixed PNG; inspect individual parts in the editable scenes
+and consult the upstream drawings and machining schedule for dimensions.
+
+See [the v4 contract and synthetic cabinet walkthrough](docs/B03V_CONTRACT.md).
+No arbitrary meshes, mechanical machining, or Blender-to-CAD feedback; the
+existing v1–v3 operations and contracts remain available without migration.

@@ -1,0 +1,1351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 4
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+        },
+        "operation": {
+          "const": "blender.render-joinery-assembly"
+        },
+        "task_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "status": {
+          "const": "success"
+        },
+        "code": {
+          "const": "OK"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "concept"
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 65536
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "cad-manifest"
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2097152
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "joinery-parts"
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1048576
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "joinery-mesh"
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4194304
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "joint-fit"
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1048576
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 5,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "concept"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "cad-manifest"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "joinery-parts"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "joinery-mesh"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "joint-fit"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "assembled-scene"
+                  },
+                  "path": {
+                    "const": "assembled.blend"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  },
+                  "media_type": {
+                    "const": "application/x-blender"
+                  },
+                  "unit": {
+                    "const": "m"
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "sha256",
+                  "size",
+                  "media_type",
+                  "unit"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "assembled-render"
+                  },
+                  "path": {
+                    "const": "assembled.png"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  },
+                  "media_type": {
+                    "const": "image/png"
+                  },
+                  "unit": {
+                    "const": null
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "sha256",
+                  "size",
+                  "media_type",
+                  "unit"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "exploded-scene"
+                  },
+                  "path": {
+                    "const": "exploded.blend"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  },
+                  "media_type": {
+                    "const": "application/x-blender"
+                  },
+                  "unit": {
+                    "const": "m"
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "sha256",
+                  "size",
+                  "media_type",
+                  "unit"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "exploded-render"
+                  },
+                  "path": {
+                    "const": "exploded.png"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  },
+                  "media_type": {
+                    "const": "image/png"
+                  },
+                  "unit": {
+                    "const": null
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "sha256",
+                  "size",
+                  "media_type",
+                  "unit"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "scene-settings"
+                  },
+                  "path": {
+                    "const": "scene.json"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 67108864
+                  },
+                  "media_type": {
+                    "const": "application/json"
+                  },
+                  "unit": {
+                    "const": "m"
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "sha256",
+                  "size",
+                  "media_type",
+                  "unit"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 5,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "assembled-scene"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "assembled-render"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "exploded-scene"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "exploded-render"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "scene-settings"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        },
+        "processes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "exit": {
+                "const": 0
+              },
+              "timed_out": {
+                "const": false
+              },
+              "seconds": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 91
+              },
+              "peak_rss_kib": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 6291456
+              },
+              "log": {
+                "type": "string",
+                "maxLength": 32768
+              },
+              "log_at_limit": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "exit",
+              "timed_out",
+              "seconds",
+              "peak_rss_kib",
+              "log",
+              "log_at_limit"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "concept_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "tool_version": {
+          "const": "4.5.17 LTS"
+        },
+        "checks": {
+          "const": [
+            "joinery-scene-lineage-verified",
+            "joinery-scene-exchange-geometry-verified",
+            "joinery-scene-upstream-native-step-assertions",
+            "joinery-scene-render-headers",
+            "joinery-scene-two-native-scenes-reopened",
+            "joinery-scene-identities-materials-features-and-lineage",
+            "joinery-scene-translation-units-topology-volume",
+            "joinery-scene-exploded-grid-separation",
+            "joinery-scene-camera-center-and-six-percent-frame",
+            "joinery-scene-studio-and-fixed-renderer",
+            "joinery-scene-two-rgb-pngs-independent-rerender",
+            "joinery-scene-scratch-camera-edit-and-explosion-inverse",
+            "joinery-scene-inputs-and-artifacts-immutable"
+          ]
+        },
+        "measurements": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "4.5.17 LTS"
+            },
+            "checks": {
+              "const": [
+                "joinery-scene-two-native-scenes-reopened",
+                "joinery-scene-identities-materials-features-and-lineage",
+                "joinery-scene-translation-units-topology-volume",
+                "joinery-scene-exploded-grid-separation",
+                "joinery-scene-camera-center-and-six-percent-frame",
+                "joinery-scene-studio-and-fixed-renderer",
+                "joinery-scene-two-rgb-pngs-independent-rerender",
+                "joinery-scene-scratch-camera-edit-and-explosion-inverse"
+              ]
+            },
+            "worst_error_mm": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.005
+            },
+            "states": {
+              "type": "object",
+              "properties": {
+                "assembled": {
+                  "type": "object",
+                  "properties": {
+                    "parts": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "bounds_mm": {
+                            "type": "array",
+                            "items": {
+                              "type": "number",
+                              "minimum": -32768,
+                              "maximum": 32768
+                            },
+                            "minItems": 6,
+                            "maxItems": 6
+                          },
+                          "vertex_count": {
+                            "type": "integer",
+                            "minimum": 4,
+                            "maximum": 32768
+                          },
+                          "triangle_count": {
+                            "type": "integer",
+                            "minimum": 4,
+                            "maximum": 65536
+                          },
+                          "volume_mm3": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000.0
+                          },
+                          "volume_error_bound_mm3": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000.0
+                          },
+                          "source_volume_um3": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,19})$"
+                          },
+                          "worst_error_mm": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 0.005
+                          }
+                        },
+                        "required": [
+                          "bounds_mm",
+                          "vertex_count",
+                          "triangle_count",
+                          "volume_mm3",
+                          "volume_error_bound_mm3",
+                          "source_volume_um3",
+                          "worst_error_mm"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minProperties": 2,
+                      "maxProperties": 16
+                    },
+                    "screen_bounds": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0.06,
+                        "maximum": 0.94
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "frame_guard_m": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 0.01
+                    },
+                    "image": {
+                      "type": "object",
+                      "properties": {
+                        "sampled_luma_range_and_bins": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            {
+                              "type": "integer",
+                              "minimum": 5,
+                              "maximum": 256
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 3
+                        },
+                        "rgb_max_abs": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.01568637500980392
+                        },
+                        "rgb_mean_abs": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.0002000005
+                        },
+                        "rgb_diff_over_one_code": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 518
+                        }
+                      },
+                      "required": [
+                        "sampled_luma_range_and_bins",
+                        "rgb_max_abs",
+                        "rgb_mean_abs",
+                        "rgb_diff_over_one_code"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "scratch_edit": {
+                      "type": "object",
+                      "properties": {
+                        "camera_shift_m": {
+                          "const": [
+                            0.05,
+                            0,
+                            0
+                          ]
+                        },
+                        "inverted_part_id": {
+                          "const": null
+                        },
+                        "inverted_bounds_mm": {
+                          "const": null
+                        },
+                        "worst_error_mm": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.005
+                        }
+                      },
+                      "required": [
+                        "camera_shift_m",
+                        "inverted_part_id",
+                        "inverted_bounds_mm",
+                        "worst_error_mm"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "separation": {
+                      "const": null
+                    }
+                  },
+                  "required": [
+                    "parts",
+                    "screen_bounds",
+                    "frame_guard_m",
+                    "image",
+                    "scratch_edit",
+                    "separation"
+                  ],
+                  "additionalProperties": false
+                },
+                "exploded": {
+                  "type": "object",
+                  "properties": {
+                    "parts": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "bounds_mm": {
+                            "type": "array",
+                            "items": {
+                              "type": "number",
+                              "minimum": -32768,
+                              "maximum": 32768
+                            },
+                            "minItems": 6,
+                            "maxItems": 6
+                          },
+                          "vertex_count": {
+                            "type": "integer",
+                            "minimum": 4,
+                            "maximum": 32768
+                          },
+                          "triangle_count": {
+                            "type": "integer",
+                            "minimum": 4,
+                            "maximum": 65536
+                          },
+                          "volume_mm3": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000.0
+                          },
+                          "volume_error_bound_mm3": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000.0
+                          },
+                          "source_volume_um3": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9][0-9]{0,19})$"
+                          },
+                          "worst_error_mm": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 0.005
+                          }
+                        },
+                        "required": [
+                          "bounds_mm",
+                          "vertex_count",
+                          "triangle_count",
+                          "volume_mm3",
+                          "volume_error_bound_mm3",
+                          "source_volume_um3",
+                          "worst_error_mm"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minProperties": 2,
+                      "maxProperties": 16
+                    },
+                    "screen_bounds": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0.06,
+                        "maximum": 0.94
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "frame_guard_m": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 0.01
+                    },
+                    "image": {
+                      "type": "object",
+                      "properties": {
+                        "sampled_luma_range_and_bins": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            {
+                              "type": "integer",
+                              "minimum": 5,
+                              "maximum": 256
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 3
+                        },
+                        "rgb_max_abs": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.01568637500980392
+                        },
+                        "rgb_mean_abs": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.0002000005
+                        },
+                        "rgb_diff_over_one_code": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 518
+                        }
+                      },
+                      "required": [
+                        "sampled_luma_range_and_bins",
+                        "rgb_max_abs",
+                        "rgb_mean_abs",
+                        "rgb_diff_over_one_code"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "scratch_edit": {
+                      "type": "object",
+                      "properties": {
+                        "camera_shift_m": {
+                          "const": [
+                            0.05,
+                            0,
+                            0
+                          ]
+                        },
+                        "inverted_part_id": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+                        },
+                        "inverted_bounds_mm": {
+                          "type": "array",
+                          "items": {
+                            "type": "number",
+                            "minimum": -32768,
+                            "maximum": 32768
+                          },
+                          "minItems": 6,
+                          "maxItems": 6
+                        },
+                        "worst_error_mm": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 0.005
+                        }
+                      },
+                      "required": [
+                        "camera_shift_m",
+                        "inverted_part_id",
+                        "inverted_bounds_mm",
+                        "worst_error_mm"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "separation": {
+                      "type": "object",
+                      "properties": {
+                        "exact_min_gap_um": {
+                          "type": "integer",
+                          "minimum": 1000,
+                          "maximum": 24000000
+                        },
+                        "native_min_gap_mm": {
+                          "type": "number",
+                          "minimum": 0.99,
+                          "maximum": 24000
+                        },
+                        "pairs_checked": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 120
+                        }
+                      },
+                      "required": [
+                        "exact_min_gap_um",
+                        "native_min_gap_mm",
+                        "pairs_checked"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "parts",
+                    "screen_bounds",
+                    "frame_guard_m",
+                    "image",
+                    "scratch_edit",
+                    "separation"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "assembled",
+                "exploded"
+              ],
+              "additionalProperties": false
+            },
+            "trace": {
+              "type": "object",
+              "properties": {
+                "concept_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "cad_manifest_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "cad_task_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "joinery_parts_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "joinery_mesh_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "joint_fit_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "native_cad_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "step_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "concept_sha256",
+                "cad_manifest_sha256",
+                "cad_task_sha256",
+                "joinery_parts_sha256",
+                "joinery_mesh_sha256",
+                "joint_fit_sha256",
+                "native_cad_sha256",
+                "step_sha256"
+              ],
+              "additionalProperties": false
+            },
+            "complexity": {
+              "type": "object",
+              "properties": {
+                "cells": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16384
+                },
+                "cuboids": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1024
+                },
+                "vertices": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32768
+                },
+                "triangles": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 65536
+                }
+              },
+              "required": [
+                "cells",
+                "cuboids",
+                "vertices",
+                "triangles"
+              ],
+              "additionalProperties": false
+            },
+            "preflight_seconds": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "version",
+            "checks",
+            "worst_error_mm",
+            "states",
+            "trace",
+            "complexity",
+            "preflight_seconds"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema_version",
+        "task_id",
+        "operation",
+        "task_sha256",
+        "status",
+        "code",
+        "inputs",
+        "artifacts",
+        "processes",
+        "concept_sha256",
+        "tool_version",
+        "checks",
+        "measurements"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 4
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operation": {
+          "const": "blender.render-joinery-assembly"
+        },
+        "task_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "concept"
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 65536
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "cad-manifest"
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 2097152
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "joinery-parts"
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1048576
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "joinery-mesh"
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4194304
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "const": "joint-fit"
+                  },
+                  "path": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1048576
+                  }
+                },
+                "required": [
+                  "role",
+                  "path",
+                  "sha256",
+                  "size"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 5,
+          "uniqueItems": true
+        },
+        "processes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "exit": {
+                "type": "integer"
+              },
+              "timed_out": {
+                "type": "boolean"
+              },
+              "seconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "peak_rss_kib": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "log": {
+                "type": "string"
+              },
+              "log_at_limit": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "exit",
+              "timed_out",
+              "seconds",
+              "peak_rss_kib",
+              "log",
+              "log_at_limit"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 2
+        },
+        "status": {
+          "enum": [
+            "invalid_input",
+            "failed",
+            "timeout",
+            "blocked",
+            "unsupported"
+          ]
+        },
+        "code": {
+          "type": "string"
+        },
+        "artifacts": {
+          "const": []
+        }
+      },
+      "required": [
+        "schema_version",
+        "task_id",
+        "operation",
+        "task_sha256",
+        "inputs",
+        "processes",
+        "status",
+        "code",
+        "artifacts"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

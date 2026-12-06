@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "unit": "mm",
+  "label": "Synthetic cabinet fixture",
+  "coordinate_frame": "right-handed z-up",
+  "parts": [
+    {
+      "part_id": "left_side",
+      "material_id": "plywood",
+      "stock_length_mm": 300,
+      "stock_width_mm": 600,
+      "stock_thickness_mm": 18,
+      "grain_axis": "y",
+      "position_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis_permutation": [
+        "y",
+        "z",
+        "x"
+      ]
+    },
+    {
+      "part_id": "right_side",
+      "material_id": "plywood",
+      "stock_length_mm": 300,
+      "stock_width_mm": 600,
+      "stock_thickness_mm": 18,
+      "grain_axis": "y",
+      "position_mm": [
+        582,
+        0,
+        0
+      ],
+      "axis_permutation": [
+        "y",
+        "z",
+        "x"
+      ]
+    },
+    {
+      "part_id": "bottom",
+      "material_id": "plywood",
+      "stock_length_mm": 564,
+      "stock_width_mm": 300,
+      "stock_thickness_mm": 18,
+      "grain_axis": "x",
+      "position_mm": [
+        18,
+        0,
+        0
+      ],
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "part_id": "top",
+      "material_id": "plywood",
+      "stock_length_mm": 564,
+      "stock_width_mm": 300,
+      "stock_thickness_mm": 18,
+      "grain_axis": "x",
+      "position_mm": [
+        18,
+        0,
+        582
+      ],
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "part_id": "shelf",
+      "material_id": "shelf_stock",
+      "stock_length_mm": 564,
+      "stock_width_mm": 300,
+      "stock_thickness_mm": 16,
+      "grain_axis": "x",
+      "position_mm": [
+        18,
+        0,
+        280
+      ],
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ]
+    }
+  ]
+}

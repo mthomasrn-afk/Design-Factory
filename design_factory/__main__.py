@@ -14,12 +14,16 @@ from .contracts import (CAD,SCENE,REGISTRY,JobError,bounded,json_load,local_arti
                         validate_concept,validate_task,write_json)
 from .execution import run
 from .oracle import mesh_checks,supporting_files
+from .stock_contract import DESCRIPTOR as STOCK, OP as STOCK_OP, validate_task_v2
+from .stock_oracle import verify_exchange
 
 HERE=Path(__file__).resolve().parent
 MEDIA={"native-cad":"application/x-freecad","step":"model/step","mesh":"application/json",
        "drawing":"image/svg+xml","bom":"text/csv","preview":"image/svg+xml",
+       "parts-mesh":"application/json","parts":"application/json","cutlist":"text/csv",
        "native-scene":"application/x-blender","render":"image/png","scene-settings":"application/json"}
-UNITS={"native-cad":"mm","step":"mm","mesh":"mm","drawing":"mm","bom":"mm","native-scene":"m","scene-settings":"m"}
+UNITS={"native-cad":"mm","step":"mm","mesh":"mm","drawing":"mm","bom":"mm","native-scene":"m","scene-settings":"m",
+       "parts-mesh":"mm","parts":"mm","cutlist":"mm"}
 
 def execute(argv,work,limits,records,*,scratch_mib=0):
     info=run(argv,work,limits,scratch_mib=scratch_mib)
@@ -80,6 +84,32 @@ def cad(a,work,staged,gen,spec,limits,records):
         raise JobError("failed","VALIDATOR_MUTATED_ARTIFACT")
     return assets, metrics["tool_version"], checks+metrics["checks"],metrics
 
+def stock_cad(a,work,staged,gen,spec,limits,records):
+    exe=configured_path(a.freecad_python)
+    lib=configured_path(a.freecad_lib,True)
+    if not (lib/"FreeCAD.so").is_file():
+        raise JobError("blocked","MISSING_FREECAD_LIBRARY")
+    execute([exe,"-B",HERE/STOCK.producer,lib,gen,staged["concept"]],work,limits,records)
+    assets={role:gen/name for role,name in STOCK.output_roles}
+    if {p.name for p in gen.iterdir()}!={p.name for p in assets.values()}:
+        raise JobError("failed","UNEXPECTED_ARTIFACT")
+    before=identity(assets,limits["artifact_mib"]<<20)
+    try:
+        checks=verify_exchange(gen,spec)
+    except (JobError,ValueError,TypeError,KeyError,OSError,ArithmeticError,SyntaxError):
+        raise JobError("failed","EXCHANGE_VALIDATION") from None
+    verify_dir=work/"verify"
+    verify_dir.mkdir()
+    execute([exe,"-B",HERE/STOCK.verifier,lib,gen,staged["concept"],verify_dir],work,limits,records)
+    metrics=json_load(verify_dir/"validation.json",1<<20)
+    if metrics.get("tool_version")!=STOCK.native_version:
+        raise JobError("blocked","UNSUPPORTED_NATIVE_VERSION")
+    if type(metrics.get("checks")) is not list or not metrics["checks"]:
+        raise JobError("failed","NATIVE_VALIDATION")
+    if identity(assets,limits["artifact_mib"]<<20)!=before:
+        raise JobError("failed","VALIDATOR_MUTATED_ARTIFACT")
+    return assets,metrics["tool_version"],checks+metrics["checks"],metrics
+
 def scene(a,work,staged,gen,spec,limits,records):
     # Require the completed CAD manifest hash through independent caller context.
     stage_manifest=staged["cad-manifest"]
@@ -138,7 +168,11 @@ def build(a,result):
     require(input_root!=output_root and input_root not in output_root.parents and output_root not in input_root.parents,
             "OVERLAPPING_ROOTS")
     require(Path(a.task).name==a.task,"INVALID_TASK_PATH")
-    task=validate_task(json_load(local_artifact(input_root,a.task),65536))
+    raw=json_load(local_artifact(input_root,a.task),65536)
+    is_stock=type(raw) is dict and type(raw.get("schema_version")) is int and raw["schema_version"]==2
+    task=(validate_task_v2 if is_stock else validate_task)(raw)
+    if is_stock:
+        result["schema_version"]=2
     result["task_id"]=task["task_id"]
     result["operation"]=task["operation"]
     require(a.approved_concept==task["concept_sha256"],"UNAPPROVED_CONCEPT")
@@ -163,8 +197,8 @@ def build(a,result):
         concept=json_load(staged["concept"],65536)
         require(hashlib.sha256(staged["concept"].read_bytes()).hexdigest()==a.approved_concept,
                 "UNAPPROVED_CONCEPT")
-        spec=validate_concept(concept)
-        adapt=cad if task["operation"]=="freecad.build-table" else scene
+        spec=(STOCK.concept_validator if is_stock else validate_concept)(concept)
+        adapt=stock_cad if is_stock else (cad if task["operation"]=="freecad.build-table" else scene)
         assets,version,checks,metrics=adapt(a,work,staged,generated,spec,task["limits"],result["processes"])
         if {p.name for p in generated.iterdir()}!={p.name for p in assets.values()}:
             raise JobError("failed","UNEXPECTED_ARTIFACT")
@@ -190,7 +224,7 @@ def build(a,result):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version",action="version",version="design-factory 0.1.1")
+    parser.add_argument("--version",action="version",version="design-factory 0.2.0")
     p=parser.add_subparsers(dest="cmd",required=True)
     p.add_parser("capabilities")
     r=p.add_parser("run")
@@ -200,7 +234,7 @@ def main():
         r.add_argument("--"+name)
     a=parser.parse_args()
     if a.cmd=="capabilities":
-        print(json.dumps(REGISTRY,sort_keys=True))
+        print(json.dumps({**REGISTRY,STOCK_OP:STOCK.assets},sort_keys=True))
         return 0
     result={"schema_version":1,"task_id":None,"operation":None,"status":"failed","code":"UNPROVEN",
             "inputs":[],"artifacts":[],"processes":[]}

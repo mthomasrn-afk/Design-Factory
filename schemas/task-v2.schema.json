@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+    },
+    "operation": {
+      "const": "freecad.build-stock-assembly"
+    },
+    "concept_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "unit": {
+          "const": "mm"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "unit"
+      ]
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "const": "concept"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "path",
+          "sha256"
+        ]
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "enum": [
+          "native-cad",
+          "step",
+          "parts-mesh",
+          "parts",
+          "bom",
+          "cutlist",
+          "drawing",
+          "preview"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 90
+        },
+        "memory_mib": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 6144
+        },
+        "artifact_mib": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "seconds",
+        "memory_mib",
+        "artifact_mib"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "operation",
+    "concept_sha256",
+    "parameters",
+    "inputs",
+    "outputs",
+    "limits"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "freecad.build-table"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "enum": [
+                    "concept"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "role",
+                "path",
+                "sha256"
+              ]
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "minItems": 6,
+            "maxItems": 6,
+            "items": {
+              "enum": [
+                "native-cad",
+                "step",
+                "mesh",
+                "drawing",
+                "bom",
+                "preview"
+              ]
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "blender.render-table"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "inputs": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "enum": [
+                    "concept",
+                    "mesh",
+                    "cad-manifest"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "role",
+                "path",
+                "sha256"
+              ]
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "enum": [
+                "native-scene",
+                "render",
+                "scene-settings"
+              ]
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    }
+  ]
+}

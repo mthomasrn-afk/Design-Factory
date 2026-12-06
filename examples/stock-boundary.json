@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "unit": "mm",
+  "label": "Sixteen board boundary fixture",
+  "coordinate_frame": "right-handed z-up",
+  "parts": [
+    {
+      "part_id": "edge",
+      "material_id": "boundary_stock",
+      "stock_length_mm": 4096,
+      "stock_width_mm": 1,
+      "stock_thickness_mm": 1,
+      "grain_axis": "x",
+      "position_mm": [
+        0,
+        0,
+        0
+      ],
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "part_id": "p01",
+      "material_id": "small_stock",
+      "stock_length_mm": 1,
+      "stock_width_mm": 1,
+      "stock_thickness_mm": 1,
+      "grain_axis": "x",
+      "position_mm": [
+        0,
+        1,
+        0
+      ],
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "part_id": "p02",
+      "material_id": "small_stock",
+      "stock_length_mm": 1,
+      "stock_width_mm": 1,
+      "stock_thickness_mm": 1,
+      "grain_axis": "z",
+      "position_mm": [
+        1,
+        1,
+        0
+      ],
+      "axis_permutation": [
+        "z",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "part_id": "p03",
+      "material_id": "small_stock",
+      "stock_length_mm": 1,
+      "stock_width_mm": 1,
+      "stock_thickness_mm": 1,
+      "grain_axis": "x",
+      "position_mm": [
+        2,
+        1,
+        0
+      ],
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "part_id": "p04",
+      "material_id": "small_stock",
+      "stock_length_mm": 1,
+      "stock_width_mm": 1,
+      "stock_thickness_mm": 1,
+      "grain_axis": "z",
+      "position_mm": [
+        3,
+        1,
+        0
+      ],
+      "axis_permutation": [
+        "z",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "part_id": "p05",
+      "material_id": "small_stock",
+      "stock_length_mm": 1,
+      "stock_width_mm": 1,
+      "stock_thickness_mm": 1,
+      "grain_axis": "x",
+      "position_mm": [
+        4,
+        1,
+        0
+      ],
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "part_id": "p06",
+      "material_id": "small_stock",
+      "stock_length_mm": 1,
+      "stock_width_mm": 1,
+      "stock_thickness_mm": 1,
+      "grain_axis": "z",
+      "position_mm": [
+        5,
+        1,
+        0
+      ],
+      "axis_permutation": [
+        "z",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "part_id": "p07",
+      "material_id": "small_stock",
+      "stock_length_mm": 1,
+      "stock_width_mm": 1,
+      "stock_thickness_mm": 1,
+      "grain_axis": "x",
+      "position_mm": [
+        6,
+        1,
+        0
+      ],
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "part_id": "p08",
+      "material_id": "small_stock",
+      "stock_length_mm": 1,
+      "stock_width_mm": 1,
+      "stock_thickness_mm": 1,
+      "grain_axis": "z",
+      "position_mm": [
+        7,
+        1,
+        0
+      ],
+      "axis_permutation": [
+        "z",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "part_id": "p09",
+      "material_id": "small_stock",
+      "stock_length_mm": 1,
+      "stock_width_mm": 1,
+      "stock_thickness_mm": 1,
+      "grain_axis": "x",
+      "position_mm": [
+        8,
+        1,
+        0
+      ],
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "part_id": "p10",
+      "material_id": "small_stock",
+      "stock_length_mm": 1,
+      "stock_width_mm": 1,
+      "stock_thickness_mm": 1,
+      "grain_axis": "z",
+      "position_mm": [
+        9,
+        1,
+        0
+      ],
+      "axis_permutation": [
+        "z",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "part_id": "p11",
+      "material_id": "small_stock",
+      "stock_length_mm": 1,
+      "stock_width_mm": 1,
+      "stock_thickness_mm": 1,
+      "grain_axis": "x",
+      "position_mm": [
+        10,
+        1,
+        0
+      ],
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "part_id": "p12",
+      "material_id": "small_stock",
+      "stock_length_mm": 1,
+      "stock_width_mm": 1,
+      "stock_thickness_mm": 1,
+      "grain_axis": "z",
+      "position_mm": [
+        11,
+        1,
+        0
+      ],
+      "axis_permutation": [
+        "z",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "part_id": "p13",
+      "material_id": "small_stock",
+      "stock_length_mm": 1,
+      "stock_width_mm": 1,
+      "stock_thickness_mm": 1,
+      "grain_axis": "x",
+      "position_mm": [
+        12,
+        1,
+        0
+      ],
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ]
+    },
+    {
+      "part_id": "p14",
+      "material_id": "small_stock",
+      "stock_length_mm": 1,
+      "stock_width_mm": 1,
+      "stock_thickness_mm": 1,
+      "grain_axis": "z",
+      "position_mm": [
+        13,
+        1,
+        0
+      ],
+      "axis_permutation": [
+        "z",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "part_id": "endpoint",
+      "material_id": "small_stock",
+      "stock_length_mm": 1,
+      "stock_width_mm": 1,
+      "stock_thickness_mm": 1,
+      "grain_axis": "y",
+      "position_mm": [
+        4095,
+        1,
+        0
+      ],
+      "axis_permutation": [
+        "y",
+        "z",
+        "x"
+      ]
+    }
+  ]
+}

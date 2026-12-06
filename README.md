@@ -1,9 +1,9 @@
-# Design Factory 0.1.1 | synthetic CAD and scene framework
+# Design Factory 0.2.0 | synthetic CAD and scene framework
 
 Run two explicit native tools from an agent-neutral Python CLI. FreeCAD produces an editable five-part table, STEP, a millimetre mesh, BOM, dimensioned SVG and provisional concept preview. Blender turns the verified mesh into an editable scene, CPU-rendered PNG and camera/light settings. It does not replace authoritative CAD. All included samples are synthetic and non-load-rated. Not for fabrication, structural evaluation, public uploads of personal files or untrusted CAD/scripts.
 
 ### Reproduce on Linux
-Preferred synthetic qualification: Ubuntu 24.04 x64, FreeCAD 26.3.0 and Blender 4.5.17 LTS, passed on a private hosted runner. Exact SHA-256-pinned upstream provisioning and native test commands are in `.github/workflows/modern.yml`. The standalone workflow passed on a private GitHub-hosted runner in this repository; public-repository execution has not yet been verified.
+Preferred synthetic qualification: Ubuntu 24.04 x64, FreeCAD 26.3.0 and Blender 4.5.17 LTS, qualified on GitHub-hosted runners. Exact SHA-256-pinned upstream provisioning and native test commands are in `.github/workflows/modern.yml`. The accepted 0.1.1 baseline also passed the pinned workflow in the public repository. The B-01 stock assembly operation passed bounded independent engineering review and hosted synthetic qualification; no physical or local-host acceptance is implied.
 
 **Historical reference only:** older distro packages are retained for synthetic regression comparison, not for processing external files.
 
@@ -19,6 +19,29 @@ The suite generates separate input/task and output folders, confirmed geometry, 
 
 ### CLI interface
 The qualification driver uses the public CLI; it is also a worked recipe for constructing both JSON tasks. An operator supplies separate canonical, owned input/output roots, expected concept hash, and known absolute tool layout. All declared inputs are single relative basenames; nesting and symlinks are excluded. The Blender handoff additionally requires the independently trusted hash of the completed CAD result. Scene and result bind this source manifest, mesh, CAD and STEP identities. Frozen source and local module/executable arguments are operator inputs, never task-supplied paths. See schemas and docs/DESIGN.md. Treat resulting local logs and inputs as private if using an authorized local adaptation.
+
+## B-01 stock assembly
+
+The additive v2 task route `freecad.build-stock-assembly` accepts 3–16
+axis-aligned rectangular boards in integer millimetres, with stable part IDs,
+nominal materials, placements and longitudinal grain. It emits editable
+FreeCAD boxes, neutral STEP, per-part mesh and metadata, an orthographic
+outline, a provisional preview, a material-aware BOM and an unoptimized cut
+list. The v1 table and Blender scene contracts are unchanged; the old Blender
+operation does not accept stock assemblies. No structural certification,
+physical fit, fastening, purchase, joinery or manufacture is implied.
+
+From the source root, reuse the pinned FreeCAD provisioning in
+`.github/workflows/modern.yml`. The same Python binding and library paths are
+used by the public CLI tests:
+
+    python3 -B ci/qualify_stock.py "$PWD/fresh-stock-evidence" --freecad-python /absolute/freecad-python --freecad-lib /absolute/freecad-lib
+    python3 -B ci/qualify_legacy_smoke.py "$PWD/fresh-v1-evidence" --freecad-python /absolute/freecad-python --freecad-lib /absolute/freecad-lib --blender /absolute/blender
+
+See `docs/B01_CONTRACT.md` and `examples/stock-cabinet.json`. The qualification
+driver creates exact task and approval hashes and captures independently
+verified native results. Do not use test fault hooks outside disposable synthetic CI.
+The modern workflow supports unprivileged synthetic pull-request qualification. See docs/PR-CI-PROPOSAL.md for its trust boundary.
 
 ## License
 

@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "unit": {
+      "const": "mm"
+    },
+    "label": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9 ._-]{0,47}$"
+    },
+    "coordinate_frame": {
+      "const": "right-handed z-up"
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "properties": {
+          "part_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "material_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "stock_length_mm": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096
+          },
+          "stock_width_mm": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096
+          },
+          "stock_thickness_mm": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4096
+          },
+          "grain_axis": {
+            "enum": [
+              "x",
+              "y",
+              "z"
+            ]
+          },
+          "position_mm": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4096
+            }
+          },
+          "axis_permutation": {
+            "enum": [
+              [
+                "x",
+                "y",
+                "z"
+              ],
+              [
+                "y",
+                "z",
+                "x"
+              ],
+              [
+                "z",
+                "x",
+                "y"
+              ]
+            ]
+          }
+        },
+        "required": [
+          "part_id",
+          "material_id",
+          "stock_length_mm",
+          "stock_width_mm",
+          "stock_thickness_mm",
+          "grain_axis",
+          "position_mm",
+          "axis_permutation"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "axis_permutation": {
+                  "const": [
+                    "x",
+                    "y",
+                    "z"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "grain_axis": {
+                  "const": "x"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "axis_permutation": {
+                  "const": [
+                    "y",
+                    "z",
+                    "x"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "grain_axis": {
+                  "const": "y"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "axis_permutation": {
+                  "const": [
+                    "z",
+                    "x",
+                    "y"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "grain_axis": {
+                  "const": "z"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "assembly_label": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9 ._-]{0,47}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "unit",
+    "label",
+    "coordinate_frame",
+    "parts"
+  ],
+  "additionalProperties": false,
+  "description": "Part IDs must be unique and interiors nonoverlapping, checked by the CLI."
+}

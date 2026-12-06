@@ -2,6 +2,7 @@ name: Modern synthetic qualification
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
@@ -49,7 +50,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/modern-evidence/unit.log"
-          python3 -B ci/qualify.py "$RUNNER_TEMP/modern-evidence/native" --freecad-python "$RUNNER_TEMP/modern-tools/freecad-python" --freecad-lib "$(cat "$RUNNER_TEMP/freecad-lib-path")" --blender "$RUNNER_TEMP/modern-tools/blender-4.5.17-linux-x64/blender" 2>&1 | tee "$RUNNER_TEMP/modern-evidence/native.log"
+          python3 -B ci/qualify_stock.py "$RUNNER_TEMP/modern-evidence/stock" --freecad-python "$RUNNER_TEMP/modern-tools/freecad-python" --freecad-lib "$(cat "$RUNNER_TEMP/freecad-lib-path")" 2>&1 | tee "$RUNNER_TEMP/modern-evidence/stock.log"
+          python3 -B ci/qualify_legacy_smoke.py "$RUNNER_TEMP/modern-evidence/v1" --freecad-python "$RUNNER_TEMP/modern-tools/freecad-python" --freecad-lib "$(cat "$RUNNER_TEMP/freecad-lib-path")" --blender "$RUNNER_TEMP/modern-tools/blender-4.5.17-linux-x64/blender" 2>&1 | tee "$RUNNER_TEMP/modern-evidence/v1.log"
       - name: Retain synthetic compatibility evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

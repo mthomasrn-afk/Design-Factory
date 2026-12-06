@@ -1,0 +1,98 @@
+{
+  "coordinate_frame": "right-handed z-up",
+  "joints": [
+    {
+      "first_feature_id": "cross",
+      "first_id": "first",
+      "gap_um": 0,
+      "joint_id": "cross",
+      "kind": "half_lap_fit",
+      "second_feature_id": "cross",
+      "second_id": "second"
+    }
+  ],
+  "label": "Synthetic cross grain lap",
+  "parts": [
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "depth_um": 10000,
+          "face": "t_max",
+          "feature_id": "cross",
+          "kind": "half_lap",
+          "lower_um": [
+            60000,
+            0
+          ],
+          "size_um": [
+            40000,
+            40000
+          ],
+          "tool_id": "bit"
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "first",
+      "position_um": [
+        0,
+        60000,
+        0
+      ],
+      "stock_length_um": 160000,
+      "stock_thickness_um": 20000,
+      "stock_width_um": 40000
+    },
+    {
+      "axis_permutation": [
+        "y",
+        "-x",
+        "z"
+      ],
+      "features": [
+        {
+          "depth_um": 10000,
+          "face": "t_min",
+          "feature_id": "cross",
+          "kind": "half_lap",
+          "lower_um": [
+            60000,
+            0
+          ],
+          "size_um": [
+            40000,
+            40000
+          ],
+          "tool_id": "bit"
+        }
+      ],
+      "grain_axis": "y",
+      "material_id": "birch",
+      "part_id": "second",
+      "position_um": [
+        100000,
+        0,
+        0
+      ],
+      "stock_length_um": 160000,
+      "stock_thickness_um": 20000,
+      "stock_width_um": 40000
+    }
+  ],
+  "pins": [],
+  "schema_version": 1,
+  "tools": [
+    {
+      "cut_width_um": 3000,
+      "kind": "straight_router_bit",
+      "max_depth_um": 20000,
+      "tool_id": "bit"
+    }
+  ],
+  "unit": "um"
+}

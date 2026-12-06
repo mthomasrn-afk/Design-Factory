@@ -1,0 +1,541 @@
+{
+  "coordinate_frame": "right-handed z-up",
+  "joints": [
+    {
+      "bottom_clearance_um": 0,
+      "feature_id": "bottom",
+      "guest_id": "bottom",
+      "host_id": "left",
+      "joint_id": "left-bottom",
+      "kind": "rabbet_fit",
+      "side_clearance_high_um": 0,
+      "side_clearance_low_um": 0
+    },
+    {
+      "bottom_clearance_um": 200,
+      "feature_id": "shelf",
+      "guest_id": "shelf",
+      "host_id": "left",
+      "joint_id": "left-shelf",
+      "kind": "dado_fit",
+      "side_clearance_high_um": 100,
+      "side_clearance_low_um": 100
+    },
+    {
+      "bottom_clearance_um": 0,
+      "feature_id": "top",
+      "guest_id": "top",
+      "host_id": "left",
+      "joint_id": "left-top",
+      "kind": "rabbet_fit",
+      "side_clearance_high_um": 0,
+      "side_clearance_low_um": 0
+    },
+    {
+      "bottom_clearance_um": 0,
+      "feature_id": "bottom",
+      "guest_id": "bottom",
+      "host_id": "right",
+      "joint_id": "right-bottom",
+      "kind": "rabbet_fit",
+      "side_clearance_high_um": 0,
+      "side_clearance_low_um": 0
+    },
+    {
+      "bottom_clearance_um": 200,
+      "feature_id": "shelf",
+      "guest_id": "shelf",
+      "host_id": "right",
+      "joint_id": "right-shelf",
+      "kind": "dado_fit",
+      "side_clearance_high_um": 100,
+      "side_clearance_low_um": 100
+    },
+    {
+      "bottom_clearance_um": 0,
+      "feature_id": "top",
+      "guest_id": "top",
+      "host_id": "right",
+      "joint_id": "right-top",
+      "kind": "rabbet_fit",
+      "side_clearance_high_um": 0,
+      "side_clearance_low_um": 0
+    }
+  ],
+  "label": "Synthetic bounded mixed cabinet",
+  "parts": [
+    {
+      "axis_permutation": [
+        "y",
+        "z",
+        "x"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 6000,
+          "face": "t_max",
+          "feature_id": "bottom",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 18000
+        },
+        {
+          "cross_start_um": 279900,
+          "depth_um": 6000,
+          "face": "t_max",
+          "feature_id": "shelf",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 16200
+        },
+        {
+          "cross_start_um": 582000,
+          "depth_um": 6000,
+          "face": "t_max",
+          "feature_id": "top",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 18000
+        }
+      ],
+      "grain_axis": "y",
+      "material_id": "plywood",
+      "part_id": "left",
+      "position_um": [
+        3496000,
+        0,
+        0
+      ],
+      "stock_length_um": 300000,
+      "stock_thickness_um": 18000,
+      "stock_width_um": 600000
+    },
+    {
+      "axis_permutation": [
+        "y",
+        "z",
+        "x"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 6000,
+          "face": "t_min",
+          "feature_id": "bottom",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 18000
+        },
+        {
+          "cross_start_um": 279900,
+          "depth_um": 6000,
+          "face": "t_min",
+          "feature_id": "shelf",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 16200
+        },
+        {
+          "cross_start_um": 582000,
+          "depth_um": 6000,
+          "face": "t_min",
+          "feature_id": "top",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 18000
+        }
+      ],
+      "grain_axis": "y",
+      "material_id": "plywood",
+      "part_id": "right",
+      "position_um": [
+        4078000,
+        0,
+        0
+      ],
+      "stock_length_um": 300000,
+      "stock_thickness_um": 18000,
+      "stock_width_um": 600000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "bottom",
+      "position_um": [
+        3508000,
+        0,
+        0
+      ],
+      "stock_length_um": 576000,
+      "stock_thickness_um": 18000,
+      "stock_width_um": 300000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "top",
+      "position_um": [
+        3508000,
+        0,
+        582000
+      ],
+      "stock_length_um": 576000,
+      "stock_thickness_um": 18000,
+      "stock_width_um": 300000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "shelf",
+      "position_um": [
+        3508200,
+        0,
+        280000
+      ],
+      "stock_length_um": 575600,
+      "stock_thickness_um": 16000,
+      "stock_width_um": 300000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "column_pitch_um": 3000,
+          "columns": 4,
+          "depth_um": 1000,
+          "diameter_um": 1000,
+          "face": "t_max",
+          "feature_id": "peg",
+          "kind": "hole_pattern",
+          "origin_um": [
+            2000,
+            2000
+          ],
+          "row_pitch_um": 3000,
+          "rows": 4,
+          "termination": "blind",
+          "tool_id": "drill-1000"
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "panel-00",
+      "position_um": [
+        3500000,
+        320000,
+        0
+      ],
+      "stock_length_um": 60000,
+      "stock_thickness_um": 2000,
+      "stock_width_um": 40000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "column_pitch_um": 3000,
+          "columns": 4,
+          "depth_um": 1000,
+          "diameter_um": 1000,
+          "face": "t_max",
+          "feature_id": "peg",
+          "kind": "hole_pattern",
+          "origin_um": [
+            2000,
+            2000
+          ],
+          "row_pitch_um": 3000,
+          "rows": 4,
+          "termination": "blind",
+          "tool_id": "drill-1000"
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "panel-01",
+      "position_um": [
+        3585000,
+        320000,
+        0
+      ],
+      "stock_length_um": 60000,
+      "stock_thickness_um": 2000,
+      "stock_width_um": 40000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "column_pitch_um": 3000,
+          "columns": 4,
+          "depth_um": 1000,
+          "diameter_um": 1000,
+          "face": "t_max",
+          "feature_id": "peg",
+          "kind": "hole_pattern",
+          "origin_um": [
+            2000,
+            2000
+          ],
+          "row_pitch_um": 3000,
+          "rows": 4,
+          "termination": "blind",
+          "tool_id": "drill-1000"
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "panel-02",
+      "position_um": [
+        3670000,
+        320000,
+        0
+      ],
+      "stock_length_um": 60000,
+      "stock_thickness_um": 2000,
+      "stock_width_um": 40000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "column_pitch_um": 3000,
+          "columns": 4,
+          "depth_um": 1000,
+          "diameter_um": 1000,
+          "face": "t_max",
+          "feature_id": "peg",
+          "kind": "hole_pattern",
+          "origin_um": [
+            2000,
+            2000
+          ],
+          "row_pitch_um": 3000,
+          "rows": 2,
+          "termination": "blind",
+          "tool_id": "drill-1000"
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "panel-03",
+      "position_um": [
+        3755000,
+        320000,
+        0
+      ],
+      "stock_length_um": 60000,
+      "stock_thickness_um": 2000,
+      "stock_width_um": 40000
+    },
+    {
+      "axis_permutation": [
+        "z",
+        "x",
+        "y"
+      ],
+      "features": [
+        {
+          "column_pitch_um": 3000,
+          "columns": 2,
+          "depth_um": 1000,
+          "diameter_um": 1000,
+          "face": "t_max",
+          "feature_id": "peg",
+          "kind": "hole_pattern",
+          "origin_um": [
+            2000,
+            2000
+          ],
+          "row_pitch_um": 0,
+          "rows": 1,
+          "termination": "blind",
+          "tool_id": "drill-1000"
+        }
+      ],
+      "grain_axis": "z",
+      "material_id": "birch",
+      "part_id": "panel-04",
+      "position_um": [
+        3840000,
+        320000,
+        0
+      ],
+      "stock_length_um": 60000,
+      "stock_thickness_um": 2000,
+      "stock_width_um": 40000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "panel-05",
+      "position_um": [
+        3925000,
+        320000,
+        0
+      ],
+      "stock_length_um": 60000,
+      "stock_thickness_um": 2000,
+      "stock_width_um": 40000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "panel-06",
+      "position_um": [
+        3500000,
+        385000,
+        0
+      ],
+      "stock_length_um": 60000,
+      "stock_thickness_um": 2000,
+      "stock_width_um": 40000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "panel-07",
+      "position_um": [
+        3585000,
+        385000,
+        0
+      ],
+      "stock_length_um": 60000,
+      "stock_thickness_um": 2000,
+      "stock_width_um": 40000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "panel-08",
+      "position_um": [
+        3670000,
+        385000,
+        0
+      ],
+      "stock_length_um": 60000,
+      "stock_thickness_um": 2000,
+      "stock_width_um": 40000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "panel-09",
+      "position_um": [
+        3755000,
+        385000,
+        0
+      ],
+      "stock_length_um": 60000,
+      "stock_thickness_um": 2000,
+      "stock_width_um": 40000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "panel-10",
+      "position_um": [
+        3840000,
+        385000,
+        0
+      ],
+      "stock_length_um": 60000,
+      "stock_thickness_um": 2000,
+      "stock_width_um": 40000
+    }
+  ],
+  "pins": [],
+  "schema_version": 1,
+  "tools": [
+    {
+      "cut_width_um": 6000,
+      "kind": "straight_router_bit",
+      "max_depth_um": 6000,
+      "tool_id": "bit"
+    },
+    {
+      "diameter_um": 1000,
+      "kind": "drill_bit",
+      "max_depth_um": 30000,
+      "tool_id": "drill-1000"
+    }
+  ],
+  "unit": "um"
+}

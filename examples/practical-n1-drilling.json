@@ -1,0 +1,127 @@
+{
+  "coordinate_frame": "right-handed z-up",
+  "joints": [],
+  "label": "Synthetic drill panel",
+  "parts": [
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "column_pitch_um": 30000,
+          "columns": 4,
+          "depth_um": 10000,
+          "diameter_um": 5000,
+          "face": "t_max",
+          "feature_id": "row",
+          "kind": "hole_pattern",
+          "origin_um": [
+            30000,
+            30000
+          ],
+          "row_pitch_um": 0,
+          "rows": 1,
+          "termination": "blind",
+          "tool_id": "drill-5000"
+        },
+        {
+          "center_um": [
+            200000,
+            100000
+          ],
+          "diameter_um": 8000,
+          "face": "t_min",
+          "feature_id": "through",
+          "kind": "through_hole",
+          "tool_id": "drill-8000"
+        },
+        {
+          "column_pitch_um": 25000,
+          "columns": 2,
+          "depth_um": 8000,
+          "diameter_um": 5000,
+          "face": "t_max",
+          "feature_id": "grid",
+          "kind": "hole_pattern",
+          "origin_um": [
+            30000,
+            100000
+          ],
+          "row_pitch_um": 25000,
+          "rows": 2,
+          "termination": "blind",
+          "tool_id": "drill-5000"
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "panel",
+      "position_um": [
+        0,
+        0,
+        0
+      ],
+      "stock_length_um": 300000,
+      "stock_thickness_um": 18000,
+      "stock_width_um": 200000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "center_um": [
+            20000,
+            9000
+          ],
+          "depth_um": 8000,
+          "diameter_um": 4000,
+          "face": "l_min",
+          "feature_id": "end",
+          "kind": "blind_hole",
+          "tool_id": "drill-4000"
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "birch",
+      "part_id": "endgrain",
+      "position_um": [
+        320000,
+        0,
+        0
+      ],
+      "stock_length_um": 60000,
+      "stock_thickness_um": 18000,
+      "stock_width_um": 40000
+    }
+  ],
+  "pins": [],
+  "schema_version": 1,
+  "tools": [
+    {
+      "diameter_um": 5000,
+      "kind": "drill_bit",
+      "max_depth_um": 30000,
+      "tool_id": "drill-5000"
+    },
+    {
+      "diameter_um": 8000,
+      "kind": "drill_bit",
+      "max_depth_um": 30000,
+      "tool_id": "drill-8000"
+    },
+    {
+      "diameter_um": 4000,
+      "kind": "drill_bit",
+      "max_depth_um": 30000,
+      "tool_id": "drill-4000"
+    }
+  ],
+  "unit": "um"
+}

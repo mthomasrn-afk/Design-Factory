@@ -1,0 +1,6 @@
+# Ubuntu Jammy amd64. APT verifies signed Release and dependency packages.
+freecad-python3 0.19.2+dfsg1-3ubuntu1 fef2b40509b09d72f1b51f491f407a2514a9361f26d1d7837318e0bdc66d320e
+libfreecad-python3-0.19 0.19.2+dfsg1-3ubuntu1 c774957cea3b2788b4f44407271dce0dd99d076941523fe10da5428dfe80152e
+freecad-common 0.19.2+dfsg1-3ubuntu1 4caa2a2a89caa152152eeb3a26c75ac5c9897986a0b16d45adb328a0e1f65e74
+blender 3.0.1+dfsg-7 3347e6dd07af9f4746449065bc8b485a6193edb34bea84d8600781d224733c84
+blender-data 3.0.1+dfsg-7 26e723d5fb74c1f00336373f4da49083032f4f98a3ffd1ada4554552c60580e8

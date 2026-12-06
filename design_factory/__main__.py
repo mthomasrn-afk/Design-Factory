@@ -1,0 +1,219 @@
+"""Design Factory CLI; run from an unpacked checkout with Python 3.10+."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import sys
+import tempfile
+
+from .contracts import (CAD,SCENE,REGISTRY,JobError,bounded,json_load,local_artifact,read_root,require,sha,
+                        validate_concept,validate_task,write_json)
+from .execution import run
+from .oracle import mesh_checks,supporting_files
+
+HERE=Path(__file__).resolve().parent
+MEDIA={"native-cad":"application/x-freecad","step":"model/step","mesh":"application/json",
+       "drawing":"image/svg+xml","bom":"text/csv","preview":"image/svg+xml",
+       "native-scene":"application/x-blender","render":"image/png","scene-settings":"application/json"}
+UNITS={"native-cad":"mm","step":"mm","mesh":"mm","drawing":"mm","bom":"mm","native-scene":"m","scene-settings":"m"}
+
+def execute(argv,work,limits,records,*,scratch_mib=0):
+    info=run(argv,work,limits,scratch_mib=scratch_mib)
+    records.append(info)
+    if info["timed_out"]:
+        raise JobError("timeout","WORKER_TIMEOUT")
+    if info["exit"]==-signal.SIGXFSZ:
+        raise JobError("failed","WORKER_SCRATCH_FILE_LIMIT")
+    if info["exit"]:
+        raise JobError("failed","WORKER_FAILED")
+
+def identity(paths,limit):
+    rows={}
+    try:
+        for role,p in paths.items():
+            dig,n=sha(p,limit)
+            rows[role]={"role":role,"path":p.name,"sha256":dig,"size":n,
+                        "media_type":MEDIA[role],"unit":UNITS.get(role)}
+    except (OSError,JobError):
+        raise JobError("failed","INVALID_ARTIFACT") from None
+    if sum(row["size"] for row in rows.values())>limit:
+        raise JobError("failed","ARTIFACT_TOTAL_LIMIT")
+    return rows
+
+def configured_path(raw,directory=False):
+    if not raw:
+        raise JobError("blocked","MISSING_TOOL")
+    p=Path(raw)
+    if not p.is_absolute() or not (p.is_dir() if directory else p.is_file() and os.access(p,os.X_OK)):
+        raise JobError("blocked","MISSING_TOOL")
+    return p.resolve()
+
+def cad(a,work,staged,gen,spec,limits,records):
+    exe=configured_path(a.freecad_python)
+    lib=configured_path(a.freecad_lib,True)
+    if not (lib/"FreeCAD.so").is_file():
+        raise JobError("blocked","MISSING_FREECAD_LIBRARY")
+    native=[exe,"-B"]
+    execute([*native,HERE/"freecad_build.py",lib,gen,staged["concept"]],work,limits,records)
+    assets={r:gen/n for r,n in CAD.items()}
+    before=identity(assets,limits["artifact_mib"]<<20)
+    try:
+        mesh=json_load(assets["mesh"])
+        names=mesh_checks(mesh,spec)
+        checks=supporting_files(gen,spec)+["mesh-bounds-topology-volume"]
+    except (JobError,OSError,ValueError):
+        raise JobError("failed","EXCHANGE_VALIDATION") from None
+    verify_dir=work/"verify"
+    verify_dir.mkdir()
+    try:
+        execute([*native,HERE/"freecad_verify.py",lib,gen,staged["concept"],verify_dir],work,limits,records)
+        metrics=json_load(verify_dir/"validation.json")
+        if set(metrics["before"]["native"])!=set(names) or set(metrics["after"]["step"])!=set(names):
+            raise ValueError()
+    except (OSError,ValueError,TypeError,KeyError):
+        raise JobError("failed","NATIVE_VALIDATION") from None
+    if identity(assets,limits["artifact_mib"]<<20)!=before:
+        raise JobError("failed","VALIDATOR_MUTATED_ARTIFACT")
+    return assets, metrics["tool_version"], checks+metrics["checks"],metrics
+
+def scene(a,work,staged,gen,spec,limits,records):
+    # Require the completed CAD manifest hash through independent caller context.
+    stage_manifest=staged["cad-manifest"]
+    manifested,manifest_size=sha(stage_manifest)
+    if not a.approved_cad_manifest or manifested!=a.approved_cad_manifest:
+        raise JobError("invalid_input","UNAPPROVED_CAD_MANIFEST")
+    old=json_load(stage_manifest)
+    try:
+        if (old["schema_version"]!=1 or old["status"]!="success" or old["operation"]!="freecad.build-table"
+                or old["concept_sha256"]!=a.approved_concept or "step-reopened" not in old["checks"]):
+            raise ValueError()
+        rows=old["artifacts"]
+        if len(rows)!=len(CAD) or {r["role"]:r["path"] for r in rows}!=CAD:
+            raise ValueError()
+        indexed={r["role"]:r for r in rows}
+        mesh=staged["mesh"]
+        mesh_dig,mesh_size=sha(mesh)
+        if mesh_dig!=indexed["mesh"]["sha256"] or mesh_size!=indexed["mesh"]["size"]:
+            raise ValueError()
+        trace={"concept_sha256":a.approved_concept,"cad_manifest_sha256":manifested,
+               "mesh_sha256":mesh_dig,"native_cad_sha256":indexed["native-cad"]["sha256"],
+               "step_sha256":indexed["step"]["sha256"]}
+        if any(not isinstance(d,str) or len(d)!=64 or any(x not in "0123456789abcdef" for x in d) for d in trace.values()):
+            raise ValueError()
+    except (ValueError,TypeError,KeyError,JobError):
+        raise JobError("invalid_input","CAD_LINEAGE_MISMATCH") from None
+    try:
+        input_mesh=json_load(mesh)
+        mesh_checks(input_mesh,spec)
+    except (ValueError,JobError):
+        raise JobError("invalid_input","MESH_GEOMETRY_MISMATCH") from None
+    trace_path=work/"trace.json"
+    write_json(trace_path,trace)
+    exact_blender=configured_path(a.blender)
+    args=[exact_blender,"--background","--factory-startup","--disable-autoexec","--threads","2","--python-exit-code","7","--python"]
+    execute([*args,HERE/"blender_build.py","--",gen,mesh,trace_path],work,limits,records,scratch_mib=256)
+    assets={r:gen/n for r,n in SCENE.items()}
+    before=identity(assets,limits["artifact_mib"]<<20)
+    verify_dir=work/"verify"
+    verify_dir.mkdir()
+    try:
+        execute([*args,HERE/"blender_verify.py","--",gen,staged["concept"],trace_path,verify_dir],work,limits,records,scratch_mib=256)
+        metrics=json_load(verify_dir/"validation.json")
+        if set(metrics["world_bounds_mm"])!={"Top","Leg1","Leg2","Leg3","Leg4"} or metrics["trace"]!=trace:
+            raise ValueError()
+    except (OSError,ValueError,TypeError,KeyError):
+        raise JobError("failed","SCENE_VALIDATION") from None
+    if identity(assets,limits["artifact_mib"]<<20)!=before:
+        raise JobError("failed","VALIDATOR_MUTATED_ARTIFACT")
+    return assets,metrics["version"],metrics["checks"],metrics
+
+def build(a,result):
+    if sys.platform!="linux":
+        raise JobError("blocked","LINUX_ONLY")
+    input_root, output_root=read_root(a.input_root),read_root(a.output_root)
+    require(input_root!=output_root and input_root not in output_root.parents and output_root not in input_root.parents,
+            "OVERLAPPING_ROOTS")
+    require(Path(a.task).name==a.task,"INVALID_TASK_PATH")
+    task=validate_task(json_load(local_artifact(input_root,a.task),65536))
+    result["task_id"]=task["task_id"]
+    result["operation"]=task["operation"]
+    require(a.approved_concept==task["concept_sha256"],"UNAPPROVED_CONCEPT")
+    final=local_artifact(output_root,task["task_id"])
+    if final.exists() or final.is_symlink():
+        raise JobError("blocked","OUTPUT_EXISTS")
+    with tempfile.TemporaryDirectory(prefix=".design-",dir=output_root) as name:
+        work=Path(name)
+        generated=work/"artifacts"
+        generated.mkdir()
+        staged={}
+        for row in task["inputs"]:
+            original=local_artifact(input_root,row["path"])
+            b=bounded(original,4<<20)
+            d=hashlib.sha256(b).hexdigest()
+            require(d==row["sha256"],"INPUT_HASH_MISMATCH")
+            p=work/("input-"+row["role"]+".json")
+            with p.open("xb") as f:
+                f.write(b)
+            staged[row["role"]]=p
+            result["inputs"].append(dict(row,size=len(b)))
+        concept=json_load(staged["concept"],65536)
+        require(hashlib.sha256(staged["concept"].read_bytes()).hexdigest()==a.approved_concept,
+                "UNAPPROVED_CONCEPT")
+        spec=validate_concept(concept)
+        adapt=cad if task["operation"]=="freecad.build-table" else scene
+        assets,version,checks,metrics=adapt(a,work,staged,generated,spec,task["limits"],result["processes"])
+        if {p.name for p in generated.iterdir()}!={p.name for p in assets.values()}:
+            raise JobError("failed","UNEXPECTED_ARTIFACT")
+        manifest=identity(assets,task["limits"]["artifact_mib"]<<20)
+        # mkdir is the no-clobber transaction reservation. A hard kill can leave an incomplete
+        # directory, never a partly written completion marker. Inspect; do not overwrite it.
+        try:
+            final.mkdir(mode=0o700)
+        except FileExistsError:
+            raise JobError("blocked","OUTPUT_EXISTS") from None
+        try:
+            for p in assets.values():
+                p.replace(final/p.name)
+            completed={**result,"status":"success","code":"OK","artifacts":list(manifest.values()),
+                       "concept_sha256":a.approved_concept,"tool_version":version,"checks":checks,"measurements":metrics}
+            marker=work/"completed.json"
+            write_json(marker,completed)
+            marker.replace(final/"result.json")
+        except BaseException:
+            shutil.rmtree(final)
+            raise
+        result.update(completed)
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version",action="version",version="design-factory 0.1.1")
+    p=parser.add_subparsers(dest="cmd",required=True)
+    p.add_parser("capabilities")
+    r=p.add_parser("run")
+    for name in ("task","input-root","output-root","approved-concept"):
+        r.add_argument("--"+name,required=True)
+    for name in ("freecad-python","freecad-lib","blender","approved-cad-manifest"):
+        r.add_argument("--"+name)
+    a=parser.parse_args()
+    if a.cmd=="capabilities":
+        print(json.dumps(REGISTRY,sort_keys=True))
+        return 0
+    result={"schema_version":1,"task_id":None,"operation":None,"status":"failed","code":"UNPROVEN",
+            "inputs":[],"artifacts":[],"processes":[]}
+    try:
+        build(a,result)
+    except JobError as e:
+        result.update(status=e.status,code=e.code)
+    except (OSError,ValueError,RuntimeError):
+        result.update(status="failed",code="IO_OR_VALIDATION")
+    except KeyboardInterrupt:
+        result.update(status="failed",code="INTERRUPTED")
+    print(json.dumps(result,sort_keys=True,allow_nan=False))
+    return {"success":0,"invalid_input":2,"unsupported":3,"failed":4,"timeout":5,"blocked":6}[result["status"]]
+
+if __name__=="__main__":
+    raise SystemExit(main())

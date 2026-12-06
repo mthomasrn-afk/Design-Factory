@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "label": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{0,39}$"
+    },
+    "unit": {
+      "const": "mm"
+    },
+    "top_material": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{0,39}$"
+    },
+    "leg_material": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9 -]{0,39}$"
+    },
+    "top_width": {
+      "type": "integer",
+      "minimum": 200,
+      "maximum": 1200
+    },
+    "top_depth": {
+      "type": "integer",
+      "minimum": 150,
+      "maximum": 900
+    },
+    "top_thickness": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 64
+    },
+    "leg_width": {
+      "type": "integer",
+      "minimum": 15,
+      "maximum": 100
+    },
+    "leg_height": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 900
+    },
+    "inset": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "label",
+    "unit",
+    "top_material",
+    "leg_material",
+    "top_width",
+    "top_depth",
+    "top_thickness",
+    "leg_width",
+    "leg_height",
+    "inset"
+  ]
+}

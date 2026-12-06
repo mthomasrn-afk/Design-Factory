@@ -1,0 +1,33 @@
+name: Historical synthetic reference qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Provision signed and pinned native packages
+        shell: bash
+        run: bash ci/provision.sh "$RUNNER_TEMP/design-evidence"
+      - name: Test real CAD then CPU visualization
+        shell: bash
+        run: |
+          set -euo pipefail
+          native="$(dpkg -L libfreecad-python3-0.19 | grep '/FreeCAD.so$')"
+          /usr/bin/python3 --version > "$RUNNER_TEMP/design-evidence/host.txt"
+          uname -srmo >> "$RUNNER_TEMP/design-evidence/host.txt"
+          /usr/bin/python3 -B -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/design-evidence/unit.log"
+          /usr/bin/python3 -B ci/qualify.py "$RUNNER_TEMP/design-evidence/native" --freecad-python /usr/bin/python3 --freecad-lib "$(dirname "$native")" --blender /usr/bin/blender 2>&1 | tee "$RUNNER_TEMP/design-evidence/native.log"
+      - name: Retain bounded synthetic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: synthetic-evidence
+          path: ${{ runner.temp }}/design-evidence/
+          retention-days: 7
+          if-no-files-found: error

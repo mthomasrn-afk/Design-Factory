@@ -1,0 +1,60 @@
+name: Modern synthetic qualification
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  modern:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Provision pinned upstream packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/modern-evidence"
+          mkdir -p "$evidence" "$RUNNER_TEMP/modern-tools"
+          cd "$RUNNER_TEMP/modern-tools"
+          curl --fail --location --retry 2 --max-time 300 --proto '=https' -o freecad.AppImage https://github.com/FreeCAD/FreeCAD/releases/download/26.3/FreeCAD_26.3-Linux-x86_64.AppImage
+          printf '%s  freecad.AppImage\n' e2028091b1e4168ce75f62f49e9a6694932f7865911a712efed1368ee96c39b2 | sha256sum --check --strict
+          chmod +x freecad.AppImage
+          ./freecad.AppImage --appimage-extract > "$RUNNER_TEMP/freecad-extract.log"
+          lib=$(find "$PWD/squashfs-root/usr" -name FreeCAD.so -type f -print -quit)
+          test -n "$lib"
+          test -x "$PWD/squashfs-root/usr/bin/python"
+          cat > "$PWD/freecad-python" <<'WRAPPER'
+          #!/bin/bash
+          set -euo pipefail
+          here=$(dirname "$(readlink -f "$0")")/squashfs-root/usr
+          export LD_LIBRARY_PATH="$here/lib"
+          export PYTHONNOUSERSITE=1
+          export QT_QPA_PLATFORM=offscreen
+          exec "$here/bin/python" "$@"
+          WRAPPER
+          chmod +x freecad-python
+          ./freecad-python -B -c 'import sys;sys.path.insert(0,sys.argv[1]);import FreeCAD,Part; print(FreeCAD.Version()); print(Part.makeBox(2,3,4).Volume)' "$(dirname "$lib")" | tee "$evidence/freecad-probe.txt"
+          printf '%s\n' "$(dirname "$lib")" > "$RUNNER_TEMP/freecad-lib-path"
+          curl --fail --location --retry 2 --max-time 300 --proto '=https' -o blender-4.5.17-linux-x64.tar.xz https://download.blender.org/release/Blender4.5/blender-4.5.17-linux-x64.tar.xz
+          printf '%s  blender-4.5.17-linux-x64.tar.xz\n' b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d | sha256sum --check --strict
+          tar -xJf blender-4.5.17-linux-x64.tar.xz
+          ./blender-4.5.17-linux-x64/blender --version | tee "$evidence/blender-version.txt"
+          sha256sum freecad.AppImage blender-4.5.17-linux-x64.tar.xz > "$evidence/observed.sha256"
+      - name: Qualify native chain
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/modern-evidence/unit.log"
+          python3 -B ci/qualify.py "$RUNNER_TEMP/modern-evidence/native" --freecad-python "$RUNNER_TEMP/modern-tools/freecad-python" --freecad-lib "$(cat "$RUNNER_TEMP/freecad-lib-path")" --blender "$RUNNER_TEMP/modern-tools/blender-4.5.17-linux-x64/blender" 2>&1 | tee "$RUNNER_TEMP/modern-evidence/native.log"
+      - name: Retain synthetic compatibility evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: modern-evidence
+          path: ${{ runner.temp }}/modern-evidence/
+          retention-days: 7
+          if-no-files-found: error

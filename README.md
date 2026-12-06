@@ -1,2 +1,25 @@
-# Design-Factory
-Agent-independent engineering design and automation framework
+# Design Factory 0.1.1 | synthetic CAD and scene framework
+
+Run two explicit native tools from an agent-neutral Python CLI. FreeCAD produces an editable five-part table, STEP, a millimetre mesh, BOM, dimensioned SVG and provisional concept preview. Blender turns the verified mesh into an editable scene, CPU-rendered PNG and camera/light settings. It does not replace authoritative CAD. All included samples are synthetic and non-load-rated. Not for fabrication, structural evaluation, public uploads of personal files or untrusted CAD/scripts.
+
+### Reproduce on Linux
+Preferred synthetic qualification: Ubuntu 24.04 x64, FreeCAD 26.3.0 and Blender 4.5.17 LTS, passed on a private hosted runner. Exact SHA-256-pinned upstream provisioning and native test commands are in `.github/workflows/modern.yml`. The standalone workflow passed on a private GitHub-hosted runner in this repository; public-repository execution has not yet been verified.
+
+**Historical reference only:** older distro packages are retained for synthetic regression comparison, not for processing external files.
+
+Use a disposable Ubuntu 22.04 x64 environment with the package set in ci/native-packages.lock. Native tools are installed separately by the operator, not the application. The provisioning helper is intended for a disposable runner; it uses sudo/apt only when you explicitly invoke it. No private dependency and no Python dependencies beyond Python 3.10+ stdlib. Use the distro Python for FreeCAD, whose compiled module ABI must match. Unpack the source and run:
+
+    python3 -B -m design_factory --version
+    python3 -B -m design_factory capabilities
+    python3 -B -m unittest discover -s tests -v
+    native="$(dpkg -L libfreecad-python3-0.19 | grep '/FreeCAD.so$')"
+    /usr/bin/python3 -B ci/qualify.py /absolute/fresh-campaign-output --freecad-python /usr/bin/python3 --freecad-lib "$(dirname "$native")" --blender /usr/bin/blender
+
+The suite generates separate input/task and output folders, confirmed geometry, matching rerenders, a second parameter set, four boundary configurations and two rejected intermediates. Geometry-derived camera and preview fitting use a nominal 6% margin; the native scene verifier separately checks framing. Inspect observed/cad-a/table.FCStd, table.step, drawing.svg and bom.csv, and observed/scene-a/scene.blend and render.png. Each job's result.json has hashes/sizes, stable checks, exit context and bounded logs. A failed job will not return a success marker. No post-provision network requirement. Native FreeCAD headless mode is the core Python binding, not an X server/GUI or custom macro interpreter. The package lock records the v0.1.0 hosted reference environment; the historical workflow is manual-only. Windows/macOS and other native package versions are outside the tested boundary.
+
+### CLI interface
+The qualification driver uses the public CLI; it is also a worked recipe for constructing both JSON tasks. An operator supplies separate canonical, owned input/output roots, expected concept hash, and known absolute tool layout. All declared inputs are single relative basenames; nesting and symlinks are excluded. The Blender handoff additionally requires the independently trusted hash of the completed CAD result. Scene and result bind this source manifest, mesh, CAD and STEP identities. Frozen source and local module/executable arguments are operator inputs, never task-supplied paths. See schemas and docs/DESIGN.md. Treat resulting local logs and inputs as private if using an authorized local adaptation.
+
+## License
+
+Design Factory's original source, scripts, workflows, schemas, documentation and synthetic examples are licensed under **GNU GPL-3.0-or-later**: version 3 of the GNU General Public License, or (at your option) any later version published by the Free Software Foundation. See [LICENSE](LICENSE) for the full license and [NOTICE.md](NOTICE.md) for scope, third-party dependencies and attribution. There is no warranty, to the extent permitted by applicable law. FreeCAD and Blender remain separately licensed upstream applications; neither is distributed in this repository.

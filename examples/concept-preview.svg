@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320">
+<title>Synthetic table dimensions preview</title>
+<polygon data-part="Leg3" points="226.846,163.179 235.441,157.500 235.441,33.853 226.846,39.531" fill="#9b6338" stroke="#724524" stroke-width="1"/>
+<polygon data-part="Leg3" points="214.607,159.191 226.846,163.179 226.846,39.531 214.607,35.544" fill="#b7804e" stroke="#724524" stroke-width="1"/>
+<polygon data-part="Leg3" points="214.607,35.544 226.846,39.531 235.441,33.853 223.202,29.865" fill="#deb279" stroke="#724524" stroke-width="1"/>
+<polygon data-part="Leg4" points="365.554,208.372 374.148,202.693 374.148,79.045 365.554,84.724" fill="#9b6338" stroke="#724524" stroke-width="1"/>
+<polygon data-part="Leg1" points="158.091,208.607 166.685,202.929 166.685,79.281 158.091,84.959" fill="#9b6338" stroke="#724524" stroke-width="1"/>
+<polygon data-part="Leg4" points="353.315,204.384 365.554,208.372 365.554,84.724 353.315,80.736" fill="#b7804e" stroke="#724524" stroke-width="1"/>
+<polygon data-part="Leg1" points="145.852,204.620 158.091,208.607 158.091,84.959 145.852,80.972" fill="#b7804e" stroke="#724524" stroke-width="1"/>
+<polygon data-part="Leg4" points="353.315,80.736 365.554,84.724 374.148,79.045 361.909,75.058" fill="#deb279" stroke="#724524" stroke-width="1"/>
+<polygon data-part="Leg1" points="145.852,80.972 158.091,84.959 166.685,79.281 154.446,75.293" fill="#deb279" stroke="#724524" stroke-width="1"/>
+<polygon data-part="Top" points="135.435,72.985 298.621,126.153 384.565,69.368 221.379,16.200" fill="#deb279" stroke="#724524" stroke-width="1"/>
+<polygon data-part="Top" points="298.621,134.985 384.565,78.200 384.565,69.368 298.621,126.153" fill="#9b6338" stroke="#724524" stroke-width="1"/>
+<polygon data-part="Top" points="135.435,81.817 298.621,134.985 298.621,126.153 135.435,72.985" fill="#b7804e" stroke="#724524" stroke-width="1"/>
+<polygon data-part="Leg2" points="296.798,253.800 305.393,248.121 305.393,124.474 296.798,130.152" fill="#9b6338" stroke="#724524" stroke-width="1"/>
+<polygon data-part="Leg2" points="284.559,249.812 296.798,253.800 296.798,130.152 284.559,126.165" fill="#b7804e" stroke="#724524" stroke-width="1"/>
+<polygon data-part="Leg2" points="284.559,126.165 296.798,130.152 305.393,124.474 293.154,120.486" fill="#deb279" stroke="#724524" stroke-width="1"/>
+<text x="35" y="298" font-family="sans-serif" font-size="14">400 × 300 × 300 mm · synthetic only</text>
+</svg>

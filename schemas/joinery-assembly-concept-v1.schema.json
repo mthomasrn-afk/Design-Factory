@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "unit": {
+      "const": "um"
+    },
+    "coordinate_frame": {
+      "const": "right-handed z-up"
+    },
+    "label": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9 ._-]{0,47}$"
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "part_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "material_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "stock_length_um": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 4096000,
+            "multipleOf": 10
+          },
+          "stock_width_um": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 4096000,
+            "multipleOf": 10
+          },
+          "stock_thickness_um": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 4096000,
+            "multipleOf": 10
+          },
+          "grain_axis": {
+            "enum": [
+              "x",
+              "y",
+              "z"
+            ]
+          },
+          "position_um": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4096000,
+              "multipleOf": 10
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "axis_permutation": {
+            "enum": [
+              [
+                "x",
+                "y",
+                "z"
+              ],
+              [
+                "y",
+                "z",
+                "x"
+              ],
+              [
+                "z",
+                "x",
+                "y"
+              ]
+            ]
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feature_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+                },
+                "kind": {
+                  "enum": [
+                    "dado",
+                    "rabbet"
+                  ]
+                },
+                "face": {
+                  "enum": [
+                    "t_min",
+                    "t_max"
+                  ]
+                },
+                "run_axis": {
+                  "enum": [
+                    "l",
+                    "w"
+                  ]
+                },
+                "cross_start_um": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4096000,
+                  "multipleOf": 10
+                },
+                "width_um": {
+                  "type": "integer",
+                  "minimum": 1000,
+                  "maximum": 4096000,
+                  "multipleOf": 10
+                },
+                "depth_um": {
+                  "type": "integer",
+                  "minimum": 1000,
+                  "maximum": 4096000,
+                  "multipleOf": 10
+                },
+                "tool_id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+                }
+              },
+              "required": [
+                "feature_id",
+                "kind",
+                "face",
+                "run_axis",
+                "cross_start_um",
+                "width_um",
+                "depth_um",
+                "tool_id"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "part_id",
+          "material_id",
+          "stock_length_um",
+          "stock_width_um",
+          "stock_thickness_um",
+          "grain_axis",
+          "position_um",
+          "axis_permutation",
+          "features"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 16
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tool_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "kind": {
+            "enum": [
+              "straight_router_bit",
+              "dado_stack"
+            ]
+          },
+          "cut_width_um": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 4096000,
+            "multipleOf": 10
+          },
+          "max_depth_um": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 4096000,
+            "multipleOf": 10
+          }
+        },
+        "required": [
+          "tool_id",
+          "kind",
+          "cut_width_um",
+          "max_depth_um"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 8
+    },
+    "joints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "joint_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "host_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "feature_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "guest_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "side_clearance_low_um": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000,
+            "multipleOf": 10
+          },
+          "side_clearance_high_um": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000,
+            "multipleOf": 10
+          },
+          "bottom_clearance_um": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2000,
+            "multipleOf": 10
+          }
+        },
+        "required": [
+          "joint_id",
+          "host_id",
+          "feature_id",
+          "guest_id",
+          "side_clearance_low_um",
+          "side_clearance_high_um",
+          "bottom_clearance_um"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 32
+    }
+  },
+  "required": [
+    "schema_version",
+    "unit",
+    "coordinate_frame",
+    "label",
+    "parts",
+    "tools",
+    "joints"
+  ],
+  "additionalProperties": false
+}

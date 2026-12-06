@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "unit": {
+      "const": "um"
+    },
+    "coordinate_frame": {
+      "const": "right-handed z-up"
+    },
+    "concept_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "part_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$"
+          },
+          "vertices_um": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8192000,
+                "multipleOf": 10
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 8,
+            "maxItems": 32768,
+            "uniqueItems": true
+          },
+          "triangles": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 32767
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "uniqueItems": true
+            },
+            "minItems": 12,
+            "maxItems": 65536,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "part_id",
+          "vertices_um",
+          "triangles"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 16
+    }
+  },
+  "required": [
+    "schema_version",
+    "unit",
+    "coordinate_frame",
+    "concept_sha256",
+    "parts"
+  ],
+  "additionalProperties": false
+}

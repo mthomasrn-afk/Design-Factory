@@ -1,0 +1,96 @@
+{
+  "coordinate_frame": "right-handed z-up",
+  "joints": [
+    {
+      "bottom_clearance_um": 10,
+      "feature_id": "low",
+      "guest_id": "guest",
+      "host_id": "host",
+      "joint_id": "flush",
+      "side_clearance_high_um": 10,
+      "side_clearance_low_um": 0
+    }
+  ],
+  "label": "Alternate axes",
+  "parts": [
+    {
+      "axis_permutation": [
+        "z",
+        "x",
+        "y"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "low",
+          "kind": "rabbet",
+          "run_axis": "w",
+          "tool_id": "bit",
+          "width_um": 3000
+        },
+        {
+          "cross_start_um": 26300,
+          "depth_um": 2000,
+          "face": "t_max",
+          "feature_id": "high",
+          "kind": "rabbet",
+          "run_axis": "w",
+          "tool_id": "bit",
+          "width_um": 4000
+        },
+        {
+          "cross_start_um": 12000,
+          "depth_um": 1800,
+          "face": "t_max",
+          "feature_id": "groove",
+          "kind": "dado",
+          "run_axis": "w",
+          "tool_id": "bit",
+          "width_um": 2000
+        }
+      ],
+      "grain_axis": "z",
+      "material_id": "maple",
+      "part_id": "host",
+      "position_um": [
+        100000,
+        100000,
+        100000
+      ],
+      "stock_length_um": 30300,
+      "stock_thickness_um": 18250,
+      "stock_width_um": 20000
+    },
+    {
+      "axis_permutation": [
+        "y",
+        "z",
+        "x"
+      ],
+      "features": [],
+      "grain_axis": "y",
+      "material_id": "ash",
+      "part_id": "guest",
+      "position_um": [
+        100000,
+        96990,
+        100000
+      ],
+      "stock_length_um": 5000,
+      "stock_thickness_um": 10000,
+      "stock_width_um": 2990
+    }
+  ],
+  "schema_version": 1,
+  "tools": [
+    {
+      "cut_width_um": 1000,
+      "kind": "straight_router_bit",
+      "max_depth_um": 3000,
+      "tool_id": "bit"
+    }
+  ],
+  "unit": "um"
+}

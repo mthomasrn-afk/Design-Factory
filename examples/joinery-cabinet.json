@@ -1,0 +1,229 @@
+{
+  "coordinate_frame": "right-handed z-up",
+  "joints": [
+    {
+      "bottom_clearance_um": 0,
+      "feature_id": "bottom",
+      "guest_id": "bottom",
+      "host_id": "left",
+      "joint_id": "left-bottom",
+      "side_clearance_high_um": 0,
+      "side_clearance_low_um": 0
+    },
+    {
+      "bottom_clearance_um": 200,
+      "feature_id": "shelf",
+      "guest_id": "shelf",
+      "host_id": "left",
+      "joint_id": "left-shelf",
+      "side_clearance_high_um": 100,
+      "side_clearance_low_um": 100
+    },
+    {
+      "bottom_clearance_um": 0,
+      "feature_id": "top",
+      "guest_id": "top",
+      "host_id": "left",
+      "joint_id": "left-top",
+      "side_clearance_high_um": 0,
+      "side_clearance_low_um": 0
+    },
+    {
+      "bottom_clearance_um": 0,
+      "feature_id": "bottom",
+      "guest_id": "bottom",
+      "host_id": "right",
+      "joint_id": "right-bottom",
+      "side_clearance_high_um": 0,
+      "side_clearance_low_um": 0
+    },
+    {
+      "bottom_clearance_um": 200,
+      "feature_id": "shelf",
+      "guest_id": "shelf",
+      "host_id": "right",
+      "joint_id": "right-shelf",
+      "side_clearance_high_um": 100,
+      "side_clearance_low_um": 100
+    },
+    {
+      "bottom_clearance_um": 0,
+      "feature_id": "top",
+      "guest_id": "top",
+      "host_id": "right",
+      "joint_id": "right-top",
+      "side_clearance_high_um": 0,
+      "side_clearance_low_um": 0
+    }
+  ],
+  "label": "Synthetic cabinet",
+  "parts": [
+    {
+      "axis_permutation": [
+        "y",
+        "z",
+        "x"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 6000,
+          "face": "t_max",
+          "feature_id": "bottom",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 18000
+        },
+        {
+          "cross_start_um": 279900,
+          "depth_um": 6000,
+          "face": "t_max",
+          "feature_id": "shelf",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 16200
+        },
+        {
+          "cross_start_um": 582000,
+          "depth_um": 6000,
+          "face": "t_max",
+          "feature_id": "top",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 18000
+        }
+      ],
+      "grain_axis": "y",
+      "material_id": "plywood",
+      "part_id": "left",
+      "position_um": [
+        0,
+        0,
+        0
+      ],
+      "stock_length_um": 300000,
+      "stock_thickness_um": 18000,
+      "stock_width_um": 600000
+    },
+    {
+      "axis_permutation": [
+        "y",
+        "z",
+        "x"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 6000,
+          "face": "t_min",
+          "feature_id": "bottom",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 18000
+        },
+        {
+          "cross_start_um": 279900,
+          "depth_um": 6000,
+          "face": "t_min",
+          "feature_id": "shelf",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 16200
+        },
+        {
+          "cross_start_um": 582000,
+          "depth_um": 6000,
+          "face": "t_min",
+          "feature_id": "top",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 18000
+        }
+      ],
+      "grain_axis": "y",
+      "material_id": "plywood",
+      "part_id": "right",
+      "position_um": [
+        582000,
+        0,
+        0
+      ],
+      "stock_length_um": 300000,
+      "stock_thickness_um": 18000,
+      "stock_width_um": 600000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "bottom",
+      "position_um": [
+        12000,
+        0,
+        0
+      ],
+      "stock_length_um": 576000,
+      "stock_thickness_um": 18000,
+      "stock_width_um": 300000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "top",
+      "position_um": [
+        12000,
+        0,
+        582000
+      ],
+      "stock_length_um": 576000,
+      "stock_thickness_um": 18000,
+      "stock_width_um": 300000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "shelf",
+      "position_um": [
+        12200,
+        0,
+        280000
+      ],
+      "stock_length_um": 575600,
+      "stock_thickness_um": 16000,
+      "stock_width_um": 300000
+    }
+  ],
+  "schema_version": 1,
+  "tools": [
+    {
+      "cut_width_um": 6000,
+      "kind": "straight_router_bit",
+      "max_depth_um": 6000,
+      "tool_id": "bit"
+    }
+  ],
+  "unit": "um"
+}

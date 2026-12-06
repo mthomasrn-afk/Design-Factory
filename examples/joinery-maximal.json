@@ -1,0 +1,76 @@
+{
+  "coordinate_frame": "right-handed z-up",
+  "joints": [
+    {
+      "bottom_clearance_um": 10,
+      "feature_id": "wide",
+      "guest_id": "guest",
+      "host_id": "host",
+      "joint_id": "near",
+      "side_clearance_high_um": 0,
+      "side_clearance_low_um": 0
+    }
+  ],
+  "label": "Maximal remote dimensions",
+  "parts": [
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 4095000,
+          "face": "t_min",
+          "feature_id": "wide",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 4095000
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "host",
+      "position_um": [
+        4096000,
+        4096000,
+        4096000
+      ],
+      "stock_length_um": 4096000,
+      "stock_thickness_um": 4096000,
+      "stock_width_um": 4096000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "guest",
+      "position_um": [
+        4096000,
+        4096000,
+        4095000
+      ],
+      "stock_length_um": 1000,
+      "stock_thickness_um": 4095990,
+      "stock_width_um": 4095000
+    }
+  ],
+  "schema_version": 1,
+  "tools": [
+    {
+      "cut_width_um": 1000,
+      "kind": "straight_router_bit",
+      "max_depth_um": 4096000,
+      "tool_id": "bit"
+    }
+  ],
+  "unit": "um"
+}

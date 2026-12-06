@@ -29,6 +29,7 @@ jobs:
           path: ${{ runner.temp }}/modern-tools/blender-4.5.17-linux-x64.tar.xz
           key: design-factory-native-v1-linux-x64-blender-b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d
       - name: Provision pinned upstream packages
+        id: provision
         shell: bash
         env:
           FREECAD_CACHE_HIT: ${{ steps.freecad-cache.outputs.cache-hit }}
@@ -84,12 +85,37 @@ jobs:
           tar -xJf blender-4.5.17-linux-x64.tar.xz
           ./blender-4.5.17-linux-x64/blender --version | tee "$evidence/blender-version.txt"
           sha256sum freecad.AppImage blender-4.5.17-linux-x64.tar.xz > "$evidence/observed.sha256"
-      - name: Qualify native chain
+      - name: Standard-library tests and exact source identity
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/modern-evidence"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/modern-evidence/source-commit-tree.txt"
           python3 -B -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/modern-evidence/unit.log"
-          python3 -B ci/qualify_stock_scene.py "$RUNNER_TEMP/modern-evidence/stock-scene" --freecad-python "$RUNNER_TEMP/modern-tools/freecad-python" --freecad-lib "$(cat "$RUNNER_TEMP/freecad-lib-path")" --blender "$RUNNER_TEMP/modern-tools/blender-4.5.17-linux-x64/blender" 2>&1 | tee "$RUNNER_TEMP/modern-evidence/stock-scene.log"
+      - name: Qualify woodworking joinery
+        if: ${{ !cancelled() && steps.provision.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B ci/qualify_joinery.py "$RUNNER_TEMP/modern-evidence/joinery" --freecad-python "$RUNNER_TEMP/modern-tools/freecad-python" --freecad-lib "$(cat "$RUNNER_TEMP/freecad-lib-path")" 2>&1 | tee "$RUNNER_TEMP/modern-evidence/joinery.log"
+      - name: Qualify controlled edits in scratch
+        if: ${{ !cancelled() && steps.provision.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B ci/qualify_joinery_edits.py "$RUNNER_TEMP/modern-evidence/joinery-edits" --sealed "$RUNNER_TEMP/modern-evidence/joinery/outputs" --freecad-python "$RUNNER_TEMP/modern-tools/freecad-python" --freecad-lib "$(cat "$RUNNER_TEMP/freecad-lib-path")" 2>&1 | tee "$RUNNER_TEMP/modern-evidence/joinery-edits.log"
+      - name: Targeted stock visualization regression
+        if: ${{ !cancelled() && steps.provision.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B ci/qualify_stock_compat.py "$RUNNER_TEMP/modern-evidence/stock-scene" --joinery-output-root "$RUNNER_TEMP/modern-evidence/joinery/outputs" --freecad-python "$RUNNER_TEMP/modern-tools/freecad-python" --freecad-lib "$(cat "$RUNNER_TEMP/freecad-lib-path")" --blender "$RUNNER_TEMP/modern-tools/blender-4.5.17-linux-x64/blender" 2>&1 | tee "$RUNNER_TEMP/modern-evidence/stock-scene.log"
+      - name: Targeted legacy table and scene regression
+        if: ${{ !cancelled() && steps.provision.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
           python3 -B ci/qualify_legacy_smoke.py "$RUNNER_TEMP/modern-evidence/v1" --freecad-python "$RUNNER_TEMP/modern-tools/freecad-python" --freecad-lib "$(cat "$RUNNER_TEMP/freecad-lib-path")" --blender "$RUNNER_TEMP/modern-tools/blender-4.5.17-linux-x64/blender" 2>&1 | tee "$RUNNER_TEMP/modern-evidence/v1.log"
       - name: Recheck archive identities before cache save
         if: success() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (steps.freecad-cache.outputs.cache-hit != 'true' || steps.blender-cache.outputs.cache-hit != 'true')

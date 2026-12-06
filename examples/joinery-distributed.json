@@ -1,0 +1,666 @@
+{
+  "coordinate_frame": "right-handed z-up",
+  "joints": [
+    {
+      "bottom_clearance_um": 10,
+      "feature_id": "cut-0",
+      "guest_id": "guest",
+      "host_id": "host-00",
+      "joint_id": "near",
+      "side_clearance_high_um": 0,
+      "side_clearance_low_um": 0
+    }
+  ],
+  "label": "Distributed remote limits",
+  "parts": [
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-0",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 3000,
+          "depth_um": 2000,
+          "face": "t_max",
+          "feature_id": "cut-1",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 6000,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-2",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 9000,
+          "depth_um": 2000,
+          "face": "t_max",
+          "feature_id": "cut-3",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 12000,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-4",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 15000,
+          "depth_um": 2000,
+          "face": "t_max",
+          "feature_id": "cut-5",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 18000,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-6",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 21000,
+          "depth_um": 2000,
+          "face": "t_max",
+          "feature_id": "cut-7",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "host-00",
+      "position_um": [
+        3900000,
+        4000000,
+        4000000
+      ],
+      "stock_length_um": 10000,
+      "stock_thickness_um": 3000,
+      "stock_width_um": 25000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-0",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 3000,
+          "depth_um": 2000,
+          "face": "t_max",
+          "feature_id": "cut-1",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "host-01",
+      "position_um": [
+        3913000,
+        4000000,
+        4000000
+      ],
+      "stock_length_um": 10000,
+      "stock_thickness_um": 3000,
+      "stock_width_um": 25000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-0",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 3000,
+          "depth_um": 2000,
+          "face": "t_max",
+          "feature_id": "cut-1",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "host-02",
+      "position_um": [
+        3926000,
+        4000000,
+        4000000
+      ],
+      "stock_length_um": 10000,
+      "stock_thickness_um": 3000,
+      "stock_width_um": 25000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-0",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 3000,
+          "depth_um": 2000,
+          "face": "t_max",
+          "feature_id": "cut-1",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "host-03",
+      "position_um": [
+        3939000,
+        4000000,
+        4000000
+      ],
+      "stock_length_um": 10000,
+      "stock_thickness_um": 3000,
+      "stock_width_um": 25000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-0",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 3000,
+          "depth_um": 2000,
+          "face": "t_max",
+          "feature_id": "cut-1",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "host-04",
+      "position_um": [
+        3952000,
+        4000000,
+        4000000
+      ],
+      "stock_length_um": 10000,
+      "stock_thickness_um": 3000,
+      "stock_width_um": 25000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-0",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 3000,
+          "depth_um": 2000,
+          "face": "t_max",
+          "feature_id": "cut-1",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "host-05",
+      "position_um": [
+        3965000,
+        4000000,
+        4000000
+      ],
+      "stock_length_um": 10000,
+      "stock_thickness_um": 3000,
+      "stock_width_um": 25000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-0",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 3000,
+          "depth_um": 2000,
+          "face": "t_max",
+          "feature_id": "cut-1",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "host-06",
+      "position_um": [
+        3978000,
+        4000000,
+        4000000
+      ],
+      "stock_length_um": 10000,
+      "stock_thickness_um": 3000,
+      "stock_width_um": 25000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-0",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 3000,
+          "depth_um": 2000,
+          "face": "t_max",
+          "feature_id": "cut-1",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "host-07",
+      "position_um": [
+        3991000,
+        4000000,
+        4000000
+      ],
+      "stock_length_um": 10000,
+      "stock_thickness_um": 3000,
+      "stock_width_um": 25000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-0",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 3000,
+          "depth_um": 2000,
+          "face": "t_max",
+          "feature_id": "cut-1",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "host-08",
+      "position_um": [
+        4004000,
+        4000000,
+        4000000
+      ],
+      "stock_length_um": 10000,
+      "stock_thickness_um": 3000,
+      "stock_width_um": 25000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-0",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 3000,
+          "depth_um": 2000,
+          "face": "t_max",
+          "feature_id": "cut-1",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "host-09",
+      "position_um": [
+        4017000,
+        4000000,
+        4000000
+      ],
+      "stock_length_um": 10000,
+      "stock_thickness_um": 3000,
+      "stock_width_um": 25000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-0",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        },
+        {
+          "cross_start_um": 3000,
+          "depth_um": 2000,
+          "face": "t_max",
+          "feature_id": "cut-1",
+          "kind": "dado",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "host-10",
+      "position_um": [
+        4030000,
+        4000000,
+        4000000
+      ],
+      "stock_length_um": 10000,
+      "stock_thickness_um": 3000,
+      "stock_width_um": 25000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-0",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "host-11",
+      "position_um": [
+        4043000,
+        4000000,
+        4000000
+      ],
+      "stock_length_um": 10000,
+      "stock_thickness_um": 3000,
+      "stock_width_um": 25000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-0",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "host-12",
+      "position_um": [
+        4056000,
+        4000000,
+        4000000
+      ],
+      "stock_length_um": 10000,
+      "stock_thickness_um": 3000,
+      "stock_width_um": 25000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-0",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "host-13",
+      "position_um": [
+        4069000,
+        4000000,
+        4000000
+      ],
+      "stock_length_um": 10000,
+      "stock_thickness_um": 3000,
+      "stock_width_um": 25000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [
+        {
+          "cross_start_um": 0,
+          "depth_um": 2000,
+          "face": "t_min",
+          "feature_id": "cut-0",
+          "kind": "rabbet",
+          "run_axis": "l",
+          "tool_id": "bit",
+          "width_um": 1000
+        }
+      ],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "host-14",
+      "position_um": [
+        4082000,
+        4000000,
+        4000000
+      ],
+      "stock_length_um": 10000,
+      "stock_thickness_um": 3000,
+      "stock_width_um": 25000
+    },
+    {
+      "axis_permutation": [
+        "x",
+        "y",
+        "z"
+      ],
+      "features": [],
+      "grain_axis": "x",
+      "material_id": "plywood",
+      "part_id": "guest",
+      "position_um": [
+        3900000,
+        4000000,
+        3997990
+      ],
+      "stock_length_um": 1000,
+      "stock_thickness_um": 4000,
+      "stock_width_um": 1000
+    }
+  ],
+  "schema_version": 1,
+  "tools": [
+    {
+      "cut_width_um": 1000,
+      "kind": "straight_router_bit",
+      "max_depth_um": 2000,
+      "tool_id": "bit"
+    }
+  ],
+  "unit": "um"
+}

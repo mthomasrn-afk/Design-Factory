@@ -367,7 +367,7 @@ def build(a,result):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version",action="version",version="design-factory 0.6.0")
+    parser.add_argument("--version",action="version",version="design-factory 0.7.0")
     p=parser.add_subparsers(dest="cmd",required=True)
     p.add_parser("capabilities")
     r=p.add_parser("run")

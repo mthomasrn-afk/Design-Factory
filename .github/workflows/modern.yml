@@ -133,6 +133,14 @@ jobs:
           evidence="$RUNNER_TEMP/modern-evidence"
           python3 -B ci/schema_practical.py
           python3 -B ci/qualify_practical.py "$evidence/practical" --freecad-python "$RUNNER_TEMP/modern-tools/freecad-python" --freecad-lib "$(cat "$RUNNER_TEMP/freecad-lib-path")" --blender "$RUNNER_TEMP/modern-tools/blender-4.5.17-linux-x64/blender" 2>&1 | tee "$evidence/practical.log"
+      - name: Qualify shared measurement boundary
+        if: ${{ !cancelled() && steps.provision.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/modern-evidence"
+          python3 -B ci/schema_units.py
+          python3 -B ci/qualify_units.py "$evidence/measurement" --retained "$evidence" --freecad-python "$RUNNER_TEMP/modern-tools/freecad-python" --freecad-lib "$(cat "$RUNNER_TEMP/freecad-lib-path")" --blender "$RUNNER_TEMP/modern-tools/blender-4.5.17-linux-x64/blender" 2>&1 | tee "$evidence/measurement.log"
       - name: Recheck archive identities before cache save
         if: success() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (steps.freecad-cache.outputs.cache-hit != 'true' || steps.blender-cache.outputs.cache-hit != 'true')
         shell: bash

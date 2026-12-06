@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "request_id": "example-table-inch",
+  "target_operation": "freecad.build-table",
+  "target_task_schema_version": 1,
+  "rounding": {"mode": "exact", "max_error_um": 0},
+  "concept": {
+    "schema_version": 1, "unit": "mm", "label": "Synthetic fixture",
+    "top_material": "Oak", "leg_material": "Oak",
+    "top_width": "25 in", "top_depth": "40 cm", "top_thickness": 24,
+    "leg_width": 40, "leg_height": 450, "inset": 20
+  }
+}

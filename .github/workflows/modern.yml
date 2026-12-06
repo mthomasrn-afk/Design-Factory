@@ -14,15 +14,40 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Restore pinned freecad archive
+        id: freecad-cache
+        continue-on-error: true
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/modern-tools/freecad.AppImage
+          key: design-factory-native-v1-linux-x64-freecad-e2028091b1e4168ce75f62f49e9a6694932f7865911a712efed1368ee96c39b2
+      - name: Restore pinned blender archive
+        id: blender-cache
+        continue-on-error: true
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/modern-tools/blender-4.5.17-linux-x64.tar.xz
+          key: design-factory-native-v1-linux-x64-blender-b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d
       - name: Provision pinned upstream packages
         shell: bash
+        env:
+          FREECAD_CACHE_HIT: ${{ steps.freecad-cache.outputs.cache-hit }}
+          BLENDER_CACHE_HIT: ${{ steps.blender-cache.outputs.cache-hit }}
         run: |
           set -euo pipefail
           evidence="$RUNNER_TEMP/modern-evidence"
           mkdir -p "$evidence" "$RUNNER_TEMP/modern-tools"
           cd "$RUNNER_TEMP/modern-tools"
-          curl --fail --location --retry 2 --max-time 300 --proto '=https' -o freecad.AppImage https://github.com/FreeCAD/FreeCAD/releases/download/26.3/FreeCAD_26.3-Linux-x86_64.AppImage
+          freecad_url=https://github.com/FreeCAD/FreeCAD/releases/download/26.3/FreeCAD_26.3-Linux-x86_64.AppImage
+          if [[ "$FREECAD_CACHE_HIT" == true ]]; then
+            freecad_url=github-actions-cache
+          else
+            rm -f -- freecad.AppImage
+            curl --fail --location --retry 2 --max-time 300 --proto '=https' --proto-redir '=https' -o freecad.AppImage "$freecad_url"
+          fi
+          test -f freecad.AppImage && test ! -L freecad.AppImage || exit 1
           printf '%s  freecad.AppImage\n' e2028091b1e4168ce75f62f49e9a6694932f7865911a712efed1368ee96c39b2 | sha256sum --check --strict
+          printf '%s\n' "$freecad_url" > "$evidence/freecad-download-source.txt"
           chmod +x freecad.AppImage
           ./freecad.AppImage --appimage-extract > "$RUNNER_TEMP/freecad-extract.log"
           lib=$(find "$PWD/squashfs-root/usr" -name FreeCAD.so -type f -print -quit)
@@ -40,8 +65,22 @@ jobs:
           chmod +x freecad-python
           ./freecad-python -B -c 'import sys;sys.path.insert(0,sys.argv[1]);import FreeCAD,Part; print(FreeCAD.Version()); print(Part.makeBox(2,3,4).Volume)' "$(dirname "$lib")" | tee "$evidence/freecad-probe.txt"
           printf '%s\n' "$(dirname "$lib")" > "$RUNNER_TEMP/freecad-lib-path"
-          curl --fail --location --retry 2 --max-time 300 --proto '=https' -o blender-4.5.17-linux-x64.tar.xz https://download.blender.org/release/Blender4.5/blender-4.5.17-linux-x64.tar.xz
+          # Prefer Blender's official mirror service; preserve the pinned digest.
+          blender_archive=blender-4.5.17-linux-x64.tar.xz
+          blender_url=https://mirror.blender.org/release/Blender4.5/$blender_archive
+          if [[ "$BLENDER_CACHE_HIT" == true ]]; then
+            blender_url=github-actions-cache
+          else
+            rm -f -- "$blender_archive"
+            if ! curl --fail --location --retry 1 --retry-max-time 120 --connect-timeout 20 --max-time 180 --proto '=https' --proto-redir '=https' -o "$blender_archive" "$blender_url"; then
+              rm -f -- "$blender_archive"
+              blender_url=https://download.blender.org/release/Blender4.5/$blender_archive
+              curl --fail --location --retry 1 --retry-max-time 120 --connect-timeout 20 --max-time 180 --proto '=https' --proto-redir '=https' -o "$blender_archive" "$blender_url"
+            fi
+          fi
+          test -f "$blender_archive" && test ! -L "$blender_archive" || exit 1
           printf '%s  blender-4.5.17-linux-x64.tar.xz\n' b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d | sha256sum --check --strict
+          printf '%s\n' "$blender_url" > "$evidence/blender-download-source.txt"
           tar -xJf blender-4.5.17-linux-x64.tar.xz
           ./blender-4.5.17-linux-x64/blender --version | tee "$evidence/blender-version.txt"
           sha256sum freecad.AppImage blender-4.5.17-linux-x64.tar.xz > "$evidence/observed.sha256"
@@ -52,6 +91,29 @@ jobs:
           python3 -B -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/modern-evidence/unit.log"
           python3 -B ci/qualify_stock_scene.py "$RUNNER_TEMP/modern-evidence/stock-scene" --freecad-python "$RUNNER_TEMP/modern-tools/freecad-python" --freecad-lib "$(cat "$RUNNER_TEMP/freecad-lib-path")" --blender "$RUNNER_TEMP/modern-tools/blender-4.5.17-linux-x64/blender" 2>&1 | tee "$RUNNER_TEMP/modern-evidence/stock-scene.log"
           python3 -B ci/qualify_legacy_smoke.py "$RUNNER_TEMP/modern-evidence/v1" --freecad-python "$RUNNER_TEMP/modern-tools/freecad-python" --freecad-lib "$(cat "$RUNNER_TEMP/freecad-lib-path")" --blender "$RUNNER_TEMP/modern-tools/blender-4.5.17-linux-x64/blender" 2>&1 | tee "$RUNNER_TEMP/modern-evidence/v1.log"
+      - name: Recheck archive identities before cache save
+        if: success() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (steps.freecad-cache.outputs.cache-hit != 'true' || steps.blender-cache.outputs.cache-hit != 'true')
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/modern-tools"
+          test -f freecad.AppImage && test ! -L freecad.AppImage || exit 1
+          test -f blender-4.5.17-linux-x64.tar.xz && test ! -L blender-4.5.17-linux-x64.tar.xz || exit 1
+          printf '%s  freecad.AppImage\n%s  blender-4.5.17-linux-x64.tar.xz\n' e2028091b1e4168ce75f62f49e9a6694932f7865911a712efed1368ee96c39b2 b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d | sha256sum --check --strict
+      - name: Save verified freecad archive (trusted main only)
+        if: success() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && steps.freecad-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/modern-tools/freecad.AppImage
+          key: design-factory-native-v1-linux-x64-freecad-e2028091b1e4168ce75f62f49e9a6694932f7865911a712efed1368ee96c39b2
+      - name: Save verified blender archive (trusted main only)
+        if: success() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && steps.blender-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/modern-tools/blender-4.5.17-linux-x64.tar.xz
+          key: design-factory-native-v1-linux-x64-blender-b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d
       - name: Retain synthetic compatibility evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "unit": "mm",
+  "coordinate_frame": "right-handed z-up",
+  "label": "Remote studio name fixture",
+  "parts": [
+    {
+      "part_id": "camera", "material_id": "camera", "stock_length_mm": 4,
+      "stock_width_mm": 3, "stock_thickness_mm": 2, "grain_axis": "x",
+      "position_mm": [0, 0, 0], "axis_permutation": ["x", "y", "z"]
+    },
+    {
+      "part_id": "floor", "material_id": "floor", "stock_length_mm": 4,
+      "stock_width_mm": 3, "stock_thickness_mm": 2, "grain_axis": "y",
+      "position_mm": [4096, 4095, 4094], "axis_permutation": ["y", "z", "x"]
+    },
+    {
+      "part_id": "light", "material_id": "light", "stock_length_mm": 4,
+      "stock_width_mm": 3, "stock_thickness_mm": 2, "grain_axis": "z",
+      "position_mm": [4096, 0, 4096], "axis_permutation": ["z", "x", "y"]
+    }
+  ]
+}

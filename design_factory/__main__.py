@@ -9,6 +9,7 @@ import shutil
 import signal
 import sys
 import tempfile
+import struct
 
 from .contracts import (CAD,SCENE,REGISTRY,JobError,bounded,json_load,local_artifact,read_root,require,sha,
                         validate_concept,validate_task,write_json)
@@ -16,13 +17,16 @@ from .execution import run
 from .oracle import mesh_checks,supporting_files
 from .stock_contract import DESCRIPTOR as STOCK, OP as STOCK_OP, validate_task_v2
 from .stock_oracle import verify_exchange
+from .stock_scene import (DESCRIPTOR as STOCK_SCENE, OP as STOCK_SCENE_OP, INPUT_LIMITS as STOCK_SCENE_INPUTS,
+                          validate_task as validate_stock_scene_task, lineage as stock_lineage)
 
 HERE=Path(__file__).resolve().parent
-MEDIA={"native-cad":"application/x-freecad","step":"model/step","mesh":"application/json",
+MEDIA={"assembled-scene":"application/x-blender","exploded-scene":"application/x-blender",
+       "assembled-render":"image/png","exploded-render":"image/png","native-cad":"application/x-freecad","step":"model/step","mesh":"application/json",
        "drawing":"image/svg+xml","bom":"text/csv","preview":"image/svg+xml",
        "parts-mesh":"application/json","parts":"application/json","cutlist":"text/csv",
        "native-scene":"application/x-blender","render":"image/png","scene-settings":"application/json"}
-UNITS={"native-cad":"mm","step":"mm","mesh":"mm","drawing":"mm","bom":"mm","native-scene":"m","scene-settings":"m",
+UNITS={"assembled-scene":"m","exploded-scene":"m","native-cad":"mm","step":"mm","mesh":"mm","drawing":"mm","bom":"mm","native-scene":"m","scene-settings":"m",
        "parts-mesh":"mm","parts":"mm","cutlist":"mm"}
 
 def execute(argv,work,limits,records,*,scratch_mib=0):
@@ -161,6 +165,49 @@ def scene(a,work,staged,gen,spec,limits,records):
         raise JobError("failed","VALIDATOR_MUTATED_ARTIFACT")
     return assets,metrics["version"],metrics["checks"],metrics
 
+def stock_scene(a,work,staged,gen,spec,limits,records):
+    trace=stock_lineage(staged,spec,a.approved_concept,a.approved_cad_manifest)
+    exe=configured_path(a.blender)
+    trace_path=work/"stock-trace.json"
+    write_json(trace_path,trace)
+    original={role:sha(path,STOCK_SCENE_INPUTS[role]) for role,path in staged.items()}
+    args=[exe,"--background","--factory-startup","--disable-autoexec","--threads","2",
+          "--python-exit-code","7","--python"]
+    execute([*args,HERE/STOCK_SCENE.producer,"--",gen,staged["parts-mesh"],trace_path],
+            work,limits,records,scratch_mib=256)
+    assets={role:gen/name for role,name in STOCK_SCENE.output_roles}
+    if {p.name for p in gen.iterdir()}!={p.name for p in assets.values()}:
+        raise JobError("failed","UNEXPECTED_ARTIFACT")
+    before=identity(assets,limits["artifact_mib"]<<20)
+    for role in ("assembled-render","exploded-render"):
+        with assets[role].open("rb") as f:
+            header=f.read(29)
+        if (len(header)!=29 or header[:16]!=b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR"
+            or struct.unpack(">IIBBBBB",header[16:29])!=(480,360,8,2,0,0,0)):
+            raise JobError("failed","SCENE_VALIDATION")
+    verify=work/"verify"
+    verify.mkdir()
+    execute([*args,HERE/STOCK_SCENE.verifier,"--",gen,staged["concept"],staged["parts-mesh"],
+             trace_path,verify],work,limits,records,scratch_mib=256)
+    try:
+        metrics=json_load(verify/"validation.json",1<<20)
+        settings=json_load(assets["scene-settings"],1<<20)
+        if (type(metrics) is not dict or type(settings) is not dict or settings.get("trace")!=trace
+                or type(metrics.get("checks")) is not list or not metrics["checks"] or
+                not all(type(x) is str for x in metrics["checks"])):
+            raise ValueError("scene assurance")
+    except (JobError,OSError,ValueError):
+        raise JobError("failed","SCENE_VALIDATION") from None
+    if metrics.get("version")!=STOCK_SCENE.native_version:
+        raise JobError("blocked","UNSUPPORTED_NATIVE_VERSION")
+    if identity(assets,limits["artifact_mib"]<<20)!=before:
+        raise JobError("failed","VALIDATOR_MUTATED_ARTIFACT")
+    if ({role:sha(path,STOCK_SCENE_INPUTS[role]) for role,path in staged.items()}!=original
+            or json_load(trace_path,65536)!=trace):
+        raise JobError("failed","WORKER_MUTATED_INPUT")
+    return assets,metrics["version"],["stock-lineage-verified","stock-exchange-geometry-verified",
+        "native-step-identities-upstream-assertions","stock-render-headers"]+metrics["checks"],{**metrics,"trace":trace}
+
 def build(a,result):
     if sys.platform!="linux":
         raise JobError("blocked","LINUX_ONLY")
@@ -170,7 +217,8 @@ def build(a,result):
     require(Path(a.task).name==a.task,"INVALID_TASK_PATH")
     raw=json_load(local_artifact(input_root,a.task),65536)
     is_stock=type(raw) is dict and type(raw.get("schema_version")) is int and raw["schema_version"]==2
-    task=(validate_task_v2 if is_stock else validate_task)(raw)
+    is_visual=is_stock and raw.get("operation")==STOCK_SCENE_OP
+    task=(validate_stock_scene_task if is_visual else (validate_task_v2 if is_stock else validate_task))(raw)
     if is_stock:
         result["schema_version"]=2
     result["task_id"]=task["task_id"]
@@ -186,7 +234,7 @@ def build(a,result):
         staged={}
         for row in task["inputs"]:
             original=local_artifact(input_root,row["path"])
-            b=bounded(original,4<<20)
+            b=bounded(original,STOCK_SCENE_INPUTS[row["role"]] if is_visual else 4<<20)
             d=hashlib.sha256(b).hexdigest()
             require(d==row["sha256"],"INPUT_HASH_MISMATCH")
             p=work/("input-"+row["role"]+".json")
@@ -198,7 +246,7 @@ def build(a,result):
         require(hashlib.sha256(staged["concept"].read_bytes()).hexdigest()==a.approved_concept,
                 "UNAPPROVED_CONCEPT")
         spec=(STOCK.concept_validator if is_stock else validate_concept)(concept)
-        adapt=stock_cad if is_stock else (cad if task["operation"]=="freecad.build-table" else scene)
+        adapt=stock_scene if is_visual else (stock_cad if is_stock else (cad if task["operation"]=="freecad.build-table" else scene))
         assets,version,checks,metrics=adapt(a,work,staged,generated,spec,task["limits"],result["processes"])
         if {p.name for p in generated.iterdir()}!={p.name for p in assets.values()}:
             raise JobError("failed","UNEXPECTED_ARTIFACT")
@@ -224,7 +272,7 @@ def build(a,result):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version",action="version",version="design-factory 0.2.0")
+    parser.add_argument("--version",action="version",version="design-factory 0.3.0")
     p=parser.add_subparsers(dest="cmd",required=True)
     p.add_parser("capabilities")
     r=p.add_parser("run")
@@ -234,7 +282,7 @@ def main():
         r.add_argument("--"+name)
     a=parser.parse_args()
     if a.cmd=="capabilities":
-        print(json.dumps({**REGISTRY,STOCK_OP:STOCK.assets},sort_keys=True))
+        print(json.dumps({**REGISTRY,STOCK_OP:STOCK.assets,STOCK_SCENE_OP:STOCK_SCENE.assets},sort_keys=True))
         return 0
     result={"schema_version":1,"task_id":None,"operation":None,"status":"failed","code":"UNPROVEN",
             "inputs":[],"artifacts":[],"processes":[]}

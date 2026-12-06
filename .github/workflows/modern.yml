@@ -111,6 +111,14 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B ci/qualify_stock_compat.py "$RUNNER_TEMP/modern-evidence/stock-scene" --joinery-output-root "$RUNNER_TEMP/modern-evidence/joinery/outputs" --freecad-python "$RUNNER_TEMP/modern-tools/freecad-python" --freecad-lib "$(cat "$RUNNER_TEMP/freecad-lib-path")" --blender "$RUNNER_TEMP/modern-tools/blender-4.5.17-linux-x64/blender" 2>&1 | tee "$RUNNER_TEMP/modern-evidence/stock-scene.log"
+      - name: Qualify woodworking joinery visualization
+        if: ${{ !cancelled() && steps.provision.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/modern-evidence"
+          python3 -B ci/schema_joinery_scene.py
+          python3 -B ci/qualify_joinery_scene.py "$evidence/joinery-scene" --joinery-root "$evidence/joinery" --stock-root "$evidence/stock-scene/fresh-stock-cad" --blender "$RUNNER_TEMP/modern-tools/blender-4.5.17-linux-x64/blender" 2>&1 | tee "$evidence/joinery-scene.log"
       - name: Targeted legacy table and scene regression
         if: ${{ !cancelled() && steps.provision.outcome == 'success' }}
         shell: bash

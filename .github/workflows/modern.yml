@@ -151,6 +151,13 @@ jobs:
           python3 -B ci/schema_angled_measurement.py
           python3 -B ci/angled_independent.py examples/angled > "$evidence/angled-independent.json"
           python3 -B ci/qualify_angled.py "$evidence/angled" --freecad-python "$RUNNER_TEMP/modern-tools/freecad-python" --freecad-lib "$(cat "$RUNNER_TEMP/freecad-lib-path")" --blender "$RUNNER_TEMP/modern-tools/blender-4.5.17-linux-x64/blender" 2>&1 | tee "$evidence/angled.log"
+      - name: Qualify woodworking bandsaw profiles
+        if: ${{ !cancelled() && steps.provision.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/modern-evidence"
+          python3 -B ci/qualify_profile.py "$evidence/profile" --freecad-python "$RUNNER_TEMP/modern-tools/freecad-python" --freecad-lib "$(cat "$RUNNER_TEMP/freecad-lib-path")" --blender "$RUNNER_TEMP/modern-tools/blender-4.5.17-linux-x64/blender" 2>&1 | tee "$evidence/profile.log"
       - name: Recheck archive identities before cache save
         if: success() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (steps.freecad-cache.outputs.cache-hit != 'true' || steps.blender-cache.outputs.cache-hit != 'true')
         shell: bash

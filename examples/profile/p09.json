@@ -1,0 +1,279 @@
+{
+  "label": "Assembly with three blade states",
+  "parts": [
+    {
+      "blade_screen": {
+        "kerf_um": 1100,
+        "min_turn_radius_um": 9000,
+        "provenance": "Synthetic actual-blade input fixture"
+      },
+      "grain_axis": "length",
+      "holes": [],
+      "material": "maple",
+      "min_feature_um": 2000,
+      "outer": [
+        {
+          "end_um": [
+            100000,
+            0
+          ],
+          "kind": "line",
+          "start_um": [
+            0,
+            0
+          ]
+        },
+        {
+          "end_um": [
+            100000,
+            80000
+          ],
+          "kind": "line",
+          "start_um": [
+            100000,
+            0
+          ]
+        },
+        {
+          "end_um": [
+            60000,
+            80000
+          ],
+          "kind": "line",
+          "start_um": [
+            100000,
+            80000
+          ]
+        },
+        {
+          "end_um": [
+            40000,
+            80000
+          ],
+          "kind": "arc",
+          "start_um": [
+            60000,
+            80000
+          ],
+          "via_um": [
+            50000,
+            70000
+          ]
+        },
+        {
+          "end_um": [
+            0,
+            80000
+          ],
+          "kind": "line",
+          "start_um": [
+            40000,
+            80000
+          ]
+        },
+        {
+          "end_um": [
+            0,
+            0
+          ],
+          "kind": "line",
+          "start_um": [
+            0,
+            80000
+          ]
+        }
+      ],
+      "part_id": "screen-pass",
+      "position_um": [
+        0,
+        0,
+        0
+      ],
+      "stock_length_um": 100000,
+      "stock_thickness_um": 10000,
+      "stock_width_um": 80000
+    },
+    {
+      "blade_screen": {
+        "kerf_um": 1100,
+        "min_turn_radius_um": 11000,
+        "provenance": "Synthetic actual-blade input fixture"
+      },
+      "grain_axis": "width",
+      "holes": [],
+      "material": "maple",
+      "min_feature_um": 2000,
+      "outer": [
+        {
+          "end_um": [
+            100000,
+            0
+          ],
+          "kind": "line",
+          "start_um": [
+            0,
+            0
+          ]
+        },
+        {
+          "end_um": [
+            100000,
+            80000
+          ],
+          "kind": "line",
+          "start_um": [
+            100000,
+            0
+          ]
+        },
+        {
+          "end_um": [
+            60000,
+            80000
+          ],
+          "kind": "line",
+          "start_um": [
+            100000,
+            80000
+          ]
+        },
+        {
+          "end_um": [
+            40000,
+            80000
+          ],
+          "kind": "arc",
+          "start_um": [
+            60000,
+            80000
+          ],
+          "via_um": [
+            50000,
+            70000
+          ]
+        },
+        {
+          "end_um": [
+            0,
+            80000
+          ],
+          "kind": "line",
+          "start_um": [
+            40000,
+            80000
+          ]
+        },
+        {
+          "end_um": [
+            0,
+            0
+          ],
+          "kind": "line",
+          "start_um": [
+            0,
+            80000
+          ]
+        }
+      ],
+      "part_id": "screen-fail",
+      "position_um": [
+        100000,
+        0,
+        0
+      ],
+      "stock_length_um": 100000,
+      "stock_thickness_um": 10000,
+      "stock_width_um": 80000
+    },
+    {
+      "blade_screen": null,
+      "grain_axis": "length",
+      "holes": [],
+      "material": "maple",
+      "min_feature_um": 1000,
+      "outer": [
+        {
+          "end_um": [
+            100000,
+            0
+          ],
+          "kind": "line",
+          "start_um": [
+            0,
+            0
+          ]
+        },
+        {
+          "end_um": [
+            100000,
+            80000
+          ],
+          "kind": "line",
+          "start_um": [
+            100000,
+            0
+          ]
+        },
+        {
+          "end_um": [
+            60000,
+            80000
+          ],
+          "kind": "line",
+          "start_um": [
+            100000,
+            80000
+          ]
+        },
+        {
+          "end_um": [
+            40000,
+            80000
+          ],
+          "kind": "arc",
+          "start_um": [
+            60000,
+            80000
+          ],
+          "via_um": [
+            50000,
+            70000
+          ]
+        },
+        {
+          "end_um": [
+            0,
+            80000
+          ],
+          "kind": "line",
+          "start_um": [
+            40000,
+            80000
+          ]
+        },
+        {
+          "end_um": [
+            0,
+            0
+          ],
+          "kind": "line",
+          "start_um": [
+            0,
+            80000
+          ]
+        }
+      ],
+      "part_id": "not-assessed",
+      "position_um": [
+        201000,
+        0,
+        0
+      ],
+      "stock_length_um": 120000,
+      "stock_thickness_um": 12000,
+      "stock_width_um": 85000
+    }
+  ],
+  "schema_version": 1,
+  "unit": "um"
+}

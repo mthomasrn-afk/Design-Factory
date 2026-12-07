@@ -1,0 +1,648 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "clearance_candidate_count": {
+      "maximum": 100000,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "concept_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "parts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "area_um2": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "denominator": {
+                    "pattern": "^[1-9][0-9]{0,383}$",
+                    "type": "string"
+                  },
+                  "numerator": {
+                    "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "numerator",
+                  "denominator"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "hi": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "denominator": {
+                        "pattern": "^[1-9][0-9]{0,383}$",
+                        "type": "string"
+                      },
+                      "numerator": {
+                        "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "numerator",
+                      "denominator"
+                    ],
+                    "type": "object"
+                  },
+                  "lo": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "denominator": {
+                        "pattern": "^[1-9][0-9]{0,383}$",
+                        "type": "string"
+                      },
+                      "numerator": {
+                        "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "numerator",
+                      "denominator"
+                    ],
+                    "type": "object"
+                  },
+                  "method": {
+                    "const": "outward-interval"
+                  },
+                  "source": {
+                    "const": "exact-source-line-and-arc"
+                  }
+                },
+                "required": [
+                  "lo",
+                  "hi",
+                  "source",
+                  "method"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "blade_screen": {
+            "additionalProperties": false,
+            "properties": {
+              "checks": {
+                "items": {
+                  "oneOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "const": "declared-min-feature-vs-kerf"
+                        },
+                        "pass": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "pass"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "edge": {
+                          "maximum": 31,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "kind": {
+                          "const": "concave-arc-radius"
+                        },
+                        "loop": {
+                          "maximum": 2,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "pass": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "loop",
+                        "edge",
+                        "pass"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "edge": {
+                          "maximum": 31,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "kind": {
+                          "const": "concave-sharp-corner"
+                        },
+                        "loop": {
+                          "maximum": 2,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "pass": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "loop",
+                        "edge",
+                        "pass"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
+                "maxItems": 257,
+                "minItems": 0,
+                "type": "array"
+              },
+              "closed_opening": {
+                "enum": [
+                  "NONE",
+                  "REQUIRE_ALTERNATE_PROCESS_OR_ACCESS_CUT"
+                ]
+              },
+              "outer_entry_access": {
+                "const": "UNVERIFIED"
+              },
+              "scope": {
+                "const": "nominal-geometric-comparison-only"
+              },
+              "status": {
+                "enum": [
+                  "NOT_ASSESSED",
+                  "GEOMETRIC_SCREEN_PASS",
+                  "GEOMETRIC_SCREEN_FAIL",
+                  "GEOMETRIC_SCREEN_INDETERMINATE"
+                ]
+              }
+            },
+            "required": [
+              "scope",
+              "closed_opening",
+              "outer_entry_access",
+              "status",
+              "checks"
+            ],
+            "type": "object"
+          },
+          "bounds_um": {
+            "items": {
+              "items": {
+                "oneOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "denominator": {
+                        "pattern": "^[1-9][0-9]{0,383}$",
+                        "type": "string"
+                      },
+                      "numerator": {
+                        "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "numerator",
+                      "denominator"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "hi": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "denominator": {
+                            "pattern": "^[1-9][0-9]{0,383}$",
+                            "type": "string"
+                          },
+                          "numerator": {
+                            "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "numerator",
+                          "denominator"
+                        ],
+                        "type": "object"
+                      },
+                      "lo": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "denominator": {
+                            "pattern": "^[1-9][0-9]{0,383}$",
+                            "type": "string"
+                          },
+                          "numerator": {
+                            "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "numerator",
+                          "denominator"
+                        ],
+                        "type": "object"
+                      },
+                      "method": {
+                        "const": "outward-interval"
+                      },
+                      "source": {
+                        "const": "exact-source-line-and-arc"
+                      }
+                    },
+                    "required": [
+                      "lo",
+                      "hi",
+                      "source",
+                      "method"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "centroid_um": {
+            "items": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "denominator": {
+                      "pattern": "^[1-9][0-9]{0,383}$",
+                      "type": "string"
+                    },
+                    "numerator": {
+                      "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "numerator",
+                    "denominator"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "hi": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "denominator": {
+                          "pattern": "^[1-9][0-9]{0,383}$",
+                          "type": "string"
+                        },
+                        "numerator": {
+                          "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "numerator",
+                        "denominator"
+                      ],
+                      "type": "object"
+                    },
+                    "lo": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "denominator": {
+                          "pattern": "^[1-9][0-9]{0,383}$",
+                          "type": "string"
+                        },
+                        "numerator": {
+                          "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "numerator",
+                        "denominator"
+                      ],
+                      "type": "object"
+                    },
+                    "method": {
+                      "const": "outward-interval"
+                    },
+                    "source": {
+                      "const": "exact-source-line-and-arc"
+                    }
+                  },
+                  "required": [
+                    "lo",
+                    "hi",
+                    "source",
+                    "method"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "min_separation_um": {
+            "oneOf": [
+              {
+                "oneOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "denominator": {
+                        "pattern": "^[1-9][0-9]{0,383}$",
+                        "type": "string"
+                      },
+                      "numerator": {
+                        "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "numerator",
+                      "denominator"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "hi": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "denominator": {
+                            "pattern": "^[1-9][0-9]{0,383}$",
+                            "type": "string"
+                          },
+                          "numerator": {
+                            "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "numerator",
+                          "denominator"
+                        ],
+                        "type": "object"
+                      },
+                      "lo": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "denominator": {
+                            "pattern": "^[1-9][0-9]{0,383}$",
+                            "type": "string"
+                          },
+                          "numerator": {
+                            "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "numerator",
+                          "denominator"
+                        ],
+                        "type": "object"
+                      },
+                      "method": {
+                        "const": "outward-interval"
+                      },
+                      "source": {
+                        "const": "exact-source-line-and-arc"
+                      }
+                    },
+                    "required": [
+                      "lo",
+                      "hi",
+                      "source",
+                      "method"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "part_id": {
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+            "type": "string"
+          },
+          "perimeter_um": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "denominator": {
+                    "pattern": "^[1-9][0-9]{0,383}$",
+                    "type": "string"
+                  },
+                  "numerator": {
+                    "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "numerator",
+                  "denominator"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "hi": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "denominator": {
+                        "pattern": "^[1-9][0-9]{0,383}$",
+                        "type": "string"
+                      },
+                      "numerator": {
+                        "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "numerator",
+                      "denominator"
+                    ],
+                    "type": "object"
+                  },
+                  "lo": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "denominator": {
+                        "pattern": "^[1-9][0-9]{0,383}$",
+                        "type": "string"
+                      },
+                      "numerator": {
+                        "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "numerator",
+                      "denominator"
+                    ],
+                    "type": "object"
+                  },
+                  "method": {
+                    "const": "outward-interval"
+                  },
+                  "source": {
+                    "const": "exact-source-line-and-arc"
+                  }
+                },
+                "required": [
+                  "lo",
+                  "hi",
+                  "source",
+                  "method"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "volume_um3": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "denominator": {
+                    "pattern": "^[1-9][0-9]{0,383}$",
+                    "type": "string"
+                  },
+                  "numerator": {
+                    "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "numerator",
+                  "denominator"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "hi": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "denominator": {
+                        "pattern": "^[1-9][0-9]{0,383}$",
+                        "type": "string"
+                      },
+                      "numerator": {
+                        "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "numerator",
+                      "denominator"
+                    ],
+                    "type": "object"
+                  },
+                  "lo": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "denominator": {
+                        "pattern": "^[1-9][0-9]{0,383}$",
+                        "type": "string"
+                      },
+                      "numerator": {
+                        "pattern": "^-?(?:0|[1-9][0-9]{0,383})$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "numerator",
+                      "denominator"
+                    ],
+                    "type": "object"
+                  },
+                  "method": {
+                    "const": "outward-interval"
+                  },
+                  "source": {
+                    "const": "exact-source-line-and-arc"
+                  }
+                },
+                "required": [
+                  "lo",
+                  "hi",
+                  "source",
+                  "method"
+                ],
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "required": [
+          "part_id",
+          "area_um2",
+          "volume_um3",
+          "perimeter_um",
+          "centroid_um",
+          "bounds_um",
+          "min_separation_um",
+          "blade_screen"
+        ],
+        "type": "object"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "segment_count": {
+      "maximum": 128,
+      "minimum": 2,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "concept_sha256",
+    "parts",
+    "segment_count",
+    "clearance_candidate_count"
+  ],
+  "type": "object"
+}

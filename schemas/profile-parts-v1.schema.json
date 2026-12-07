@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "concept_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "parts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "grain_axis": {
+            "enum": [
+              "length",
+              "width"
+            ]
+          },
+          "material": {
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+            "type": "string"
+          },
+          "min_feature_um": {
+            "maximum": 100000,
+            "minimum": 1000,
+            "multipleOf": 10,
+            "type": "integer"
+          },
+          "part_id": {
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+            "type": "string"
+          },
+          "position_um": {
+            "items": {
+              "maximum": 5000000,
+              "minimum": -5000000,
+              "multipleOf": 10,
+              "type": "integer"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "stock_length_um": {
+            "maximum": 2000000,
+            "minimum": 10000,
+            "multipleOf": 10,
+            "type": "integer"
+          },
+          "stock_thickness_um": {
+            "maximum": 100000,
+            "minimum": 2000,
+            "multipleOf": 10,
+            "type": "integer"
+          },
+          "stock_width_um": {
+            "maximum": 2000000,
+            "minimum": 10000,
+            "multipleOf": 10,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "part_id",
+          "material",
+          "stock_length_um",
+          "stock_width_um",
+          "stock_thickness_um",
+          "grain_axis",
+          "min_feature_um",
+          "position_um"
+        ],
+        "type": "object"
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "concept_sha256",
+    "parts"
+  ],
+  "type": "object"
+}

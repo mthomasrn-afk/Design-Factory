@@ -72,11 +72,11 @@ def expected(concept_path, mesh_path, trace):
     return catalog,{r["part_id"]:r for r in mesh["parts"]},layout,moves
 
 
-def metadata(generated,trace,catalog,layout,moves):
+def metadata(generated,trace,catalog,layout,moves,*,operation=OP,policy=POLICY):
     record = json_load(generated/"scene.json",1<<20)
-    fields = dict(schema_version=1,operation=OP,unit="m",source_unit="um",
+    fields = dict(schema_version=1,operation=operation,unit="m",source_unit="um",
                   coordinate_frame="right-handed z-up",trace=trace,render=SCENE_RENDER,
-                  layout=layout,parts=list(catalog.values()),policy=POLICY)
+                  layout=layout,parts=list(catalog.values()),policy=policy)
     require(type(record) is dict and set(record)==set(fields)|{"states"}
             and canonical({k:record[k] for k in fields})==canonical(fields),
             "angled catalog, lineage, layout or projection policy mismatch")
@@ -117,8 +117,8 @@ def euclidean_errors(scene,catalog,rows,mesh,invert=None):
     return result
 
 
-def verify_scenes(generated,trace,scratch,catalog,mesh,layout,moves):
-    meta = metadata(generated,trace,catalog,layout,moves)
+def verify_scenes(generated,trace,scratch,catalog,mesh,layout,moves,*,operation=OP,policy=POLICY):
+    meta = metadata(generated,trace,catalog,layout,moves,operation=operation,policy=policy)
     mats = {"stock__"+r["material_id"] for r in catalog.values()}|{"studio__backdrop"}
     results,worst = {},0.
     with TemporaryDirectory(prefix="angled-scene-",dir=scratch) as directory:

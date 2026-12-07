@@ -13,7 +13,7 @@ from design_factory.blender_joinery_build import (
 from design_factory.angled_scene_plan import OP, POLICY, STATES
 
 
-def build(out, transport):
+def build(out, transport, *, operation=OP, policy=POLICY):
     if any((out / name).exists() or (out / name).is_symlink() for name in OUTPUTS):
         raise ValueError("angled visualization requires an empty output workspace")
     if bpy.ops.wm.read_factory_settings(use_empty=True) != {"FINISHED"}:
@@ -48,10 +48,10 @@ def build(out, transport):
         if bpy.ops.render.render(write_still=True) != {"FINISHED"}:
             raise ValueError("cannot render angled scene")
         states[state] = dict(camera=camera, lights=lights, parts=rows)
-    metadata = dict(schema_version=1, operation=OP, unit="m", source_unit="um",
+    metadata = dict(schema_version=1, operation=operation, unit="m", source_unit="um",
                     coordinate_frame="right-handed z-up", trace=transport["trace"],
                     render=RENDER, layout=transport["layout"], parts=catalog, states=states,
-                    policy=POLICY)
+                    policy=policy)
     with (out / "scene.json").open("x", encoding="utf-8") as f:
         f.write(canonical(metadata) + "\n")
 

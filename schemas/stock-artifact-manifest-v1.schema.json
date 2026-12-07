@@ -1,0 +1,384 @@
+{
+  "$id": "stock-artifact-manifest-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "files": {
+      "items": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "media_type": {
+                "const": "application/json"
+              },
+              "path": {
+                "const": "stock-plan.json"
+              },
+              "role": {
+                "const": "stock-plan"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "size": {
+                "maximum": 67108864,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "unit": {
+                "const": "1/16 um"
+              }
+            },
+            "required": [
+              "media_type",
+              "path",
+              "role",
+              "sha256",
+              "size",
+              "unit"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "media_type": {
+                "const": "text/csv"
+              },
+              "path": {
+                "const": "cut-schedule.csv"
+              },
+              "role": {
+                "const": "cut-schedule"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "size": {
+                "maximum": 67108864,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "unit": {
+                "const": "1/16 um"
+              }
+            },
+            "required": [
+              "media_type",
+              "path",
+              "role",
+              "sha256",
+              "size",
+              "unit"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "media_type": {
+                "const": "text/csv"
+              },
+              "path": {
+                "const": "stock-usage.csv"
+              },
+              "role": {
+                "const": "stock-usage"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "size": {
+                "maximum": 67108864,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "unit": {
+                "const": "1/16 um"
+              }
+            },
+            "required": [
+              "media_type",
+              "path",
+              "role",
+              "sha256",
+              "size",
+              "unit"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "media_type": {
+                "const": "text/csv"
+              },
+              "path": {
+                "const": "remnants.csv"
+              },
+              "role": {
+                "const": "remnants"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "size": {
+                "maximum": 67108864,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "unit": {
+                "const": "1/16 um"
+              }
+            },
+            "required": [
+              "media_type",
+              "path",
+              "role",
+              "sha256",
+              "size",
+              "unit"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "media_type": {
+                "const": "text/csv"
+              },
+              "path": {
+                "const": "material-summary.csv"
+              },
+              "role": {
+                "const": "material-summary"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "size": {
+                "maximum": 67108864,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "unit": {
+                "const": "1/16 um"
+              }
+            },
+            "required": [
+              "media_type",
+              "path",
+              "role",
+              "sha256",
+              "size",
+              "unit"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "media_type": {
+                "const": "text/csv"
+              },
+              "path": {
+                "const": "shortages.csv"
+              },
+              "role": {
+                "const": "shortages"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "size": {
+                "maximum": 67108864,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "unit": {
+                "const": null
+              }
+            },
+            "required": [
+              "media_type",
+              "path",
+              "role",
+              "sha256",
+              "size",
+              "unit"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "media_type": {
+                "const": "image/svg+xml"
+              },
+              "path": {
+                "const": "stock-layout.svg"
+              },
+              "role": {
+                "const": "stock-layout"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "size": {
+                "maximum": 67108864,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "unit": {
+                "const": "1/16 um"
+              }
+            },
+            "required": [
+              "media_type",
+              "path",
+              "role",
+              "sha256",
+              "size",
+              "unit"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "media_type": {
+                "const": "application/json"
+              },
+              "path": {
+                "const": "display-ledger.json"
+              },
+              "role": {
+                "const": "display-ledger"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "size": {
+                "maximum": 67108864,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "unit": {
+                "const": null
+              }
+            },
+            "required": [
+              "media_type",
+              "path",
+              "role",
+              "sha256",
+              "size",
+              "unit"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "media_type": {
+                "const": "application/json"
+              },
+              "path": {
+                "const": "presentation-receipt.json"
+              },
+              "role": {
+                "const": "presentation-receipt"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "size": {
+                "maximum": 67108864,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "unit": {
+                "const": null
+              }
+            },
+            "required": [
+              "media_type",
+              "path",
+              "role",
+              "sha256",
+              "size",
+              "unit"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "media_type": {
+                "const": "application/json"
+              },
+              "path": {
+                "const": "artifact-manifest.json"
+              },
+              "role": {
+                "const": "artifact-manifest"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "size": {
+                "maximum": 67108864,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "unit": {
+                "const": null
+              }
+            },
+            "required": [
+              "media_type",
+              "path",
+              "role",
+              "sha256",
+              "size",
+              "unit"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "maxItems": 9,
+      "minItems": 5,
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 1
+    }
+  },
+  "required": [
+    "files",
+    "schema_version"
+  ],
+  "type": "object"
+}

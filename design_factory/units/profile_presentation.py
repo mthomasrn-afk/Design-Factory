@@ -106,7 +106,8 @@ def inventory(concept,checks,cal,source_tables):
     for axis,m in sorted(cal.items()):
         yield ('template','reference-'+axis),'length',ratio(F(m))
 
-def present(staged,ids,settings,approved,d_manifest):
+def validate_source(staged,ids,approved,d_manifest):
+    """Reuse the exact presentation source proof without generating displays."""
     concept=json_load(staged['concept'],65536); plan=evaluate(concept)
     expected=exchange(concept,plan,approved)
     for k,data in expected.items():
@@ -120,6 +121,10 @@ def present(staged,ids,settings,approved,d_manifest):
     for role in ('bom','cutlist','machining'):
         heads,*rows=_parse(expected[role]);source_tables[role]=heads,rows
     checks=json.loads(expected['profile-checks'])
+    return concept,plan,checks,cal,source_tables,expected
+
+def present(staged,ids,settings,approved,d_manifest):
+    concept,plan,checks,cal,source_tables,expected=validate_source(staged,ids,approved,d_manifest)
     expected_records={pointer(a):(qty,val) for a,qty,val in inventory(concept,checks,cal,source_tables)}
     demand(len(expected_records)<=8192,'PROFILE_LEDGER_CAP')
     records={}; worst=dict.fromkeys(UNITS,F(0))

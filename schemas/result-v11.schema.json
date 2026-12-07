@@ -1,0 +1,588 @@
+{
+  "$id": "result-v11.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "artifacts": {
+          "items": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "media_type": {
+                    "const": "application/json"
+                  },
+                  "path": {
+                    "const": "stock-plan.json"
+                  },
+                  "role": {
+                    "const": "stock-plan"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "size": {
+                    "maximum": 67108864,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "unit": {
+                    "const": "1/16 um"
+                  }
+                },
+                "required": [
+                  "media_type",
+                  "path",
+                  "role",
+                  "sha256",
+                  "size",
+                  "unit"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "media_type": {
+                    "const": "text/csv"
+                  },
+                  "path": {
+                    "const": "cut-schedule.csv"
+                  },
+                  "role": {
+                    "const": "cut-schedule"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "size": {
+                    "maximum": 67108864,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "unit": {
+                    "const": "1/16 um"
+                  }
+                },
+                "required": [
+                  "media_type",
+                  "path",
+                  "role",
+                  "sha256",
+                  "size",
+                  "unit"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "media_type": {
+                    "const": "text/csv"
+                  },
+                  "path": {
+                    "const": "stock-usage.csv"
+                  },
+                  "role": {
+                    "const": "stock-usage"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "size": {
+                    "maximum": 67108864,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "unit": {
+                    "const": "1/16 um"
+                  }
+                },
+                "required": [
+                  "media_type",
+                  "path",
+                  "role",
+                  "sha256",
+                  "size",
+                  "unit"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "media_type": {
+                    "const": "text/csv"
+                  },
+                  "path": {
+                    "const": "remnants.csv"
+                  },
+                  "role": {
+                    "const": "remnants"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "size": {
+                    "maximum": 67108864,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "unit": {
+                    "const": "1/16 um"
+                  }
+                },
+                "required": [
+                  "media_type",
+                  "path",
+                  "role",
+                  "sha256",
+                  "size",
+                  "unit"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "media_type": {
+                    "const": "text/csv"
+                  },
+                  "path": {
+                    "const": "material-summary.csv"
+                  },
+                  "role": {
+                    "const": "material-summary"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "size": {
+                    "maximum": 67108864,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "unit": {
+                    "const": "1/16 um"
+                  }
+                },
+                "required": [
+                  "media_type",
+                  "path",
+                  "role",
+                  "sha256",
+                  "size",
+                  "unit"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "media_type": {
+                    "const": "text/csv"
+                  },
+                  "path": {
+                    "const": "shortages.csv"
+                  },
+                  "role": {
+                    "const": "shortages"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "size": {
+                    "maximum": 67108864,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "unit": {
+                    "const": null
+                  }
+                },
+                "required": [
+                  "media_type",
+                  "path",
+                  "role",
+                  "sha256",
+                  "size",
+                  "unit"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "media_type": {
+                    "const": "image/svg+xml"
+                  },
+                  "path": {
+                    "const": "stock-layout.svg"
+                  },
+                  "role": {
+                    "const": "stock-layout"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "size": {
+                    "maximum": 67108864,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "unit": {
+                    "const": "1/16 um"
+                  }
+                },
+                "required": [
+                  "media_type",
+                  "path",
+                  "role",
+                  "sha256",
+                  "size",
+                  "unit"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "media_type": {
+                    "const": "application/json"
+                  },
+                  "path": {
+                    "const": "display-ledger.json"
+                  },
+                  "role": {
+                    "const": "display-ledger"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "size": {
+                    "maximum": 67108864,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "unit": {
+                    "const": null
+                  }
+                },
+                "required": [
+                  "media_type",
+                  "path",
+                  "role",
+                  "sha256",
+                  "size",
+                  "unit"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "media_type": {
+                    "const": "application/json"
+                  },
+                  "path": {
+                    "const": "presentation-receipt.json"
+                  },
+                  "role": {
+                    "const": "presentation-receipt"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "size": {
+                    "maximum": 67108864,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "unit": {
+                    "const": null
+                  }
+                },
+                "required": [
+                  "media_type",
+                  "path",
+                  "role",
+                  "sha256",
+                  "size",
+                  "unit"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "media_type": {
+                    "const": "application/json"
+                  },
+                  "path": {
+                    "const": "artifact-manifest.json"
+                  },
+                  "role": {
+                    "const": "artifact-manifest"
+                  },
+                  "sha256": {
+                    "maxLength": 64,
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "size": {
+                    "maximum": 67108864,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "unit": {
+                    "const": null
+                  }
+                },
+                "required": [
+                  "media_type",
+                  "path",
+                  "role",
+                  "sha256",
+                  "size",
+                  "unit"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "maxItems": 10,
+          "minItems": 6,
+          "type": "array"
+        },
+        "checks": {
+          "items": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 5,
+          "type": "array"
+        },
+        "code": {
+          "const": "OK"
+        },
+        "concept_sha256": {
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "coverage": {
+          "enum": [
+            "SCOPED_PLAN",
+            "COMPLETE_PLAN",
+            "NO_PLAN"
+          ]
+        },
+        "inputs": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "maxLength": 64,
+                "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+                "type": "string"
+              },
+              "role": {
+                "maxLength": 64,
+                "pattern": "^(request|[a-z0-9][a-z0-9_.-]{0,23}:[a-z0-9][a-z0-9-]{0,31})$",
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "size": {
+                "maximum": 67108864,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "path",
+              "role",
+              "sha256",
+              "size"
+            ],
+            "type": "object"
+          },
+          "maxItems": 60,
+          "minItems": 1,
+          "type": "array"
+        },
+        "operation": {
+          "const": "woodworking.optimize-stock"
+        },
+        "plan_status": {
+          "enum": [
+            "FEASIBLE",
+            "OPTIMAL_PROVEN",
+            "NO_PLAN_FOUND",
+            "PROVEN_INFEASIBLE"
+          ]
+        },
+        "processes": {
+          "items": {},
+          "maxItems": 0,
+          "minItems": 0,
+          "type": "array"
+        },
+        "schema_version": {
+          "const": 11
+        },
+        "status": {
+          "const": "success"
+        },
+        "task_id": {
+          "maxLength": 64,
+          "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+          "type": "string"
+        },
+        "task_sha256": {
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "tool_version": {
+          "const": "stdlib-stock-v1"
+        }
+      },
+      "required": [
+        "artifacts",
+        "checks",
+        "code",
+        "concept_sha256",
+        "coverage",
+        "inputs",
+        "operation",
+        "plan_status",
+        "processes",
+        "schema_version",
+        "status",
+        "task_id",
+        "task_sha256",
+        "tool_version"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "artifacts": {
+          "items": {},
+          "maxItems": 0,
+          "minItems": 0,
+          "type": "array"
+        },
+        "code": {
+          "maxLength": 80,
+          "pattern": "^[A-Z_0-9]+$",
+          "type": "string"
+        },
+        "inputs": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "maxLength": 64,
+                "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+                "type": "string"
+              },
+              "role": {
+                "maxLength": 64,
+                "pattern": "^(request|[a-z0-9][a-z0-9_.-]{0,23}:[a-z0-9][a-z0-9-]{0,31})$",
+                "type": "string"
+              },
+              "sha256": {
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "size": {
+                "maximum": 67108864,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "path",
+              "role",
+              "sha256",
+              "size"
+            ],
+            "type": "object"
+          },
+          "maxItems": 60,
+          "minItems": 0,
+          "type": "array"
+        },
+        "operation": {
+          "const": "woodworking.optimize-stock"
+        },
+        "processes": {
+          "items": {},
+          "maxItems": 0,
+          "minItems": 0,
+          "type": "array"
+        },
+        "schema_version": {
+          "const": 11
+        },
+        "status": {
+          "enum": [
+            "invalid_input",
+            "failed",
+            "timeout",
+            "blocked"
+          ]
+        },
+        "task_id": {
+          "maxLength": 64,
+          "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+          "type": "string"
+        },
+        "task_sha256": {
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "artifacts",
+        "code",
+        "inputs",
+        "operation",
+        "processes",
+        "schema_version",
+        "status",
+        "task_id"
+      ],
+      "type": "object"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "$id": "task-v11.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "concept_sha256": {
+      "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "inputs": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+            "type": "string"
+          },
+          "role": {
+            "maxLength": 64,
+            "pattern": "^(request|[a-z0-9][a-z0-9_.-]{0,23}:[a-z0-9][a-z0-9-]{0,31})$",
+            "type": "string"
+          },
+          "sha256": {
+            "maxLength": 64,
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "size": {
+            "maximum": 67108864,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "path",
+          "role",
+          "sha256",
+          "size"
+        ],
+        "type": "object"
+      },
+      "maxItems": 60,
+      "minItems": 1,
+      "type": "array"
+    },
+    "operation": {
+      "const": "woodworking.optimize-stock"
+    },
+    "presentation": {
+      "additionalProperties": false,
+      "properties": {
+        "fraction_denominator": {
+          "enum": [
+            16,
+            32,
+            64
+          ]
+        },
+        "inch_decimal_places": {
+          "maximum": 6,
+          "minimum": 2,
+          "type": "integer"
+        },
+        "metric_decimal_places": {
+          "maximum": 6,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "metric_unit": {
+          "enum": [
+            "mm",
+            "cm",
+            "m"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "metric",
+            "inch-fraction",
+            "inch-decimal",
+            "dual-fraction",
+            "dual-decimal"
+          ]
+        }
+      },
+      "required": [
+        "fraction_denominator",
+        "inch_decimal_places",
+        "metric_decimal_places",
+        "metric_unit",
+        "mode"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": 11
+    },
+    "task_id": {
+      "maxLength": 64,
+      "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "concept_sha256",
+    "inputs",
+    "operation",
+    "presentation",
+    "schema_version",
+    "task_id"
+  ],
+  "type": "object"
+}

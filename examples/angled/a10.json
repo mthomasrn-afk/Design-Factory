@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "unit": "um",
+  "coordinate_frame": "right-handed z-up",
+  "label": "Sixteen straight boards",
+  "kind": "straight_stock",
+  "specification": {
+    "parts": [
+      {
+        "part_id": "board-01",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          0,
+          0,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "miter",
+        "ends": {
+          "min": {
+            "at_zero_um": 10000,
+            "at_max_um": 32000
+          },
+          "max": {
+            "at_zero_um": 240000,
+            "at_max_um": 220000
+          }
+        }
+      },
+      {
+        "part_id": "board-02",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          300000,
+          0,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "bevel",
+        "ends": {
+          "min": {
+            "at_zero_um": 11000,
+            "at_max_um": 31500
+          },
+          "max": {
+            "at_zero_um": 239800,
+            "at_max_um": 220500
+          }
+        }
+      },
+      {
+        "part_id": "board-03",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          600000,
+          0,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "miter",
+        "ends": {
+          "min": {
+            "at_zero_um": 12000,
+            "at_max_um": 31000
+          },
+          "max": {
+            "at_zero_um": 239600,
+            "at_max_um": 221000
+          }
+        }
+      },
+      {
+        "part_id": "board-04",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          900000,
+          0,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "bevel",
+        "ends": {
+          "min": {
+            "at_zero_um": 13000,
+            "at_max_um": 30500
+          },
+          "max": {
+            "at_zero_um": 239400,
+            "at_max_um": 221500
+          }
+        }
+      },
+      {
+        "part_id": "board-05",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          0,
+          100000,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "miter",
+        "ends": {
+          "min": {
+            "at_zero_um": 14000,
+            "at_max_um": 30000
+          },
+          "max": {
+            "at_zero_um": 239200,
+            "at_max_um": 222000
+          }
+        }
+      },
+      {
+        "part_id": "board-06",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          300000,
+          100000,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "bevel",
+        "ends": {
+          "min": {
+            "at_zero_um": 15000,
+            "at_max_um": 29500
+          },
+          "max": {
+            "at_zero_um": 239000,
+            "at_max_um": 222500
+          }
+        }
+      },
+      {
+        "part_id": "board-07",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          600000,
+          100000,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "miter",
+        "ends": {
+          "min": {
+            "at_zero_um": 16000,
+            "at_max_um": 29000
+          },
+          "max": {
+            "at_zero_um": 238800,
+            "at_max_um": 223000
+          }
+        }
+      },
+      {
+        "part_id": "board-08",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          900000,
+          100000,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "bevel",
+        "ends": {
+          "min": {
+            "at_zero_um": 17000,
+            "at_max_um": 28500
+          },
+          "max": {
+            "at_zero_um": 238600,
+            "at_max_um": 223500
+          }
+        }
+      },
+      {
+        "part_id": "board-09",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          0,
+          200000,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "miter",
+        "ends": {
+          "min": {
+            "at_zero_um": 18000,
+            "at_max_um": 28000
+          },
+          "max": {
+            "at_zero_um": 238400,
+            "at_max_um": 224000
+          }
+        }
+      },
+      {
+        "part_id": "board-10",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          300000,
+          200000,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "bevel",
+        "ends": {
+          "min": {
+            "at_zero_um": 19000,
+            "at_max_um": 27500
+          },
+          "max": {
+            "at_zero_um": 238200,
+            "at_max_um": 224500
+          }
+        }
+      },
+      {
+        "part_id": "board-11",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          600000,
+          200000,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "miter",
+        "ends": {
+          "min": {
+            "at_zero_um": 20000,
+            "at_max_um": 27000
+          },
+          "max": {
+            "at_zero_um": 238000,
+            "at_max_um": 225000
+          }
+        }
+      },
+      {
+        "part_id": "board-12",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          900000,
+          200000,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "bevel",
+        "ends": {
+          "min": {
+            "at_zero_um": 21000,
+            "at_max_um": 26500
+          },
+          "max": {
+            "at_zero_um": 237800,
+            "at_max_um": 225500
+          }
+        }
+      },
+      {
+        "part_id": "board-13",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          0,
+          300000,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "miter",
+        "ends": {
+          "min": {
+            "at_zero_um": 22000,
+            "at_max_um": 26000
+          },
+          "max": {
+            "at_zero_um": 237600,
+            "at_max_um": 226000
+          }
+        }
+      },
+      {
+        "part_id": "board-14",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          300000,
+          300000,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "bevel",
+        "ends": {
+          "min": {
+            "at_zero_um": 23000,
+            "at_max_um": 25500
+          },
+          "max": {
+            "at_zero_um": 237400,
+            "at_max_um": 226500
+          }
+        }
+      },
+      {
+        "part_id": "board-15",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          600000,
+          300000,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "miter",
+        "ends": {
+          "min": {
+            "at_zero_um": 24000,
+            "at_max_um": 25000
+          },
+          "max": {
+            "at_zero_um": 237200,
+            "at_max_um": 227000
+          }
+        }
+      },
+      {
+        "part_id": "board-16",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          900000,
+          300000,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "bevel",
+        "ends": {
+          "min": {
+            "at_zero_um": 25000,
+            "at_max_um": 24500
+          },
+          "max": {
+            "at_zero_um": 237000,
+            "at_max_um": 227500
+          }
+        }
+      }
+    ]
+  }
+}

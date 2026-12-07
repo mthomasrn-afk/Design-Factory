@@ -29,6 +29,7 @@ from .joinery_scene import (OP as JOINERY_SCENE_OP, OUTPUTS as JOINERY_SCENE_OUT
 from .joinery_scene_adapter import adapt as joinery_scene_adapt
 
 from . import practical_wire as practical
+from . import angled_wire as angled
 
 HERE=Path(__file__).resolve().parent
 MEDIA={"assembled-scene":"application/x-blender","exploded-scene":"application/x-blender",
@@ -43,7 +44,7 @@ for role,(_,media,unit) in JOINERY_ROLES.items():
     MEDIA.setdefault(role,media)
     UNITS.setdefault(role,unit)
 
-for role,(_,media,unit) in practical.V5_ROLES.items():
+for role,(_,media,unit) in (practical.V5_ROLES | angled.V7_ROLES).items():
     MEDIA.setdefault(role,media)
     UNITS.setdefault(role,unit)
 
@@ -57,13 +58,14 @@ def execute(argv,work,limits,records,*,scratch_mib=0):
     if info["exit"]:
         raise JobError("failed","WORKER_FAILED")
 
-def identity(paths,limit):
+def identity(paths,limit,roles=None):
     rows={}
     try:
         for role,p in paths.items():
             dig,n=sha(p,limit)
+            media, unit = roles[role][1:] if roles is not None else (MEDIA[role],UNITS.get(role))
             rows[role]={"role":role,"path":p.name,"sha256":dig,"size":n,
-                        "media_type":MEDIA[role],"unit":UNITS.get(role)}
+                        "media_type":media,"unit":unit}
     except (OSError,JobError):
         raise JobError("failed","INVALID_ARTIFACT") from None
     if sum(row["size"] for row in rows.values())>limit:
@@ -237,16 +239,17 @@ def build(a,result):
     raw=json_load(task_path,65536)
     declared_version=raw.get("schema_version") if type(raw) is dict else None
     operation=raw.get("operation") if type(raw) is dict else None
-    new_practical=type(declared_version) is int and declared_version in practical.OPS
+    new_route=angled if type(declared_version) is int and declared_version in angled.OPS else practical
+    new_practical=type(declared_version) is int and declared_version in new_route.OPS
     if new_practical:
-        if operation!=practical.OPS[declared_version]:
-            if operation in (*REGISTRY,STOCK_OP,STOCK_SCENE_OP,JOINERY_OP,JOINERY_SCENE_OP,*practical.OPS.values()):
+        if operation!=new_route.OPS[declared_version]:
+            if operation in (*REGISTRY,STOCK_OP,STOCK_SCENE_OP,JOINERY_OP,JOINERY_SCENE_OP,*practical.OPS.values(),*angled.OPS.values()):
                 raise JobError("invalid_input","INVALID_SCHEMA")
             raise JobError("unsupported","UNKNOWN_OPERATION")
         bind_task=sha(task_path,65536)
         require(json_load(task_path,65536)==raw and sha(task_path,65536)==bind_task,"TASK_MUTATED")
         result.update(schema_version=declared_version,operation=operation,task_sha256=bind_task[0])
-    elif operation in practical.OPS.values():
+    elif operation in (*practical.OPS.values(),*angled.OPS.values()):
         raise JobError("invalid_input","INVALID_SCHEMA")
     joinery=type(declared_version) is int and declared_version==3
     joinery_visual=type(declared_version) is int and declared_version==4
@@ -271,7 +274,7 @@ def build(a,result):
         raise JobError("invalid_input","INVALID_SCHEMA")
     is_stock=type(raw) is dict and type(raw.get("schema_version")) is int and raw["schema_version"]==2
     is_visual=is_stock and raw.get("operation")==STOCK_SCENE_OP
-    task=(practical.task(raw,declared_version,a.task) if new_practical else
+    task=(new_route.task(raw,declared_version,a.task) if new_practical else
           validate_joinery_scene_task(raw,a.task) if joinery_visual else
           (validate_joinery_task if joinery else validate_stock_scene_task if is_visual else
            (validate_task_v2 if is_stock else validate_task))(raw))
@@ -293,7 +296,7 @@ def build(a,result):
         for row in task["inputs"]:
             original=local_artifact(input_root,row["path"])
             role=row["role"]
-            limit=(practical.INPUTS[declared_version][role] if new_practical else
+            limit=(new_route.INPUTS[declared_version][role] if new_practical else
                    JOINERY_SCENE_INPUTS[role] if joinery_visual else
                    65536 if joinery else STOCK_SCENE_INPUTS[role] if is_visual else 4<<20)
             b=bounded(original,limit)
@@ -312,13 +315,14 @@ def build(a,result):
         concept=None if joinery_visual or new_practical else json_load(staged["concept"],65536)
         require(hashlib.sha256(staged["concept"].read_bytes()).hexdigest()==a.approved_concept,
                 "UNAPPROVED_CONCEPT")
+        route_identity = (lambda paths, limit: identity(paths, limit, angled.ROLES[declared_version])) if new_route is angled else identity
         if new_practical:
             def check_practical_sources():
                 if sha(task_path,65536)!=bind_task or any(
-                        sha(path,practical.INPUTS[declared_version][r])!=source_ids[r] for r,path in originals.items()):
+                        sha(path,new_route.INPUTS[declared_version][r])!=source_ids[r] for r,path in originals.items()):
                     raise JobError("failed","WORKER_MUTATED_INPUT")
-            assets,version,checks,metrics=practical.adapt(a,work,staged,generated,task["limits"],result["processes"],
-                version=declared_version,here=HERE,configure=configured_path,execute=execute,identity=identity,
+            assets,version,checks,metrics=new_route.adapt(a,work,staged,generated,task["limits"],result["processes"],
+                version=declared_version,here=HERE,configure=configured_path,execute=execute,identity=route_identity,
                 source_check=check_practical_sources,source_ids=source_ids)
             check_practical_sources()
         elif joinery_visual:
@@ -345,7 +349,7 @@ def build(a,result):
             assets,version,checks,metrics=adapt(a,work,staged,generated,spec,task["limits"],result["processes"])
         if {p.name for p in generated.iterdir()}!={p.name for p in assets.values()}:
             raise JobError("failed","UNEXPECTED_ARTIFACT")
-        manifest=identity(assets,task["limits"]["artifact_mib"]<<20)
+        manifest=route_identity(assets,task["limits"]["artifact_mib"]<<20)
         # mkdir is the no-clobber transaction reservation. A hard kill can leave an incomplete
         # directory, never a partly written completion marker. Inspect; do not overwrite it.
         try:
@@ -367,7 +371,7 @@ def build(a,result):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version",action="version",version="design-factory 0.7.0")
+    parser.add_argument("--version",action="version",version="design-factory 0.8.0")
     p=parser.add_subparsers(dest="cmd",required=True)
     p.add_parser("capabilities")
     r=p.add_parser("run")
@@ -378,7 +382,7 @@ def main():
     a=parser.parse_args()
     if a.cmd=="capabilities":
         print(json.dumps({**REGISTRY,STOCK_OP:STOCK.assets,STOCK_SCENE_OP:STOCK_SCENE.assets,JOINERY_OP:{r:x[0] for r,x in JOINERY_ROLES.items()},JOINERY_SCENE_OP:JOINERY_SCENE_OUTPUTS,**{
-            op:{r:row[0] for r,row in practical.ROLES[v].items()} for v,op in practical.OPS.items()}},sort_keys=True))
+            op:{r:row[0] for r,row in wire.ROLES[v].items()} for wire in (practical,angled) for v,op in wire.OPS.items()}},sort_keys=True))
         return 0
     result={"schema_version":1,"task_id":None,"operation":None,"status":"failed","code":"UNPROVEN",
             "inputs":[],"artifacts":[],"processes":[]}

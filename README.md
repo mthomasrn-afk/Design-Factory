@@ -1,4 +1,4 @@
-# Design Factory 0.7.0 candidate | synthetic CAD and scene framework
+# Design Factory 0.8.0 | synthetic CAD and scene framework
 
 Run two explicit native tools from an agent-neutral Python CLI. FreeCAD produces an editable five-part table, STEP, a millimetre mesh, BOM, dimensioned SVG and provisional concept preview. Blender turns the verified mesh into an editable scene, CPU-rendered PNG and camera/light settings. It does not replace authoritative CAD. All included samples are synthetic and non-load-rated. Not for fabrication, structural evaluation, public uploads of personal files or untrusted CAD/scripts.
 
@@ -155,3 +155,10 @@ the resulting concept before running the ordinary CAD command. From approved
 CAD results, generate metric, fractional-inch, decimal-inch and both dual
 profiles without rebuilding or changing geometry. See the
 [measurement contract and command walkthrough](docs/B03U_CONTRACT.md).
+
+## Straight angled woodworking (v7/v8)
+
+Convex polygon frames, straight miter/bevel end planes and orthogonal
+through dovetails have separate, additive routes. See the [B-03-A
+contract](docs/B03A_CONTRACT.md) for limits, editable native history,
+measurement v2 and reproducible qualification commands.

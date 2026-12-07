@@ -1,0 +1,493 @@
+{
+  "$defs": {
+    "quantity": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "numerator": {
+              "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+              "minimum": -1000000000000000000000000000000000000000000000000000000000000,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "numerator",
+            "denominator"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "hi": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "numerator": {
+                  "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+                  "minimum": -1000000000000000000000000000000000000000000000000000000000000,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "numerator",
+                "denominator"
+              ],
+              "type": "object"
+            },
+            "lo": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "numerator": {
+                  "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+                  "minimum": -1000000000000000000000000000000000000000000000000000000000000,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "numerator",
+                "denominator"
+              ],
+              "type": "object"
+            },
+            "method": {
+              "const": "outward-rational-24"
+            },
+            "source": {
+              "maxLength": 160,
+              "pattern": "^/",
+              "type": "string"
+            }
+          },
+          "required": [
+            "lo",
+            "hi",
+            "method",
+            "source"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "concept_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "coordinate_frame": {
+      "const": "right-handed z-up"
+    },
+    "kind": {
+      "enum": [
+        "polygon_frame",
+        "straight_stock",
+        "through_dovetail"
+      ]
+    },
+    "parts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "axes": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/quantity"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "cuts": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "axis": {
+                  "maximum": 2,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "depth": {
+                  "$ref": "#/$defs/quantity"
+                },
+                "id": {
+                  "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+                  "type": "string"
+                },
+                "profile": {
+                  "items": {
+                    "items": {
+                      "$ref": "#/$defs/quantity"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "maxItems": 128,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "start": {
+                  "$ref": "#/$defs/quantity"
+                }
+              },
+              "required": [
+                "id",
+                "profile",
+                "axis",
+                "start",
+                "depth"
+              ],
+              "type": "object"
+            },
+            "maxItems": 32,
+            "minItems": 0,
+            "type": "array"
+          },
+          "dimensions": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "inner_edge_um": {
+                    "$ref": "#/$defs/quantity"
+                  },
+                  "outer_edge_um": {
+                    "$ref": "#/$defs/quantity"
+                  }
+                },
+                "required": [
+                  "outer_edge_um",
+                  "inner_edge_um"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "end_edge_0_um": {
+                    "$ref": "#/$defs/quantity"
+                  },
+                  "end_edge_1_um": {
+                    "$ref": "#/$defs/quantity"
+                  }
+                },
+                "required": [
+                  "end_edge_0_um",
+                  "end_edge_1_um"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "features": {
+            "items": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "angle_deg": {
+                      "$ref": "#/$defs/quantity"
+                    },
+                    "at_max_um": {
+                      "$ref": "#/$defs/quantity"
+                    },
+                    "at_zero_um": {
+                      "$ref": "#/$defs/quantity"
+                    },
+                    "id": {
+                      "enum": [
+                        "min-end",
+                        "max-end"
+                      ]
+                    },
+                    "kind": {
+                      "enum": [
+                        "miter",
+                        "bevel"
+                      ]
+                    },
+                    "long_point_um": {
+                      "$ref": "#/$defs/quantity"
+                    },
+                    "reference_face": {
+                      "enum": [
+                        "w_min",
+                        "t_min"
+                      ]
+                    },
+                    "retained_side": {
+                      "enum": [
+                        "positive-x",
+                        "negative-x"
+                      ]
+                    },
+                    "short_point_um": {
+                      "$ref": "#/$defs/quantity"
+                    },
+                    "tool_access": {
+                      "const": "not_assessed"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "reference_face",
+                    "retained_side",
+                    "tool_access",
+                    "at_zero_um",
+                    "at_max_um",
+                    "long_point_um",
+                    "short_point_um",
+                    "angle_deg"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "clearance_um": {
+                      "$ref": "#/$defs/quantity"
+                    },
+                    "geometric_angle_deg": {
+                      "$ref": "#/$defs/quantity"
+                    },
+                    "id": {
+                      "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+                      "type": "string"
+                    },
+                    "kind": {
+                      "enum": [
+                        "tail-slot",
+                        "pin-slot"
+                      ]
+                    },
+                    "pitch_um": {
+                      "$ref": "#/$defs/quantity"
+                    },
+                    "reference_face": {
+                      "const": "t_min"
+                    },
+                    "root_width_um": {
+                      "$ref": "#/$defs/quantity"
+                    },
+                    "slope": {
+                      "$ref": "#/$defs/quantity"
+                    },
+                    "tip_width_um": {
+                      "$ref": "#/$defs/quantity"
+                    },
+                    "tool_access": {
+                      "const": "not_assessed"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "slope",
+                    "geometric_angle_deg",
+                    "root_width_um",
+                    "tip_width_um",
+                    "pitch_um",
+                    "clearance_um",
+                    "reference_face",
+                    "tool_access"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "type": "array"
+          },
+          "finished_bounds_um": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/quantity"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "finished_cells": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "axis": {
+                  "maximum": 2,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "depth": {
+                  "$ref": "#/$defs/quantity"
+                },
+                "profile": {
+                  "items": {
+                    "items": {
+                      "$ref": "#/$defs/quantity"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "maxItems": 128,
+                  "minItems": 3,
+                  "type": "array"
+                },
+                "start": {
+                  "$ref": "#/$defs/quantity"
+                }
+              },
+              "required": [
+                "profile",
+                "axis",
+                "start",
+                "depth"
+              ],
+              "type": "object"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          },
+          "finished_faces_um": {
+            "items": {
+              "items": {
+                "items": {
+                  "$ref": "#/$defs/quantity"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "maxItems": 128,
+              "minItems": 3,
+              "type": "array"
+            },
+            "maxItems": 128,
+            "minItems": 4,
+            "type": "array"
+          },
+          "finished_volume_um3": {
+            "$ref": "#/$defs/quantity"
+          },
+          "grain_axis": {
+            "enum": [
+              "x",
+              "y",
+              "z",
+              "l",
+              "w",
+              "t"
+            ]
+          },
+          "material_id": {
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+            "type": "string"
+          },
+          "origin_um": {
+            "items": {
+              "$ref": "#/$defs/quantity"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "part_id": {
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+            "type": "string"
+          },
+          "raw_bounds_um": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/quantity"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "type": "array"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          },
+          "raw_size_um": {
+            "items": {
+              "$ref": "#/$defs/quantity"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "type": "array"
+          }
+        },
+        "required": [
+          "part_id",
+          "material_id",
+          "grain_axis",
+          "origin_um",
+          "axes",
+          "raw_size_um",
+          "raw_bounds_um",
+          "finished_bounds_um",
+          "finished_volume_um3",
+          "finished_faces_um",
+          "finished_cells",
+          "cuts",
+          "features",
+          "dimensions"
+        ],
+        "type": "object"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "unit": {
+      "const": "um"
+    }
+  },
+  "required": [
+    "schema_version",
+    "unit",
+    "coordinate_frame",
+    "concept_sha256",
+    "kind",
+    "parts"
+  ],
+  "type": "object"
+}

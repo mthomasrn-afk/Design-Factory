@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "unit": "um",
+  "coordinate_frame": "right-handed z-up",
+  "label": "Asymmetric miter stock",
+  "kind": "straight_stock",
+  "specification": {
+    "parts": [
+      {
+        "part_id": "north",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          0,
+          0,
+          0
+        ],
+        "axis_permutation": [
+          "x",
+          "y",
+          "z"
+        ],
+        "grain_axis": "x",
+        "cut_family": "miter",
+        "ends": {
+          "min": {
+            "at_zero_um": 10000,
+            "at_max_um": 31000
+          },
+          "max": {
+            "at_zero_um": 245000,
+            "at_max_um": 220000
+          }
+        }
+      },
+      {
+        "part_id": "east",
+        "material_id": "maple",
+        "stock_length_um": 250000,
+        "stock_width_um": 45000,
+        "stock_thickness_um": 19050,
+        "position_um": [
+          200000,
+          85000,
+          0
+        ],
+        "axis_permutation": [
+          "y",
+          "-x",
+          "z"
+        ],
+        "grain_axis": "y",
+        "cut_family": "miter",
+        "ends": {
+          "min": {
+            "at_zero_um": 12000,
+            "at_max_um": 0
+          },
+          "max": {
+            "at_zero_um": 235000,
+            "at_max_um": 245000
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "unit": "um",
+  "coordinate_frame": "right-handed z-up",
+  "label": "Irregular convex pentagon",
+  "kind": "polygon_frame",
+  "specification": {
+    "member_width_um": 20000,
+    "thickness_um": 18000,
+    "material_id": "oak",
+    "origin_um": [
+      350000,
+      350000,
+      40000
+    ],
+    "form": "explicit_convex",
+    "vertices_um": [
+      [
+        0,
+        0
+      ],
+      [
+        200000,
+        0
+      ],
+      [
+        250000,
+        100000
+      ],
+      [
+        100000,
+        180000
+      ],
+      [
+        0,
+        120000
+      ]
+    ]
+  }
+}

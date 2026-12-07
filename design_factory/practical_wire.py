@@ -224,10 +224,10 @@ def trace_and_model(staged,ids,approved,manifest):
     return dict(zip(TRACE,(approved,f,cad["task_sha256"],*(ix[r]["sha256"] for r in
         ("practical-parts","practical-mesh","practical-fit","native-cad","step"))))),model,mesh,cert
 
-def check_inputs(source_check,staged,ids,extras=()):
+def check_inputs(source_check,staged,ids,extras=(),*,caps=CAP):
     try:
         source_check()
-        if any(sha(p,CAP[k])!=ids[k] for k,p in staged.items()) or any(sha(p,cap)!=id0 for p,cap,id0 in extras):
+        if any(sha(p,caps[k])!=ids[k] for k,p in staged.items()) or any(sha(p,cap)!=id0 for p,cap,id0 in extras):
             raise ValueError("changed")
     except (JobError,ValueError,OSError):
         fail("WORKER_MUTATED_INPUT")

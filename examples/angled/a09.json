@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "unit": "um",
+  "coordinate_frame": "right-handed z-up",
+  "label": "Clearance dovetail",
+  "kind": "through_dovetail",
+  "specification": {
+    "tail_part_id": "tail-board",
+    "pin_part_id": "pin-board",
+    "tail_material_id": "oak",
+    "pin_material_id": "maple",
+    "width_um": 100000,
+    "tail_thickness_um": 19050,
+    "pin_thickness_um": 18000,
+    "tail_body_length_um": 70000,
+    "pin_body_length_um": 85000,
+    "tail_count": 3,
+    "root_width_um": 12000,
+    "end_margin_um": 12000,
+    "slope_numerator": 1,
+    "slope_denominator": 6,
+    "clearance_um": 200,
+    "origin_um": [
+      80000,
+      30000,
+      40000
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "concept_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "coordinate_frame": {
+      "const": "right-handed z-up"
+    },
+    "parts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "part_id": {
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+            "type": "string"
+          },
+          "triangles": {
+            "items": {
+              "items": {
+                "maximum": 4095,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "maxItems": 16384,
+            "minItems": 4,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "vertices_um": {
+            "items": {
+              "items": {
+                "maximum": 4096000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            "maxItems": 4096,
+            "minItems": 4,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "part_id",
+          "vertices_um",
+          "triangles"
+        ],
+        "type": "object"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "unit": {
+      "const": "um"
+    }
+  },
+  "required": [
+    "schema_version",
+    "unit",
+    "coordinate_frame",
+    "concept_sha256",
+    "parts"
+  ],
+  "type": "object"
+}

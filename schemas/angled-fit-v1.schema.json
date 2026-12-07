@@ -1,0 +1,507 @@
+{
+  "$defs": {
+    "quantity": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "numerator": {
+              "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+              "minimum": -1000000000000000000000000000000000000000000000000000000000000,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "numerator",
+            "denominator"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "hi": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "numerator": {
+                  "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+                  "minimum": -1000000000000000000000000000000000000000000000000000000000000,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "numerator",
+                "denominator"
+              ],
+              "type": "object"
+            },
+            "lo": {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "numerator": {
+                  "maximum": 1000000000000000000000000000000000000000000000000000000000000,
+                  "minimum": -1000000000000000000000000000000000000000000000000000000000000,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "numerator",
+                "denominator"
+              ],
+              "type": "object"
+            },
+            "method": {
+              "const": "outward-rational-24"
+            },
+            "source": {
+              "maxLength": 160,
+              "pattern": "^/",
+              "type": "string"
+            }
+          },
+          "required": [
+            "lo",
+            "hi",
+            "method",
+            "source"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "concept_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "coordinate_frame": {
+          "const": "right-handed z-up"
+        },
+        "fit": {
+          "additionalProperties": false,
+          "properties": {
+            "pairs": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "first": {
+                    "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "miter-seam",
+                      "independent"
+                    ]
+                  },
+                  "nominal_intersection_um3": {
+                    "$ref": "#/$defs/quantity"
+                  },
+                  "second": {
+                    "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "first",
+                  "second",
+                  "nominal_intersection_um3",
+                  "kind"
+                ],
+                "type": "object"
+              },
+              "maxItems": 120,
+              "minItems": 0,
+              "type": "array"
+            }
+          },
+          "required": [
+            "pairs"
+          ],
+          "type": "object"
+        },
+        "kind": {
+          "const": "straight_stock"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "unit": {
+          "const": "um"
+        }
+      },
+      "required": [
+        "schema_version",
+        "unit",
+        "coordinate_frame",
+        "concept_sha256",
+        "kind",
+        "fit"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "concept_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "coordinate_frame": {
+          "const": "right-handed z-up"
+        },
+        "fit": {
+          "additionalProperties": false,
+          "properties": {
+            "closure": {
+              "enum": [
+                "regular-symbolic-direction-closure",
+                "explicit-strict-supporting-halfplanes"
+              ]
+            },
+            "inner_lengths_um": {
+              "items": {
+                "$ref": "#/$defs/quantity"
+              },
+              "maxItems": 12,
+              "minItems": 3,
+              "type": "array"
+            },
+            "inner_vertices_um": {
+              "items": {
+                "items": {
+                  "$ref": "#/$defs/quantity"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "maxItems": 12,
+              "minItems": 3,
+              "type": "array"
+            },
+            "outer_vertices_um": {
+              "items": {
+                "items": {
+                  "$ref": "#/$defs/quantity"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "maxItems": 12,
+              "minItems": 3,
+              "type": "array"
+            },
+            "pairs": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "first": {
+                    "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "miter-seam",
+                      "independent"
+                    ]
+                  },
+                  "nominal_intersection_um3": {
+                    "$ref": "#/$defs/quantity"
+                  },
+                  "second": {
+                    "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "first",
+                  "second",
+                  "nominal_intersection_um3",
+                  "kind"
+                ],
+                "type": "object"
+              },
+              "maxItems": 66,
+              "minItems": 3,
+              "type": "array"
+            },
+            "partition": {
+              "const": "offset-halfplanes-with-shared-seams"
+            },
+            "ring_area_um2": {
+              "$ref": "#/$defs/quantity"
+            },
+            "ring_volume_um3": {
+              "$ref": "#/$defs/quantity"
+            },
+            "seams": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "area_um2": {
+                    "$ref": "#/$defs/quantity"
+                  },
+                  "exterior_deg": {
+                    "$ref": "#/$defs/quantity"
+                  },
+                  "inner": {
+                    "items": {
+                      "$ref": "#/$defs/quantity"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "interior_deg": {
+                    "$ref": "#/$defs/quantity"
+                  },
+                  "neighbor": {
+                    "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+                    "type": "string"
+                  },
+                  "outer": {
+                    "items": {
+                      "$ref": "#/$defs/quantity"
+                    },
+                    "maxItems": 2,
+                    "minItems": 2,
+                    "type": "array"
+                  },
+                  "part": {
+                    "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "part",
+                  "neighbor",
+                  "outer",
+                  "inner",
+                  "area_um2",
+                  "exterior_deg",
+                  "interior_deg"
+                ],
+                "type": "object"
+              },
+              "maxItems": 12,
+              "minItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "pairs",
+            "seams",
+            "outer_vertices_um",
+            "inner_vertices_um",
+            "inner_lengths_um",
+            "ring_area_um2",
+            "ring_volume_um3",
+            "closure",
+            "partition"
+          ],
+          "type": "object"
+        },
+        "kind": {
+          "const": "polygon_frame"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "unit": {
+          "const": "um"
+        }
+      },
+      "required": [
+        "schema_version",
+        "unit",
+        "coordinate_frame",
+        "concept_sha256",
+        "kind",
+        "fit"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "concept_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "coordinate_frame": {
+          "const": "right-handed z-up"
+        },
+        "fit": {
+          "additionalProperties": false,
+          "properties": {
+            "clearance_um": {
+              "$ref": "#/$defs/quantity"
+            },
+            "normal_gap_um": {
+              "$ref": "#/$defs/quantity"
+            },
+            "pairs": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "clearance_um": {
+                    "$ref": "#/$defs/quantity"
+                  },
+                  "end_contact_um2": {
+                    "$ref": "#/$defs/quantity"
+                  },
+                  "engagement_um": {
+                    "$ref": "#/$defs/quantity"
+                  },
+                  "first": {
+                    "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+                    "type": "string"
+                  },
+                  "flank_contact_um2": {
+                    "$ref": "#/$defs/quantity"
+                  },
+                  "kind": {
+                    "const": "through-dovetail"
+                  },
+                  "nominal_intersection_um3": {
+                    "$ref": "#/$defs/quantity"
+                  },
+                  "normal_gap_um": {
+                    "$ref": "#/$defs/quantity"
+                  },
+                  "second": {
+                    "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+                    "type": "string"
+                  },
+                  "shoulder_contact_um2": {
+                    "$ref": "#/$defs/quantity"
+                  }
+                },
+                "required": [
+                  "first",
+                  "second",
+                  "nominal_intersection_um3",
+                  "kind",
+                  "clearance_um",
+                  "normal_gap_um",
+                  "flank_contact_um2",
+                  "shoulder_contact_um2",
+                  "end_contact_um2",
+                  "engagement_um"
+                ],
+                "type": "object"
+              },
+              "maxItems": 1,
+              "minItems": 1,
+              "type": "array"
+            },
+            "pin_slots_um": {
+              "items": {
+                "items": {
+                  "$ref": "#/$defs/quantity"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "type": "array"
+            },
+            "pin_webs_um": {
+              "items": {
+                "items": {
+                  "$ref": "#/$defs/quantity"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+              },
+              "maxItems": 9,
+              "minItems": 2,
+              "type": "array"
+            },
+            "pitch_um": {
+              "$ref": "#/$defs/quantity"
+            },
+            "root_width_um": {
+              "$ref": "#/$defs/quantity"
+            },
+            "slope": {
+              "$ref": "#/$defs/quantity"
+            },
+            "tail_bands_um": {
+              "items": {
+                "items": {
+                  "$ref": "#/$defs/quantity"
+                },
+                "maxItems": 4,
+                "minItems": 4,
+                "type": "array"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "type": "array"
+            },
+            "tip_width_um": {
+              "$ref": "#/$defs/quantity"
+            }
+          },
+          "required": [
+            "pairs",
+            "tail_bands_um",
+            "pin_slots_um",
+            "pin_webs_um",
+            "slope",
+            "pitch_um",
+            "root_width_um",
+            "tip_width_um",
+            "normal_gap_um",
+            "clearance_um"
+          ],
+          "type": "object"
+        },
+        "kind": {
+          "const": "through_dovetail"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "unit": {
+          "const": "um"
+        }
+      },
+      "required": [
+        "schema_version",
+        "unit",
+        "coordinate_frame",
+        "concept_sha256",
+        "kind",
+        "fit"
+      ],
+      "type": "object"
+    }
+  ]
+}

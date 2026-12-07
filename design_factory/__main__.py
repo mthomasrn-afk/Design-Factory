@@ -229,6 +229,8 @@ def stock_scene(a,work,staged,gen,spec,limits,records):
     return assets,metrics["version"],["stock-lineage-verified","stock-exchange-geometry-verified",
         "native-step-identities-upstream-assertions","stock-render-headers"]+metrics["checks"],{**metrics,"trace":trace}
 
+STOCK_OPTIMIZATION_OP = "woodworking.optimize-stock"
+
 def build(a,result):
     if sys.platform!="linux":
         raise JobError("blocked","LINUX_ONLY")
@@ -240,6 +242,16 @@ def build(a,result):
     raw=json_load(task_path,65536)
     declared_version=raw.get("schema_version") if type(raw) is dict else None
     operation=raw.get("operation") if type(raw) is dict else None
+    if type(declared_version) is int and declared_version==11:
+        if operation!=STOCK_OPTIMIZATION_OP:
+            if operation in (*REGISTRY,STOCK_OP,STOCK_SCENE_OP,JOINERY_OP,JOINERY_SCENE_OP,
+                             *practical.OPS.values(),*angled.OPS.values(),*profile.OPS.values()):
+                raise JobError("invalid_input","INVALID_SCHEMA")
+            raise JobError("unsupported","UNKNOWN_OPERATION")
+        from .optimization.wire import run as stock_run
+        return stock_run(a,raw,task_path,input_root,output_root,result)
+    if operation==STOCK_OPTIMIZATION_OP:
+        raise JobError("invalid_input","INVALID_SCHEMA")
     new_route=next((w for w in (profile,angled) if type(declared_version) is int and declared_version in w.OPS),practical)
     new_practical=type(declared_version) is int and declared_version in new_route.OPS
     if new_practical:
@@ -372,7 +384,7 @@ def build(a,result):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version",action="version",version="design-factory 0.9.0")
+    parser.add_argument("--version",action="version",version="design-factory 0.10.0")
     p=parser.add_subparsers(dest="cmd",required=True)
     p.add_parser("capabilities")
     r=p.add_parser("run")
@@ -380,9 +392,12 @@ def main():
         r.add_argument("--"+name,required=True)
     for name in ("freecad-python","freecad-lib","blender","approved-cad-manifest"):
         r.add_argument("--"+name)
+    r.add_argument("--approved-stock-source",action="append",default=[])
     a=parser.parse_args()
     if a.cmd=="capabilities":
-        print(json.dumps({**REGISTRY,STOCK_OP:STOCK.assets,STOCK_SCENE_OP:STOCK_SCENE.assets,JOINERY_OP:{r:x[0] for r,x in JOINERY_ROLES.items()},JOINERY_SCENE_OP:JOINERY_SCENE_OUTPUTS,**{
+        from .optimization.report import ROLES as STOCK_OPTIMIZATION_ROLES
+        print(json.dumps({**REGISTRY,STOCK_OP:STOCK.assets,STOCK_SCENE_OP:STOCK_SCENE.assets,JOINERY_OP:{r:x[0] for r,x in JOINERY_ROLES.items()},JOINERY_SCENE_OP:JOINERY_SCENE_OUTPUTS,
+            STOCK_OPTIMIZATION_OP:{r:z[0] for r,z in STOCK_OPTIMIZATION_ROLES.items()},**{
             op:{r:row[0] for r,row in wire.ROLES[v].items()} for wire in (practical,angled,profile) for v,op in wire.OPS.items()}},sort_keys=True))
         return 0
     result={"schema_version":1,"task_id":None,"operation":None,"status":"failed","code":"UNPROVEN",

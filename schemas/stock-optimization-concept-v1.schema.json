@@ -1,0 +1,1038 @@
+{
+  "$id": "stock-optimization-concept-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "assemblies": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "concept_sha256": {
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "default": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "allowance": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "length": {
+                            "maxLength": 64,
+                            "pattern": "\\S",
+                            "type": "string"
+                          },
+                          "thickness": {
+                            "maxLength": 64,
+                            "pattern": "\\S",
+                            "type": "string"
+                          },
+                          "width": {
+                            "maxLength": 64,
+                            "pattern": "\\S",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "length",
+                          "thickness",
+                          "width"
+                        ],
+                        "type": "object"
+                      },
+                      "mode": {
+                        "enum": [
+                          "crosscut",
+                          "guillotine"
+                        ]
+                      },
+                      "rotate": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "allowance",
+                      "mode",
+                      "rotate"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "exclusions": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "maxLength": 134,
+                      "pattern": "^(?:[a-f0-9]{64}:)?[a-z0-9][a-z0-9_.-]{0,63}@[1-9][0-9]?$",
+                      "type": "string"
+                    },
+                    "reason": {
+                      "const": "unsupported-cylinder"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "reason"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 64,
+                "minItems": 0,
+                "type": "array"
+              },
+              "id": {
+                "maxLength": 24,
+                "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,22}[a-z0-9_-])?$",
+                "type": "string"
+              },
+              "manifest_sha256": {
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "material_map": {
+                "additionalProperties": {
+                  "maxLength": 64,
+                  "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+                  "type": "string"
+                },
+                "maxProperties": 32,
+                "propertyNames": {
+                  "maxLength": 64,
+                  "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "overrides": {
+                "additionalProperties": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "allowance": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "length": {
+                          "maxLength": 64,
+                          "pattern": "\\S",
+                          "type": "string"
+                        },
+                        "thickness": {
+                          "maxLength": 64,
+                          "pattern": "\\S",
+                          "type": "string"
+                        },
+                        "width": {
+                          "maxLength": 64,
+                          "pattern": "\\S",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "length",
+                        "thickness",
+                        "width"
+                      ],
+                      "type": "object"
+                    },
+                    "mode": {
+                      "enum": [
+                        "crosscut",
+                        "guillotine"
+                      ]
+                    },
+                    "rotate": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "allowance",
+                    "mode",
+                    "rotate"
+                  ],
+                  "type": "object"
+                },
+                "maxProperties": 64,
+                "propertyNames": {
+                  "maxLength": 134,
+                  "pattern": "^(?:[a-f0-9]{64}:)?[a-z0-9][a-z0-9_.-]{0,63}@[1-9][0-9]?$",
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "version": {
+                "enum": [
+                  2,
+                  3,
+                  5,
+                  7,
+                  9
+                ]
+              }
+            },
+            "required": [
+              "concept_sha256",
+              "default",
+              "exclusions",
+              "id",
+              "manifest_sha256",
+              "material_map",
+              "overrides",
+              "version"
+            ],
+            "type": "object"
+          },
+          "maxItems": 0,
+          "minItems": 0,
+          "type": "array"
+        },
+        "demands": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "allowance": {
+                "additionalProperties": false,
+                "properties": {
+                  "length": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "thickness": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "width": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "length",
+                  "thickness",
+                  "width"
+                ],
+                "type": "object"
+              },
+              "dimensions": {
+                "additionalProperties": false,
+                "properties": {
+                  "length": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "thickness": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "width": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "length",
+                  "thickness",
+                  "width"
+                ],
+                "type": "object"
+              },
+              "grain": {
+                "enum": [
+                  "length",
+                  "width",
+                  "neutral"
+                ]
+              },
+              "id": {
+                "maxLength": 64,
+                "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+                "type": "string"
+              },
+              "material": {
+                "maxLength": 64,
+                "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "crosscut",
+                  "guillotine"
+                ]
+              },
+              "quantity": {
+                "maximum": 64,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "rotate": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "allowance",
+              "dimensions",
+              "grain",
+              "id",
+              "material",
+              "mode",
+              "quantity",
+              "rotate"
+            ],
+            "type": "object"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "type": "array"
+        },
+        "inventory": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "acquisition": {
+                "type": "boolean"
+              },
+              "dimensions": {
+                "additionalProperties": false,
+                "properties": {
+                  "length": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "thickness": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "width": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "length",
+                  "thickness",
+                  "width"
+                ],
+                "type": "object"
+              },
+              "grain": {
+                "enum": [
+                  "length",
+                  "width",
+                  "neutral"
+                ]
+              },
+              "id": {
+                "maxLength": 64,
+                "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+                "type": "string"
+              },
+              "material": {
+                "maxLength": 64,
+                "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "crosscut",
+                  "guillotine"
+                ]
+              },
+              "quantity": {
+                "maximum": 32,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "trim": {
+                "additionalProperties": false,
+                "properties": {
+                  "end": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "left": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "right": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "start": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "end",
+                  "left",
+                  "right",
+                  "start"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "acquisition",
+              "dimensions",
+              "grain",
+              "id",
+              "material",
+              "mode",
+              "quantity",
+              "trim"
+            ],
+            "type": "object"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "policies": {
+          "additionalProperties": false,
+          "properties": {
+            "crosscut": {
+              "additionalProperties": false,
+              "properties": {
+                "kerf": {
+                  "maxLength": 64,
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "reusable_minimum": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "length": {
+                      "maxLength": 64,
+                      "pattern": "\\S",
+                      "type": "string"
+                    },
+                    "thickness": {
+                      "maxLength": 64,
+                      "pattern": "\\S",
+                      "type": "string"
+                    },
+                    "width": {
+                      "maxLength": 64,
+                      "pattern": "\\S",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "length",
+                    "thickness",
+                    "width"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "kerf",
+                "reusable_minimum"
+              ],
+              "type": "object"
+            },
+            "guillotine": {
+              "additionalProperties": false,
+              "properties": {
+                "kerf": {
+                  "maxLength": 64,
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "reusable_minimum": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "length": {
+                      "maxLength": 64,
+                      "pattern": "\\S",
+                      "type": "string"
+                    },
+                    "thickness": {
+                      "maxLength": 64,
+                      "pattern": "\\S",
+                      "type": "string"
+                    },
+                    "width": {
+                      "maxLength": 64,
+                      "pattern": "\\S",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "length",
+                    "thickness",
+                    "width"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "kerf",
+                "reusable_minimum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "crosscut",
+            "guillotine"
+          ],
+          "type": "object"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "source_mode": {
+          "const": "manual"
+        }
+      },
+      "required": [
+        "assemblies",
+        "demands",
+        "inventory",
+        "policies",
+        "schema_version",
+        "source_mode"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "assemblies": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "concept_sha256": {
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "default": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "allowance": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "length": {
+                            "maxLength": 64,
+                            "pattern": "\\S",
+                            "type": "string"
+                          },
+                          "thickness": {
+                            "maxLength": 64,
+                            "pattern": "\\S",
+                            "type": "string"
+                          },
+                          "width": {
+                            "maxLength": 64,
+                            "pattern": "\\S",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "length",
+                          "thickness",
+                          "width"
+                        ],
+                        "type": "object"
+                      },
+                      "mode": {
+                        "enum": [
+                          "crosscut",
+                          "guillotine"
+                        ]
+                      },
+                      "rotate": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "allowance",
+                      "mode",
+                      "rotate"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "exclusions": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "maxLength": 134,
+                      "pattern": "^(?:[a-f0-9]{64}:)?[a-z0-9][a-z0-9_.-]{0,63}@[1-9][0-9]?$",
+                      "type": "string"
+                    },
+                    "reason": {
+                      "const": "unsupported-cylinder"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "reason"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 64,
+                "minItems": 0,
+                "type": "array"
+              },
+              "id": {
+                "maxLength": 24,
+                "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,22}[a-z0-9_-])?$",
+                "type": "string"
+              },
+              "manifest_sha256": {
+                "maxLength": 64,
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "material_map": {
+                "additionalProperties": {
+                  "maxLength": 64,
+                  "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+                  "type": "string"
+                },
+                "maxProperties": 32,
+                "propertyNames": {
+                  "maxLength": 64,
+                  "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "overrides": {
+                "additionalProperties": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "allowance": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "length": {
+                          "maxLength": 64,
+                          "pattern": "\\S",
+                          "type": "string"
+                        },
+                        "thickness": {
+                          "maxLength": 64,
+                          "pattern": "\\S",
+                          "type": "string"
+                        },
+                        "width": {
+                          "maxLength": 64,
+                          "pattern": "\\S",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "length",
+                        "thickness",
+                        "width"
+                      ],
+                      "type": "object"
+                    },
+                    "mode": {
+                      "enum": [
+                        "crosscut",
+                        "guillotine"
+                      ]
+                    },
+                    "rotate": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "allowance",
+                    "mode",
+                    "rotate"
+                  ],
+                  "type": "object"
+                },
+                "maxProperties": 64,
+                "propertyNames": {
+                  "maxLength": 134,
+                  "pattern": "^(?:[a-f0-9]{64}:)?[a-z0-9][a-z0-9_.-]{0,63}@[1-9][0-9]?$",
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "version": {
+                "enum": [
+                  2,
+                  3,
+                  5,
+                  7,
+                  9
+                ]
+              }
+            },
+            "required": [
+              "concept_sha256",
+              "default",
+              "exclusions",
+              "id",
+              "manifest_sha256",
+              "material_map",
+              "overrides",
+              "version"
+            ],
+            "type": "object"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "type": "array"
+        },
+        "demands": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "allowance": {
+                "additionalProperties": false,
+                "properties": {
+                  "length": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "thickness": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "width": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "length",
+                  "thickness",
+                  "width"
+                ],
+                "type": "object"
+              },
+              "dimensions": {
+                "additionalProperties": false,
+                "properties": {
+                  "length": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "thickness": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "width": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "length",
+                  "thickness",
+                  "width"
+                ],
+                "type": "object"
+              },
+              "grain": {
+                "enum": [
+                  "length",
+                  "width",
+                  "neutral"
+                ]
+              },
+              "id": {
+                "maxLength": 64,
+                "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+                "type": "string"
+              },
+              "material": {
+                "maxLength": 64,
+                "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "crosscut",
+                  "guillotine"
+                ]
+              },
+              "quantity": {
+                "maximum": 64,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "rotate": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "allowance",
+              "dimensions",
+              "grain",
+              "id",
+              "material",
+              "mode",
+              "quantity",
+              "rotate"
+            ],
+            "type": "object"
+          },
+          "maxItems": 0,
+          "minItems": 0,
+          "type": "array"
+        },
+        "inventory": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "acquisition": {
+                "type": "boolean"
+              },
+              "dimensions": {
+                "additionalProperties": false,
+                "properties": {
+                  "length": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "thickness": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "width": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "length",
+                  "thickness",
+                  "width"
+                ],
+                "type": "object"
+              },
+              "grain": {
+                "enum": [
+                  "length",
+                  "width",
+                  "neutral"
+                ]
+              },
+              "id": {
+                "maxLength": 64,
+                "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+                "type": "string"
+              },
+              "material": {
+                "maxLength": 64,
+                "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "crosscut",
+                  "guillotine"
+                ]
+              },
+              "quantity": {
+                "maximum": 32,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "trim": {
+                "additionalProperties": false,
+                "properties": {
+                  "end": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "left": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "right": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  },
+                  "start": {
+                    "maxLength": 64,
+                    "pattern": "\\S",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "end",
+                  "left",
+                  "right",
+                  "start"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "acquisition",
+              "dimensions",
+              "grain",
+              "id",
+              "material",
+              "mode",
+              "quantity",
+              "trim"
+            ],
+            "type": "object"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        },
+        "policies": {
+          "additionalProperties": false,
+          "properties": {
+            "crosscut": {
+              "additionalProperties": false,
+              "properties": {
+                "kerf": {
+                  "maxLength": 64,
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "reusable_minimum": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "length": {
+                      "maxLength": 64,
+                      "pattern": "\\S",
+                      "type": "string"
+                    },
+                    "thickness": {
+                      "maxLength": 64,
+                      "pattern": "\\S",
+                      "type": "string"
+                    },
+                    "width": {
+                      "maxLength": 64,
+                      "pattern": "\\S",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "length",
+                    "thickness",
+                    "width"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "kerf",
+                "reusable_minimum"
+              ],
+              "type": "object"
+            },
+            "guillotine": {
+              "additionalProperties": false,
+              "properties": {
+                "kerf": {
+                  "maxLength": 64,
+                  "pattern": "\\S",
+                  "type": "string"
+                },
+                "reusable_minimum": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "length": {
+                      "maxLength": 64,
+                      "pattern": "\\S",
+                      "type": "string"
+                    },
+                    "thickness": {
+                      "maxLength": 64,
+                      "pattern": "\\S",
+                      "type": "string"
+                    },
+                    "width": {
+                      "maxLength": 64,
+                      "pattern": "\\S",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "length",
+                    "thickness",
+                    "width"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "kerf",
+                "reusable_minimum"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "crosscut",
+            "guillotine"
+          ],
+          "type": "object"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "source_mode": {
+          "const": "cad"
+        }
+      },
+      "required": [
+        "assemblies",
+        "demands",
+        "inventory",
+        "policies",
+        "schema_version",
+        "source_mode"
+      ],
+      "type": "object"
+    }
+  ]
+}

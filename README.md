@@ -1,4 +1,6 @@
-# Design Factory 0.9.0 | synthetic CAD and scene framework
+# Design Factory 0.10.0 | synthetic CAD and scene framework
+
+For rectangular cutting plans, see [stock optimization v11](docs/stock-optimization-contract.md). The optimizer is pure Python and needs no CAD executable.
 
 Run two explicit native tools from an agent-neutral Python CLI. FreeCAD produces an editable five-part table, STEP, a millimetre mesh, BOM, dimensioned SVG and provisional concept preview. Blender turns the verified mesh into an editable scene, CPU-rendered PNG and camera/light settings. It does not replace authoritative CAD. All included samples are synthetic and non-load-rated. Not for fabrication, structural evaluation, public uploads of personal files or untrusted CAD/scripts.
 

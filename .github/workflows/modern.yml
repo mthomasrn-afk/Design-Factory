@@ -189,3 +189,24 @@ jobs:
           path: ${{ runner.temp }}/modern-evidence/
           retention-days: 7
           if-no-files-found: error
+
+  stock-optimization:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Qualify pure woodworking stock optimization
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B ci/qualify_stock_optimization.py "$RUNNER_TEMP/stock-qualification"
+      - name: Retain stock optimization evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stock-optimization-evidence
+          path: ${{ runner.temp }}/stock-qualification
+          if-no-files-found: error
+          retention-days: 14

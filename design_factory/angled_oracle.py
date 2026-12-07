@@ -66,7 +66,11 @@ class Interval:
     def __truediv__(self, b):
         l, h = bounds(b)
         require(l*h > 0, "ANGLED_UNCERTAIN_DIVISOR")
-        return self * enclosure(1/h, 1/l)
+        # Enclose the quotient once. Rounding an intermediate reciprocal
+        # magnifies its absolute error when multiplied by long stock edges.
+        # The denominator has one sign, so extrema occur at endpoint ratios.
+        v = (self.lo/l, self.lo/h, self.hi/l, self.hi/h)
+        return enclosure(min(v), max(v))
 
     def __rtruediv__(self, b):
         return Interval(Q(b), Q(b)) / self

@@ -36,6 +36,34 @@ class IndependentAngles(unittest.TestCase):
     def test_exact_oracle_fixture_matrix(self):
         self.assertEqual(len(fixture_receipts(FIXTURES)),10)
 
+    def test_signed_interval_quotient_exact_endpoint_enclosure(self):
+        Q = Fraction
+        for a, b in ((Q(1), Q(2)), (Q(-2), Q(-1)), (Q(-2), Q(3))):
+            for c, d in ((Q(300000), Q(300001)), (Q(-300001), Q(-300000))):
+                result = Interval(a, b) / Interval(c, d)
+                extrema = [x / y for x in (a, b) for y in (c, d)]
+                self.assertLessEqual(result.lo, min(extrema))
+                self.assertGreaterEqual(result.hi, max(extrema))
+                self.assertLess(min(extrema) - result.lo, Q(1, 10**24))
+                self.assertLess(result.hi - max(extrema), Q(1, 10**24))
+
+    def test_maximum_frame_members_and_tail_count(self):
+        frame = read(5)
+        frame["specification"]["vertices_um"] = [
+            [-300000, 0], [-259810, -150000], [-150000, -259810],
+            [0, -300000], [150000, -259810], [259810, -150000],
+            [300000, 0], [259810, 150000], [150000, 259810],
+            [0, 300000], [-150000, 259810], [-259810, 150000],
+        ]
+        plan = derive(frame)
+        self.assertEqual(len(plan["parts"]), 12)
+        verify(frame, plan)
+        dovetail = read(9)
+        dovetail["specification"].update(tail_count=8, width_um=300000)
+        plan = derive(dovetail)
+        self.assertEqual(len(plan["fit"]["tail_bands_um"]), 8)
+        verify(dovetail, plan)
+
     def test_swapped_short_long_points(self):
         c=read(6)
         result=derive(c)

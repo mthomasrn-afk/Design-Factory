@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "concept_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "inputs": {
+      "items": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+                "type": "string"
+              },
+              "role": {
+                "const": "concept"
+              },
+              "sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "role",
+              "path",
+              "sha256"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "limits": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_mib": {
+          "maximum": 64,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "memory_mib": {
+          "maximum": 6144,
+          "minimum": 256,
+          "type": "integer"
+        },
+        "seconds": {
+          "maximum": 90,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seconds",
+        "memory_mib",
+        "artifact_mib"
+      ],
+      "type": "object"
+    },
+    "operation": {
+      "const": "freecad.build-profile-woodworking-assembly"
+    },
+    "outputs": {
+      "items": {
+        "enum": [
+          "native-cad",
+          "step",
+          "profile-parts",
+          "profile-mesh",
+          "profile-checks",
+          "bom",
+          "cutlist",
+          "machining",
+          "drawing",
+          "template"
+        ]
+      },
+      "maxItems": 10,
+      "minItems": 10,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "const": "um"
+        }
+      },
+      "required": [
+        "unit"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": 9
+    },
+    "task_id": {
+      "pattern": "^[a-z0-9](?:[a-z0-9_.-]{0,62}[a-z0-9_-])?$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "operation",
+    "task_id",
+    "concept_sha256",
+    "parameters",
+    "inputs",
+    "outputs",
+    "limits"
+  ],
+  "type": "object"
+}

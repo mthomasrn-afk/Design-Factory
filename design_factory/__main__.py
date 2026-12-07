@@ -30,6 +30,7 @@ from .joinery_scene_adapter import adapt as joinery_scene_adapt
 
 from . import practical_wire as practical
 from . import angled_wire as angled
+from . import profile_wire as profile
 
 HERE=Path(__file__).resolve().parent
 MEDIA={"assembled-scene":"application/x-blender","exploded-scene":"application/x-blender",
@@ -239,17 +240,17 @@ def build(a,result):
     raw=json_load(task_path,65536)
     declared_version=raw.get("schema_version") if type(raw) is dict else None
     operation=raw.get("operation") if type(raw) is dict else None
-    new_route=angled if type(declared_version) is int and declared_version in angled.OPS else practical
+    new_route=next((w for w in (profile,angled) if type(declared_version) is int and declared_version in w.OPS),practical)
     new_practical=type(declared_version) is int and declared_version in new_route.OPS
     if new_practical:
         if operation!=new_route.OPS[declared_version]:
-            if operation in (*REGISTRY,STOCK_OP,STOCK_SCENE_OP,JOINERY_OP,JOINERY_SCENE_OP,*practical.OPS.values(),*angled.OPS.values()):
+            if operation in (*REGISTRY,STOCK_OP,STOCK_SCENE_OP,JOINERY_OP,JOINERY_SCENE_OP,*practical.OPS.values(),*angled.OPS.values(),*profile.OPS.values()):
                 raise JobError("invalid_input","INVALID_SCHEMA")
             raise JobError("unsupported","UNKNOWN_OPERATION")
         bind_task=sha(task_path,65536)
         require(json_load(task_path,65536)==raw and sha(task_path,65536)==bind_task,"TASK_MUTATED")
         result.update(schema_version=declared_version,operation=operation,task_sha256=bind_task[0])
-    elif operation in (*practical.OPS.values(),*angled.OPS.values()):
+    elif operation in (*practical.OPS.values(),*angled.OPS.values(),*profile.OPS.values()):
         raise JobError("invalid_input","INVALID_SCHEMA")
     joinery=type(declared_version) is int and declared_version==3
     joinery_visual=type(declared_version) is int and declared_version==4
@@ -315,7 +316,7 @@ def build(a,result):
         concept=None if joinery_visual or new_practical else json_load(staged["concept"],65536)
         require(hashlib.sha256(staged["concept"].read_bytes()).hexdigest()==a.approved_concept,
                 "UNAPPROVED_CONCEPT")
-        route_identity = (lambda paths, limit: identity(paths, limit, angled.ROLES[declared_version])) if new_route is angled else identity
+        route_identity = (lambda paths, limit: identity(paths, limit, new_route.ROLES[declared_version])) if new_route in (angled,profile) else identity
         if new_practical:
             def check_practical_sources():
                 if sha(task_path,65536)!=bind_task or any(
@@ -371,7 +372,7 @@ def build(a,result):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version",action="version",version="design-factory 0.8.0")
+    parser.add_argument("--version",action="version",version="design-factory 0.9.0")
     p=parser.add_subparsers(dest="cmd",required=True)
     p.add_parser("capabilities")
     r=p.add_parser("run")
@@ -382,7 +383,7 @@ def main():
     a=parser.parse_args()
     if a.cmd=="capabilities":
         print(json.dumps({**REGISTRY,STOCK_OP:STOCK.assets,STOCK_SCENE_OP:STOCK_SCENE.assets,JOINERY_OP:{r:x[0] for r,x in JOINERY_ROLES.items()},JOINERY_SCENE_OP:JOINERY_SCENE_OUTPUTS,**{
-            op:{r:row[0] for r,row in wire.ROLES[v].items()} for wire in (practical,angled) for v,op in wire.OPS.items()}},sort_keys=True))
+            op:{r:row[0] for r,row in wire.ROLES[v].items()} for wire in (practical,angled,profile) for v,op in wire.OPS.items()}},sort_keys=True))
         return 0
     result={"schema_version":1,"task_id":None,"operation":None,"status":"failed","code":"UNPROVEN",
             "inputs":[],"artifacts":[],"processes":[]}

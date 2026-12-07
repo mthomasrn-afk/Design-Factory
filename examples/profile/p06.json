@@ -1,0 +1,55 @@
+{
+  "label": "Semicircular pair",
+  "parts": [
+    {
+      "blade_screen": null,
+      "grain_axis": "length",
+      "holes": [],
+      "material": "maple",
+      "min_feature_um": 1000,
+      "outer": [
+        {
+          "end_um": [
+            10000,
+            40000
+          ],
+          "kind": "arc",
+          "start_um": [
+            70000,
+            40000
+          ],
+          "via_um": [
+            40000,
+            70000
+          ]
+        },
+        {
+          "end_um": [
+            70000,
+            40000
+          ],
+          "kind": "arc",
+          "start_um": [
+            10000,
+            40000
+          ],
+          "via_um": [
+            40000,
+            10000
+          ]
+        }
+      ],
+      "part_id": "part",
+      "position_um": [
+        0,
+        0,
+        0
+      ],
+      "stock_length_um": 100000,
+      "stock_thickness_um": 10000,
+      "stock_width_um": 80000
+    }
+  ],
+  "schema_version": 1,
+  "unit": "um"
+}

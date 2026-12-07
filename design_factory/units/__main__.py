@@ -10,7 +10,7 @@ import tempfile
 
 from ..contracts import JobError, bounded, local_artifact, read_root, require, sha, shape, unique
 from ..joinery_scene import basename, digest
-from .ingress import OPS, V2_OP, normalize, verify_normalization
+from .ingress import OPS, V2_OP, V3_OP, normalize, verify_normalization
 from .numbers import profile as profile_check
 from .source import CAPS, ROLES, verify
 from .ledger import Ledger
@@ -61,11 +61,11 @@ def request_envelope(req,command):
     shape(req,("schema_version","request_id","target_operation","target_task_schema_version",
                *(("rounding","concept") if command=="normalize" else ("profile","inputs"))),
           "INVALID_MEASUREMENT_REQUEST")
-    require(type(req["schema_version"]) is int and req["schema_version"] in (1,2) and basename(req["request_id"]),
+    require(type(req["schema_version"]) is int and req["schema_version"] in (1,2,3) and basename(req["request_id"]),
             "INVALID_MEASUREMENT_REQUEST")
     ver=req["target_task_schema_version"]
     op=req["target_operation"]
-    if type(ver) is not int or type(op) is not str or (OPS.get(ver) if req["schema_version"]==1 else V2_OP if ver==7 else None)!=op:
+    if type(ver) is not int or type(op) is not str or (OPS.get(ver) if req["schema_version"]==1 else {(2,7):V2_OP,(3,9):V3_OP}.get((req["schema_version"],ver)))!=op:
         failed("UNSUPPORTED_MEASUREMENT_TARGET","unsupported")
     return ver
 
@@ -103,7 +103,9 @@ def mutable_check(paths):
 
 def present(args,req,ver,work,root,identities):
     settings=profile_check(req["profile"])
-    if ver==7:
+    if ver==9:
+        from .profile_presentation import CAPS as limits, ROLES as roles
+    elif ver==7:
         from .angled_presentation import CAPS as limits, ROLES as roles
     else:
         limits,roles=CAPS[ver],ROLES[ver]
@@ -131,8 +133,11 @@ def present(args,req,ver,work,root,identities):
         identities.extend(((original,cap,values),(stage,cap,values)))
         saved.append({**row,"size":values[1]})
     mutable_check(identities)
-    if ver==7:
-        from .angled_presentation import present as present_v2
+    if ver in (7,9):
+        if ver==9:
+            from .profile_presentation import present as present_v2
+        else:
+            from .angled_presentation import present as present_v2
         docs, summary=present_v2(staged,ids,settings,args.approved_concept,args.approved_cad_manifest)
         return docs,dict(inputs=saved,profile=settings,concept_sha256=ids["concept"][0],
                          cad_manifest_sha256=ids["cad-manifest"][0],measurements=summary)
@@ -160,11 +165,11 @@ def txn(args,result):
     raw,binding=checked_input(p,REQ_LIMIT,args.approved_request,"UNAPPROVED_REQUEST")
     result.update(request_sha256=binding[0],request_size=binding[1])
     req=parsed(raw)
-    if type(req) is dict and type(req.get("schema_version")) is int and req["schema_version"]==2:
-        result["schema_version"]=2
+    if type(req) is dict and type(req.get("schema_version")) is int and req["schema_version"] in (2,3):
+        result["schema_version"]=req["schema_version"]
     ver=request_envelope(req,args.cmd)
     rid=req["request_id"]
-    result.update(request_id=rid,target_operation=V2_OP if ver==7 else OPS[ver],target_task_schema_version=ver)
+    result.update(request_id=rid,target_operation={7:V2_OP,9:V3_OP}.get(ver,OPS.get(ver)),target_task_schema_version=ver)
     final=local_artifact(out,rid)
     if final.exists() or final.is_symlink():
         failed("OUTPUT_EXISTS","blocked")
@@ -234,6 +239,7 @@ def main():
     sub=cli.add_subparsers(dest="cmd",required=True)
     sub.add_parser("capabilities")
     sub.add_parser("capabilities-v2")
+    sub.add_parser("capabilities-v3")
     for c in MARKERS:
         p=sub.add_parser(c)
         for flag in ("request","input-root","output-root","approved-request"):
@@ -242,6 +248,9 @@ def main():
             p.add_argument("--approved-concept",required=True)
             p.add_argument("--approved-cad-manifest",required=True)
     a=cli.parse_args()
+    if a.cmd=="capabilities-v3":
+        print(json.dumps({"schema_version":3,"targets":[{"operation":V3_OP,"task_schema_version":9}],"profiles":list(PROFILES)},sort_keys=True))
+        return 0
     if a.cmd=="capabilities-v2":
         print(json.dumps({"schema_version":2,"targets":[{"operation":V2_OP,"task_schema_version":7}],
                           "profiles":list(PROFILES)},sort_keys=True))

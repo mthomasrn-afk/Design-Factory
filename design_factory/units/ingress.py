@@ -13,6 +13,7 @@ from .numbers import nearest, parse, ratio
 OPS = {1: "freecad.build-table", 2: stock_contract.OP, 3: j3.OP,
        5: "freecad.build-practical-joinery-assembly"}
 V2_OP = "freecad.build-angled-woodworking-assembly"
+V3_OP = "freecad.build-profile-woodworking-assembly"
 SCHEMAS = {1: "concept-v1", 2: "stock-assembly-concept-v1",
            3: "joinery-assembly-concept-v1", 5: "practical-joinery-concept-v1"}
 SCHEMA_ROOT = Path(__file__).resolve().parents[2] / "schemas"
@@ -72,7 +73,7 @@ def pointer(path):
 
 
 def validate_target(req):
-    if (type(req) is not dict or type(req.get("schema_version")) is not int or req["schema_version"] not in (1, 2)
+    if (type(req) is not dict or type(req.get("schema_version")) is not int or req["schema_version"] not in (1, 2, 3)
             or type(req.get("request_id")) is not str or not NAME.fullmatch(req["request_id"])
             or req["request_id"].endswith(".")):
         reject("INVALID_MEASUREMENT_REQUEST")
@@ -80,7 +81,7 @@ def validate_target(req):
     op = req.get("target_operation")
     if type(v) is not int or type(op) is not str:
         reject("INVALID_MEASUREMENT_REQUEST")
-    if (OPS.get(v) if req["schema_version"]==1 else V2_OP if v==7 else None) != op:
+    if (OPS.get(v) if req["schema_version"]==1 else {(2,7):V2_OP,(3,9):V3_OP}.get((req["schema_version"],v))) != op:
         reject("UNSUPPORTED_MEASUREMENT_TARGET", status="unsupported")
     return v
 
@@ -179,6 +180,10 @@ def roster(row, key, loc, cap):
 def dimensional_slots(v, concept):
     if type(concept) is not dict or concept.get("unit")!=("mm" if v in (1,2) else "um"):
         reject("INVALID_MEASUREMENT_REQUEST",("unit",))
+    if v==9:
+        from .profile_ingress import dimensional_slots as profile_slots
+        yield from profile_slots(concept)
+        return
     if v==7:
         from .angled_ingress import dimensional_slots as angled_slots
         yield from angled_slots(concept)
@@ -267,6 +272,9 @@ def canonical(data):
 
 def geometry(v,data,raw):
     try:
+        if v==9:
+            from ..profile_contract import evaluate
+            return evaluate(data)
         if v==7:
             from ..angled_oracle import derive
             return derive(data)
@@ -291,7 +299,7 @@ def _stage(req):
     rounding=policy(req["rounding"])
     raw=req["concept"]
     plain(raw,"INVALID_MEASUREMENT_REQUEST",())
-    if v==7 and len(canonical(raw))>MAX_CONCEPT:
+    if v in (7,9) and len(canonical(raw))>MAX_CONCEPT:
         reject("MEASUREMENT_LIMIT")
     return v,rounding,raw
 

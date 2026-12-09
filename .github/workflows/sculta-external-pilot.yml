@@ -1,0 +1,114 @@
+name: External Sculta 0.4.6 qualification pilot
+on:
+  push:
+    branches: [eval/sculta-0.4.6]
+    paths: [.github/workflows/sculta-external-pilot.yml]
+permissions: {}
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Fetch exact upstream source in disposable workspace
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          git init sculta-external
+          cd sculta-external
+          git remote add origin https://github.com/wrong-nebula/sculta.git
+          git fetch --depth 1 origin ef4024e5ae314b951fd5aa147f6e85c9084e0f64
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = ef4024e5ae314b951fd5aa147f6e85c9084e0f64
+          git log -1 --format='%H %s'
+          rustc --version
+          cargo --version
+          sha256sum Cargo.lock LICENSE
+      - name: Build locked upstream CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/sculta-external"
+          cargo build --locked --release -p sculta-cli
+          sha256sum target/release/sculta
+          target/release/sculta --version
+      - name: Independent synthetic geometry and rejection checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p sculta-pilot-output
+          cd sculta-pilot-output
+          exe="$RUNNER_TEMP/sculta-external/target/release/sculta"
+          printf '%s\n' 'part = box(4, 2, 1)' > box.sculta
+          printf '%s\n' 'part = box(4, 2, 1) | cut(box(1, 1, 2))' > hole.sculta
+          printf '%s\n' 'part = nonexistent_primitive(1)' > invalid.sculta
+          "$exe" eval --strict --out box.obj box.sculta
+          "$exe" eval --strict --out hole.obj hole.sculta
+          "$exe" eval --strict --out box.step box.sculta
+          "$exe" eval --strict --out box.glb --render box.png --draw box.svg box.sculta
+          if "$exe" eval --strict --out invalid.obj invalid.sculta; then
+            echo 'FAIL: invalid primitive accepted'
+            exit 1
+          fi
+          test ! -s invalid.obj
+          python3 - <<'PY'
+          from pathlib import Path
+          from collections import Counter
+          import math, struct, json
+          import xml.etree.ElementTree as ET
+
+          def check_mesh(path, expected_volume):
+              vertices, faces = [], []
+              for line in Path(path).read_text().splitlines():
+                  tokens = line.split()
+                  if not tokens:
+                      continue
+                  if tokens[0] == 'v':
+                      p = tuple(map(float, tokens[1:4]))
+                      assert len(p) == 3 and all(map(math.isfinite, p))
+                      vertices.append(p)
+                  elif tokens[0] == 'f':
+                      idx = [int(x.split('/')[0]) for x in tokens[1:]]
+                      faces.append([n-1 if n>0 else len(vertices)+n for n in idx])
+              assert vertices and faces
+              bounds = sorted(max(v[i] for v in vertices)-min(v[i] for v in vertices) for i in range(3))
+              assert all(math.isclose(a,b,abs_tol=1e-5) for a,b in zip(bounds,[1,2,4])), bounds
+              edges = Counter()
+              signed = 0.
+              for face in faces:
+                  assert len(face)>=3 and all(0<=i<len(vertices) for i in face)
+                  pts = [vertices[i] for i in face]
+                  keys = [tuple(round(x,7) for x in p) for p in pts]
+                  for a,b in zip(keys,keys[1:]+keys[:1]):
+                      assert a!=b
+                      edges[tuple(sorted((a,b)))]+=1
+                  a=pts[0]
+                  for b,c in zip(pts[1:],pts[2:]):
+                      signed += (a[0]*(b[1]*c[2]-b[2]*c[1])+a[1]*(b[2]*c[0]-b[0]*c[2])+a[2]*(b[0]*c[1]-b[1]*c[0]))/6
+              assert all(n==2 for n in edges.values()), 'open or nonmanifold edge'
+              assert math.isclose(abs(signed),expected_volume,rel_tol=1e-5,abs_tol=1e-5), signed
+              print(f'PASS {path}: bounds={bounds}, closed edges, volume={abs(signed):.8g}')
+
+          check_mesh('box.obj',8)
+          check_mesh('hole.obj',7)
+          glb=Path('box.glb').read_bytes()
+          magic,version,length=struct.unpack_from('<4sII',glb)
+          assert magic==b'glTF' and version==2 and length==len(glb)
+          n,typ=struct.unpack_from('<I4s',glb,12)
+          assert typ==b'JSON'
+          doc=json.loads(glb[20:20+n])
+          assert doc['meshes'] and doc['accessors']
+          print('PASS GLB container and mesh metadata')
+          step=Path('box.step').read_text()
+          assert 'ISO-10303-21;' in step and 'END-ISO-10303-21;' in step and 'MANIFOLD_SOLID_BREP' in step
+          print('PASS STEP solid entity smoke check (not full CAD validation)')
+          png=Path('box.png').read_bytes()
+          assert png[:8]==b'\x89PNG\r\n\x1a\n' and png[12:16]==b'IHDR'
+          assert all(x>0 for x in struct.unpack_from('>II',png,16))
+          assert ET.parse('box.svg').getroot().tag.endswith('svg')
+          print('PASS PNG and SVG format smoke checks')
+          print('PASS invalid command rejected')
+          print('PILOT PASS: bounded external CLI geometry/export checks only; no integration or native CAD acceptance')
+          PY
+          sha256sum box.obj hole.obj box.step box.glb box.png box.svg

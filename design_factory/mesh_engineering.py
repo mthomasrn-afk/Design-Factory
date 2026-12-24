@@ -50,7 +50,6 @@ def _mesh(item, root):
         "faces": int(len(mesh.faces)),
         "watertight": bool(mesh.is_watertight),
         "winding_consistent": bool(mesh.is_winding_consistent),
-        "body_count": int(mesh.body_count),
         "degenerate_faces": int(np.count_nonzero(areas <= 1e-15)),
         "bounds": mesh.bounds.tolist(),
         "aabb_extents": mesh.extents.tolist(),

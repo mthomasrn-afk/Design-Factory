@@ -71,6 +71,62 @@ class SyntheticMeshQualification(unittest.TestCase):
                 {"id": "a", "file": "box.stl", "transform": m.tolist()}
             ]}, self.root)
 
+    def test_edge_tangency_no_false_clearance(self):
+        m = np.eye(4)
+        m[0, 3] = 2
+        m[1, 3] = 2
+        result = evaluate({"unit": "mm", "tolerance": 1e-5, "parts": [
+            {"id": "a", "file": "box.stl"},
+            {"id": "b", "file": "box.stl", "transform": m.tolist()},
+        ]}, self.root)
+        self.assertNotEqual(result["pairs"]["a|b"]["classification"], "SEPARATED")
+
+    def test_nested_assembly_transform(self):
+        parent = np.eye(4)
+        parent[0, 3] = 4
+        local = np.eye(4)
+        local[1, 3] = 3
+        result = evaluate({"unit": "mm", "tolerance": 1e-5, "parts": [
+            {"id": "frame", "file": "box.stl", "transform": parent.tolist()},
+            {"id": "part", "file": "box.stl", "parent": "frame", "transform": local.tolist()},
+        ]}, self.root)
+        self.assertAlmostEqual(result["parts"]["part"]["bounds"][0][0], 3.0, places=5)
+        self.assertAlmostEqual(result["parts"]["part"]["bounds"][0][1], 2.0, places=5)
+
+    def test_parent_cycle_rejected(self):
+        with self.assertRaisesRegex(ValueError, "cyclic"):
+            evaluate({"unit": "mm", "tolerance": 1e-5, "parts": [
+                {"id": "a", "file": "box.stl", "parent": "b"},
+                {"id": "b", "file": "box.stl", "parent": "a"},
+            ]}, self.root)
+
+    def test_multipart_all_pairs(self):
+        spec = {"unit": "mm", "tolerance": 1e-5, "parts": []}
+        for i in range(3):
+            m = np.eye(4)
+            m[0, 3] = 4 * i
+            spec["parts"].append({"id": "p" + str(i), "file": "box.stl", "transform": m.tolist()})
+        report = evaluate(spec, self.root)
+        self.assertEqual(len(report["pairs"]), 3)
+        self.assertTrue(all(x["classification"] == "SEPARATED" for x in report["pairs"].values()))
+
+    def test_repeated_positions_not_ccd(self):
+        self.assertEqual(self.pair(3)["classification"], "SEPARATED")
+        self.assertEqual(self.pair(1)["classification"], "CONTACT_OR_PENETRATION_UNRESOLVED")
+
+    def test_degenerate_face_indeterminate(self):
+        degenerate = self.box.copy()
+        degenerate.faces = np.vstack((degenerate.faces, [[0, 0, 0]]))
+        degenerate.export(self.root / "degenerate.stl")
+        result = self.pair(3, "degenerate.stl")
+        self.assertEqual(result["classification"], "INDETERMINATE_DEGENERATE_GEOMETRY")
+
+    def test_path_escape_guard(self):
+        with self.assertRaises(ValueError):
+            evaluate({"unit": "mm", "tolerance": 1e-5, "parts": [
+                {"id": "bad", "file": "../outside.stl"}
+            ]}, self.root)
+
     def test_import_export_and_topology(self):
         result = evaluate({"unit": "mm", "tolerance": 1e-5, "parts": [
             {"id": "a", "file": "box.stl"}

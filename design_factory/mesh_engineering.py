@@ -4,6 +4,7 @@ Fail-closed classifications: a Boolean FCL collision is not proof of penetration
 """
 import argparse
 import hashlib
+import importlib.metadata
 import json
 import math
 import pathlib
@@ -27,7 +28,7 @@ def _rigid(matrix):
     return m
 
 
-def _mesh(item, root):
+def _mesh(item, root, transform=None):
     path = (root / item["file"]).resolve()
     if not path.is_relative_to(root.resolve()) or not path.is_file():
         raise ValueError("invalid or missing mesh path")
@@ -41,7 +42,7 @@ def _mesh(item, root):
         raise ValueError("non-triangular or empty mesh")
     if not np.isfinite(obj.vertices).all() or np.any(obj.faces < 0) or np.any(obj.faces >= len(obj.vertices)):
         raise ValueError("non-finite or malformed mesh")
-    tf = _rigid(item.get("transform", np.eye(4).tolist()))
+    tf = _rigid(transform if transform is not None else item.get("transform", np.eye(4).tolist()))
     mesh = obj.copy()
     source_vertex_count = len(mesh.vertices)
     # STL commonly duplicates each triangle's vertices. Exact-coordinate welding
@@ -57,6 +58,7 @@ def _mesh(item, root):
         "faces": int(len(mesh.faces)),
         "watertight": bool(mesh.is_watertight),
         "winding_consistent": bool(mesh.is_winding_consistent),
+        "signed_volume": float(mesh.volume),
         "degenerate_faces": int(np.count_nonzero(areas <= 1e-15)),
         "bounds": mesh.bounds.tolist(),
         "aabb_extents": mesh.extents.tolist(),
@@ -122,11 +124,28 @@ def evaluate(spec, root=pathlib.Path(".")):
         raise ValueError("1..64 parts required")
     if len({i["id"] for i in items}) != len(items):
         raise ValueError("part ids must be unique")
+    by_id = {item["id"]: item for item in items}
+    transform_cache = {}
+
+    def world_transform(name, active=()):
+        if name in active:
+            raise ValueError("cyclic assembly parent relationship")
+        if name not in by_id:
+            raise ValueError("unknown assembly parent")
+        if name in transform_cache:
+            return transform_cache[name]
+        item = by_id[name]
+        local = _rigid(item.get("transform", np.eye(4).tolist()))
+        parent = item.get("parent")
+        result = world_transform(parent, active + (name,)) @ local if parent else local
+        transform_cache[name] = result
+        return result
+
     meshes = {}
     parts = {}
     for item in items:
         name = item["id"]
-        mesh, info, digest = _mesh(item, root)
+        mesh, info, digest = _mesh(item, root, world_transform(name))
         meshes[name] = mesh
         parts[name] = dict(info, source_sha256=digest)
     pairs = {}
@@ -144,7 +163,9 @@ def evaluate(spec, root=pathlib.Path(".")):
         "schema": SCHEMA,
         "unit": unit,
         "tolerance": tol,
-        "versions": {"trimesh": trimesh.__version__, "numpy": np.__version__},
+        "versions": {"trimesh": trimesh.__version__, "numpy": np.__version__,
+                     "python_fcl": importlib.metadata.version("python-fcl"),
+                     "scipy": importlib.metadata.version("scipy")},
         "parts": parts,
         "pairs": pairs,
         "continuous_collision": "NOT_TESTED",

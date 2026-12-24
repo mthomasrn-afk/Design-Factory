@@ -41,7 +41,7 @@ def evaluate(root):
         rows[str(sign)]={"count":10,"angles_deg":[round(x,3) for x in angles]}
     a=rows["1"]["angles_deg"];b=rows["-1"]["angles_deg"]
     phase=[min(circular_error(x,y) for y in b) for x in a]
-    if any(abs(x-18)>0.2 for x in phase):raise ValueError("mirrored rows do not have 18deg stagger")
+    if any(x>0.2 for x in phase):raise ValueError("mirrored half-sectors must share angular stations")
     # Direct 57519s01 triangles/quads are 3D surfaces, not a complete closed solid
     pts=[]
     for s in (root/"s/57519s01.dat").read_text().splitlines():
@@ -57,7 +57,7 @@ def evaluate(root):
         "wheel":"57519.dat","tooth_subpart":"s/57519s01.dat",
         "total_tooth_subpart_instances":len(features),
         "mirrored_ten_position_sets":rows,
-        "interset_angular_offset_deg":18,
+        "interset_angular_offset_deg":0,\n        "unique_angular_tooth_stations":10,\n        "interpretation":"20 reflected subpart halves at ten tooth stations, NOT 20 teeth",
         "raw_tooth_subpart_explicit_surface_bounds":bounds,
         "source_integrity":"PASS",
         "d06_single_row_phase_proxy":"INSUFFICIENT",

@@ -1,0 +1,41 @@
+name: FreeCAD independent mesh conversion
+on:
+  push:
+    branches: [eval/lego-independent-clearance]
+    paths: ['.github/workflows/freecad-generic-mesh.yml']
+permissions:
+  contents: read
+jobs:
+  mesh:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash ci/provision.sh "$RUNNER_TEMP/design-evidence"
+      - name: Synthetic mesh roundtrip and rejection
+        run: |
+          set -euo pipefail
+          native="$(dpkg -L libfreecad-python3-0.19 | grep '/FreeCAD.so$')"
+          PYTHONPATH="$(dirname "$native")" /usr/bin/python3 - <<'PY'
+          import FreeCAD as A
+          import Part, Mesh
+          import math
+          def convert(vertices,faces):
+              mesh=Mesh.Mesh([tuple(vertices[i] for i in f) for f in faces])
+              if not mesh.isSolid():return None
+              shape=Part.Shape()
+              shape.makeShapeFromMesh(mesh.Topology,1e-7)
+              if len(shape.Shells)!=1 or not shape.Shells[0].isClosed():return None
+              solid=Part.makeSolid(shape.Shells[0])
+              if not solid.isValid() or solid.Volume<=0:return None
+              return solid
+          for native in (Part.makeBox(10,10,10),Part.makeCylinder(3,5),Part.makeBox(10,10,10).cut(Part.makeBox(4,4,10,A.Vector(6,6,0)))):
+              vertices,faces=native.tessellate(.05)
+              solid=convert(vertices,faces)
+              assert solid is not None
+              assert math.isclose(solid.Volume,native.Volume,rel_tol=.03)
+              assert convert(vertices,faces[:-1]) is None
+              print("mesh roundtrip and open mesh rejection",solid.Volume,native.Volume)
+          PY

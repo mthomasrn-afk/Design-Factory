@@ -20,16 +20,17 @@ def analyze(path):
             hole_center=add(bp,rotate(bm,(0,10,0)))
             hole_direction=rotate(bm,(0,0,1))
             delta=vec(hole_center,center)
-            along=abs(dot(delta,direction))/norm(direction)
+            signed_along=dot(delta,direction)/norm(direction)
+            along=abs(signed_along)
             off=norm(vec(delta, tuple(dot(delta,direction)/dot(direction,direction)*v for v in direction)))
             cos=abs(dot(direction,hole_direction))/(norm(direction)*norm(hole_direction))
             if along<=80.01:
                 per.append({"bearing_index":index,"axis_cosine":round(cos,6),
-                   "radial_offset_ldu":round(off,6),"axial_distance_ldu":round(along,6),
+                   "radial_offset_ldu":round(off,6),"axial_distance_ldu":round(along,6),"signed_axial_ldu":round(signed_along,6),
                    "aligned":bool(cos>=0.999 and off<=0.5)})
         hits=[item for item in per if item["aligned"]]
         # Distinct bearings at separated axial locations are required for each shaft.
-        passed=len(hits)>=2 and abs(hits[0]["axial_distance_ldu"]-hits[1]["axial_distance_ldu"])>=1
+        passed=len(hits)>=2 and abs(hits[0]["signed_axial_ldu"]-hits[1]["signed_axial_ldu"])>=1
         checks.append({"shaft_index":n,"shaft_position_ldu":p,"source_model":sub,
             "candidate_bearings":per,"aligned_bearing_count":len(hits),"status":"PASS" if passed else "FAIL"})
     status="PASS" if len(shafts)==4 and len(bearings)==8 and len(checks)==4 and all(c["status"]=="PASS" for c in checks) else "FAIL"

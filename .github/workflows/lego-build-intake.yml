@@ -1,0 +1,30 @@
+name: Reusable LEGO build intake
+on:
+  workflow_dispatch:
+  push:
+    branches: [eval/lego-tools-upstream-a01]
+    paths:
+      - 'tools/lego_pipeline/**'
+      - '.github/workflows/lego-build-intake.yml'
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate recursive MPD intake and fail-closed policy
+        run: python3 tools/lego_pipeline/test_pipeline.py
+      - name: Intake exact Phase 3 Killdozer candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lego"
+          curl --fail --location --max-time 30 --proto '=https' --proto-redir '=https' -o "$RUNNER_TEMP/lego/candidate.gz.b64" "https://raw.githubusercontent.com/mthomasrn-afk/Evaluation-Sandbox/391430c58a18b5eee633b8f4b0b05bce5960e18d/evaluations/killdozer/phase3.mpd.gz.b64"
+          python3 evaluations/lego-a01/decode_phase3.py "$RUNNER_TEMP/lego/candidate.gz.b64" "$RUNNER_TEMP/lego/model.mpd"
+          python3 tools/lego_pipeline/pipeline.py "$RUNNER_TEMP/lego/model.mpd" --out "$RUNNER_TEMP/lego/qualification"
+          cat "$RUNNER_TEMP/lego/qualification/SUMMARY.md" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/lego/qualification/qualification.json"

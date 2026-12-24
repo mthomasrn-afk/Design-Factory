@@ -1,0 +1,45 @@
+name: FreeCAD independent solid qualification
+on:
+  push:
+    branches: [eval/lego-independent-clearance]
+    paths: ['.github/workflows/freecad-generic-solid.yml']
+permissions:
+  contents: read
+jobs:
+  solid:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Existing pinned native provisioning
+        run: bash ci/provision.sh "$RUNNER_TEMP/design-evidence"
+      - name: Independent native CAD fixtures
+        run: |
+          set -euo pipefail
+          native="$(dpkg -L libfreecad-python3-0.19 | grep '/FreeCAD.so$')"
+          PYTHONPATH="$(dirname "$native")" /usr/bin/python3 - <<'PY'
+          import FreeCAD as A
+          import Part
+          import math
+          V=A.Vector
+          a=Part.makeBox(10,10,10)
+          def check(b,expected):
+              assert a.isValid() and b.isValid()
+              c=a.common(b)
+              assert math.isclose(c.Volume,expected,abs_tol=1e-6)
+              print("intersection volume",c.Volume,"distance",a.distToShape(b)[0])
+          check(Part.makeBox(2,2,2,V(12,0,0)),0)
+          check(Part.makeBox(2,2,2,V(10,0,0)),0)
+          check(Part.makeBox(2,2,2,V(9,0,0)),4)
+          check(Part.makeBox(2,2,2,V(1,1,1)),8)
+          check(Part.makeCylinder(1,2,V(5,5,1)),2*math.pi)
+          b=Part.makeBox(2,2,2,V(3,3,3))
+          b.rotate(V(4,4,4),V(0,0,1),37)
+          check(b,8)
+          notch=a.cut(Part.makeBox(4,4,10,V(6,6,0)))
+          assert notch.isValid()
+          assert notch.common(Part.makeBox(1,1,1,V(7,7,1))).Volume<1e-6
+          print("PASS native solid fixtures",A.Version())
+          PY

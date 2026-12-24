@@ -46,3 +46,12 @@ jobs:
           python3 evaluations/lego-a01/align_axles_b02.py "$RUNNER_TEMP/lego/support-study.mpd" "$RUNNER_TEMP/lego/axes-aligned.mpd"
           python3 tools/lego_pipeline/axis_validator.py "$RUNNER_TEMP/lego/axes-aligned.mpd" --report "$RUNNER_TEMP/lego/axes-aligned-report.json"
           echo "### B02: all four axle centerlines aligned; bearing connections and track meshing remain UNVERIFIED" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retain exact candidate and geometry evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: killdozer-b02-geometry-evidence
+          path: ${{ runner.temp }}/lego/
+          retention-days: 7
+          if-no-files-found: warn

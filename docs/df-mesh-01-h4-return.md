@@ -27,9 +27,7 @@ All version claims are for tested Python packages, not independent proof of the 
 `https://github.com/mthomasrn-afk/Design-Factory/actions/runs/51683397897`:
 D07 consumer replay of preserved exact candidate, original part-source acquisition and FCL engine. 4 sprockets and 68 links identified. 48 nearby sprocket/link pairs screened, 24 FCL collision flags, zero consumer runtime failures; physical penetration, acceptable tooth mating, 360-degree clearance and continuous articulation remain UNQUALIFIED. No Killdozer design changes made.
 
-Additional later-run wheel audits:
-`https://github.com/mthomasrn-afk/Design-Factory/actions/runs/51683498428` (four direct pinned wheels; initial audit)
-`https://github.com/mthomasrn-afk/Design-Factory/actions/runs/51683622810` (five pinned wheels including transitive Cython; final-run result subject to validation).
+Wheel audit: https://github.com/mthomasrn-afk/Design-Factory/actions/runs/51683622810 — 5 pinned wheels examined per native platform, 15/15 tests on each. Inventories contain wheel SHA-256, license-file SHA-256, metadata and native-library filenames (167 file entries Linux, 273 Windows; entries include extension modules, not necessarily 167/273 separate external libraries). Artifacts: [Linux wheel inventory](https://github.com/mthomasrn-afk/Design-Factory/actions/runs/51683622810/artifacts/17807841652), [Windows wheel inventory](https://github.com/mthomasrn-afk/Design-Factory/actions/runs/51683622810/artifacts/17806804864). Audit execution succeeded, but redistribution remains unapproved pending legal/source correspondence.
 
 ## 3. Capability matrix
 

@@ -58,6 +58,15 @@ def _mesh(item, root):
     return mesh, integrity, hashlib.sha256(raw).hexdigest()
 
 
+def _potential_containment(a, b, tolerance):
+    """Conservative broad-phase guard: nested AABBs are not proof of separation."""
+    x, y = a.bounds, b.bounds
+    return bool(
+        (np.all(x[0] <= y[0] + tolerance) and np.all(x[1] >= y[1] - tolerance))
+        or (np.all(y[0] <= x[0] + tolerance) and np.all(y[1] >= x[1] - tolerance))
+    )
+
+
 def _collision(a, b, tolerance):
     try:
         import fcl  # noqa: F401
@@ -79,6 +88,8 @@ def _collision(a, b, tolerance):
     )[:20]
     if colliding:
         classification = "CONTACT_OR_PENETRATION_UNRESOLVED"
+    elif _potential_containment(a, b, tolerance):
+        classification = "INDETERMINATE_POSSIBLE_CONTAINMENT"
     elif distance <= tolerance:
         classification = "NEAR_CONTACT_INDETERMINATE"
     else:

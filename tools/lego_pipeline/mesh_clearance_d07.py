@@ -5,7 +5,7 @@ Strictly a bounded diagnostic, NOT a watertight solid collision certificate.
 Official primitives are downloaded on demand, cached and SHA-256 inventoried.
 Does not embed or redistribute LDraw part content in the repository.
 """
-import argparse,collections,hashlib,json,math,pathlib,urllib.error,urllib.request
+import argparse,collections,hashlib,json,math,pathlib,subprocess
 from axis_validator import parse,expand,rotate,add
 BASE="https://library.ldraw.org/library/official/"
 I=((1,0,0),(0,1,0),(0,0,1))
@@ -52,15 +52,16 @@ class Library:
                 if self.fetch_count>=120:raise ValueError("source dependency cap 120 exceeded")
                 local.parent.mkdir(parents=True,exist_ok=True)
                 url=BASE+prefix+"/"+rel
-                try:
-                    with urllib.request.urlopen(url,timeout=14) as resp:
-                        raw=resp.read(400001)
-                    if len(raw)>400000:raise ValueError("oversized library source: "+name)
-                    if not raw.startswith(b"0 "):raise ValueError("source not LDraw: "+name)
-                    local.write_bytes(raw);self.fetch_count+=1
-                except urllib.error.HTTPError as e:
-                    if e.code==404:continue
-                    raise
+                proc=subprocess.run(["curl","--silent","--show-error","--fail","--location",
+                     "--max-time","18","--proto","=https","--proto-redir","=https",url],
+                    stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=False)
+                if proc.returncode:
+                    if b"404" in proc.stderr:continue
+                    raise ValueError("unable to fetch "+name+": "+proc.stderr.decode(errors="replace")[:200])
+                raw=proc.stdout
+                if len(raw)>400000:raise ValueError("oversized library source: "+name)
+                if not raw.startswith(b"0 "):raise ValueError("source not LDraw: "+name)
+                local.write_bytes(raw);self.fetch_count+=1
             data=local.read_bytes()
             self.source_hashes[f"{prefix}/{rel}"]=hashlib.sha256(data).hexdigest()
             self.names[name]=local

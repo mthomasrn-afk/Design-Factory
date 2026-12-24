@@ -39,6 +39,18 @@ jobs:
         run: |
           python -m pip freeze
           python -c "import trimesh, fcl, numpy; print('trimesh',trimesh.__version__,'fcl',fcl.__version__,'numpy',numpy.__version__)"
+      - name: Audit exact downloaded wheels and bundled native assets
+        shell: bash
+        run: |
+          python evaluations/df-mesh-01/audit_wheels.py --output "$RUNNER_TEMP/df-mesh-01-wheel-inventory.json"
+      - name: Retain derived binary/license inventory only (do not redistribute wheels)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: df-mesh-01-wheel-inventory-${{ matrix.os }}
+          path: ${{ runner.temp }}/df-mesh-01-wheel-inventory.json
+          retention-days: 7
+          if-no-files-found: warn
 
   d07-consumer:
     needs: native

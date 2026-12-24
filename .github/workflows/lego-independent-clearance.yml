@@ -1,0 +1,40 @@
+name: Independent LEGO clearance regression
+on:
+  push:
+    branches: [eval/lego-independent-clearance]
+    paths: ['.github/workflows/lego-independent-clearance.yml']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Generic existing regressions
+        run: |
+          python3 tools/lego_pipeline/test_pipeline.py
+          python3 tools/lego_pipeline/test_mesh_clearance_d07.py
+      - name: Independent rectangular solid fixtures
+        run: |
+          python3 - <<'PY'
+          def classify(a,b,eps=1e-6):
+              d=[min(x[1],y[1])-max(x[0],y[0]) for x,y in zip(a,b)]
+              if min(d)<-eps:return "clear"
+              if min(d)>eps:return "interference"
+              return "boundary"
+          a=((0,20),(0,20),(0,24))
+          for offset,expected in [(21,"clear"),(20,"boundary"),(19,"interference"),(0,"interference"),(20+1e-7,"boundary")]:
+              b=((offset,offset+20),(0,20),(0,24))
+              assert classify(a,b)==expected
+              print(offset,expected)
+          PY
+      - name: Pinned LeoCAD synthetic render
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends leocad xvfb
+          test "$(dpkg-query -W -f='${Version}' leocad)" = "21.06-1build2"
+          xvfb-run -a leocad --image "$RUNNER_TEMP/synthetic.png" --width 640 --height 480 evaluations/lego-a01/synthetic.ldr
+          test -s "$RUNNER_TEMP/synthetic.png"

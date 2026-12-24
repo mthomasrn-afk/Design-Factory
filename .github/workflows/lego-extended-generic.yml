@@ -1,0 +1,56 @@
+name: Extended generic mesh regression
+on:
+  push:
+    branches: [eval/lego-independent-clearance]
+    paths: ['.github/workflows/lego-extended-generic.yml']
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Extended synthetic surface tests
+        run: |
+          PYTHONPATH=tools/lego_pipeline python3 - <<'PY'
+          from mesh_clearance_d07 import surfaces_cross
+          import math
+          a=((0,0,0),(2,0,0),(0,2,0))
+          b=((.5,.5,-1),(.5,.5,1),(.5,1.5,.5))
+          for angle in (0,.3,1.2,2.7):
+              c,s=math.cos(angle),math.sin(angle)
+              def rot(t):
+                  return tuple((c*x-s*y,s*x+c*y,z) for x,y,z in t)
+              assert surfaces_cross(rot(a),rot(b))
+              assert not surfaces_cross(rot(a),rot(a))
+          print("Rotational invariance PASS")
+          # Polygonal cylinder side surface, independent of any model.
+          ring=[(math.cos(i*math.pi/8),math.sin(i*math.pi/8)) for i in range(16)]
+          faces=[]
+          for i,(x,y) in enumerate(ring):
+              u,v=ring[(i+1)%16]
+              p,q,r,s=(x,y,0),(u,v,0),(u,v,2),(x,y,2)
+              faces.extend([(p,q,r),(p,r,s)])
+          probe=((.5,.13,.37),(1.5,.13,.37),(.5,.19,.8))
+          assert any(surfaces_cross(t,probe) for t in faces)
+          remote=tuple((x+4,y,z) for x,y,z in probe)
+          assert not any(surfaces_cross(t,remote) for t in faces)
+          print("Curved tessellation crossing and remote PASS")
+          # Concave planar L-shaped surface, missing upper right quadrant.
+          faces=[((0,0,0),(2,0,0),(2,1,0)),((0,0,0),(2,1,0),(0,1,0)),((0,1,0),(1,1,0),(1,2,0)),((0,1,0),(1,2,0),(0,2,0))]
+          def probe(x,y):return ((x,y,-1),(x,y,1),(x+.1,y+.1,.5))
+          assert any(surfaces_cross(t,probe(.3,1.4)) for t in faces)
+          assert not any(surfaces_cross(t,probe(1.4,1.4)) for t in faces)
+          print("Concave surface and empty notch PASS")
+          print("LIMIT: surface tests only; containment and solid validity not certified")
+          PY
+      - name: Pinned LeoCAD render
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends leocad xvfb
+          test "$(dpkg-query -W -f='${Version}' leocad)" = "21.06-1build2"
+          xvfb-run -a leocad --image "$RUNNER_TEMP/synthetic.png" --width 640 --height 480 evaluations/lego-a01/synthetic.ldr
+          test -s "$RUNNER_TEMP/synthetic.png"

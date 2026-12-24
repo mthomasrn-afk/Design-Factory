@@ -37,8 +37,19 @@ def run(path):
     if len(tracks_summary)==2:
         a,b=list(tracks_summary.values())
         test('TRACKS_MIRRORED',abs(a['track_plane_z']+b['track_plane_z'])<.01 and abs(a['nominal_center_pitch_ldu']-b['nominal_center_pitch_ldu'])<.01,True)
+    # The Phase 3 chassis is made solely of ordinary bricks and plates.
+    # No axle, axle connector or bearing elements are referenced in the candidate.
+    model=parse(path)
+    refs=Counter(ref for parts in model.values() for ref,_,_ in parts)
+    hard_blocks=[]
+    if refs.get('57519.dat',0)>0 and not any(r not in {'57518.dat','57519.dat','3001.dat','3034.dat',
+           'chassis_base_unverified.ldr','track_left_candidate.ldr','track_right_candidate.ldr','blade_phase2_placeholder.ldr'}
+           for r in refs):
+        hard_blocks.append('MISSING_SPROCKET_AXLE_SUPPORT: no axle/axle-bearing references; wheels are unmounted')
+    if 'blade_phase2_placeholder.ldr' in refs:
+        hard_blocks.append('BLADE_IS_PLACEHOLDER: no position-retaining lift mechanism')
     result={'status':'FAIL' if any(t['result']=='FAIL' for t in tests) else 'CANDIDATE_GEOMETRY_ONLY',
-     'tests':tests,'summary':tracks_summary,'mechanical_qualification':False,'purchase_authorized':False,
+     'tests':tests,'summary':tracks_summary,'mechanical_qualification':False,'purchase_authorized':False,'construction_blocks':hard_blocks,
      'unresolved':['hinge axis geometry','hinge endpoint coincidence','sprocket tooth mesh','volume collision','blade lift','physical load','actual seller-cart cost']}
     print(json.dumps(result,indent=2))
     return 1 if result['status']=='FAIL' else 0

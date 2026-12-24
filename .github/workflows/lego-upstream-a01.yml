@@ -1,0 +1,53 @@
+name: LEGO upstream tools A01 (isolated)
+on:
+  workflow_dispatch:
+  push:
+    branches: [eval/lego-tools-upstream-a01]
+    paths:
+      - '.github/workflows/lego-upstream-a01.yml'
+      - 'evaluations/lego-a01/**'
+permissions:
+  contents: read
+jobs:
+  leocad:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Provision upstream Ubuntu LeoCAD separately
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends leocad xvfb
+          test "$(dpkg-query -W -f='\${Version}' leocad)" = "21.06-1build2"
+          leocad --version
+          dpkg-query -W -f='\${Package} \${Version}\n' leocad
+      - name: Synthetic fixture structural audit and headless LeoCAD render
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lego-a01"
+          python3 evaluations/lego-a01/audit.py evaluations/lego-a01/synthetic.ldr
+          xvfb-run -a leocad --image "$RUNNER_TEMP/lego-a01/synthetic.png" --width 640 --height 480 evaluations/lego-a01/synthetic.ldr
+          test -s "$RUNNER_TEMP/lego-a01/synthetic.png"
+          file "$RUNNER_TEMP/lego-a01/synthetic.png"
+          echo '### LeoCAD A01: synthetic LDraw rendering passed; mechanical validation not implied' >> "$GITHUB_STEP_SUMMARY"
+      - name: Test Phase 3 candidate using exact validated upstream fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --max-time 30 --proto '=https' --proto-redir '=https' -o "$RUNNER_TEMP/lego-a01/phase3.mpd.gz.b64" "https://raw.githubusercontent.com/mthomasrn-afk/Evaluation-Sandbox/391430c58a18b5eee633b8f4b0b05bce5960e18d/evaluations/killdozer/phase3.mpd.gz.b64"
+          python3 evaluations/lego-a01/decode_phase3.py "$RUNNER_TEMP/lego-a01/phase3.mpd.gz.b64" "$RUNNER_TEMP/lego-a01/phase3.mpd"
+          python3 evaluations/lego-a01/audit.py "$RUNNER_TEMP/lego-a01/phase3.mpd"
+          xvfb-run -a leocad --image "$RUNNER_TEMP/lego-a01/phase3.png" --width 640 --height 480 "$RUNNER_TEMP/lego-a01/phase3.mpd"
+          test -s "$RUNNER_TEMP/lego-a01/phase3.png"
+          file "$RUNNER_TEMP/lego-a01/phase3.png"
+          echo '### Phase 3: model parsed/rendered; hinge fit, meshing, price and stability UNQUALIFIED' >> "$GITHUB_STEP_SUMMARY"
+      - name: Probe LPub3D availability (non-qualification)
+        if: always()
+        shell: bash
+        run: |
+          echo '### LPub3D: no binary provisioned in A01; upstream AppImage requires separate release/hash/CLI qualification.' >> "$GITHUB_STEP_SUMMARY"

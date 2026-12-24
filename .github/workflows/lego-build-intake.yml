@@ -18,6 +18,8 @@ jobs:
           persist-credentials: false
       - name: Validate recursive MPD intake and fail-closed policy
         run: python3 tools/lego_pipeline/test_pipeline.py
+      - name: Unit test real LDraw part-axis transforms
+        run: python3 tools/lego_pipeline/test_axis_validator.py
       - name: Intake exact Phase 3 Killdozer candidate
         shell: bash
         run: |
@@ -28,3 +30,16 @@ jobs:
           python3 tools/lego_pipeline/pipeline.py "$RUNNER_TEMP/lego/model.mpd" --out "$RUNNER_TEMP/lego/qualification"
           cat "$RUNNER_TEMP/lego/qualification/SUMMARY.md" >> "$GITHUB_STEP_SUMMARY"
           cat "$RUNNER_TEMP/lego/qualification/qualification.json"
+          python3 evaluations/lego-a01/brick_support_b01.py "$RUNNER_TEMP/lego/model.mpd" "$RUNNER_TEMP/lego/support-study.mpd"
+          set +e
+          python3 tools/lego_pipeline/axis_validator.py "$RUNNER_TEMP/lego/support-study.mpd" --report "$RUNNER_TEMP/lego/axis-report.json"
+          rc=$?
+          set -e
+          cat "$RUNNER_TEMP/lego/axis-report.json"
+          # The provisional model is expected to FAIL axle alignment.
+          # A surprising pass means our negative regression needs review.
+          if [[ "$rc" -ne 3 ]]; then
+            echo "Unexpected support-study result: exit $rc (expected 3)" >&2
+            exit 1
+          fi
+          echo "### Support study: axis alignment FAIL, correctly identified; design NOT CONSTRUCTION-READY" >> "$GITHUB_STEP_SUMMARY"

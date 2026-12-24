@@ -41,7 +41,7 @@ jobs:
           python3 tools/lego_pipeline/source_geometry_d07.py \
             --source-dir "$RUNNER_TEMP/lego/official" \
             --report "$RUNNER_TEMP/lego/official-geometry-d07.json"
-          echo "### D07: official 57519 has two interleaved ten-position tooth sets. D06 single-row phase does NOT qualify 3D mesh." >> "$GITHUB_STEP_SUMMARY"
+          echo "### D07: official 57519 has ten angular tooth stations, each represented by two mirrored subparts. D06 does NOT qualify 3D mesh." >> "$GITHUB_STEP_SUMMARY"
       - name: Intake exact Phase 3 Killdozer candidate
         shell: bash
         run: |

@@ -24,6 +24,8 @@ jobs:
         run: python3 tools/lego_pipeline/test_bearing_validator.py
       - name: Regression test tread feature closure
         run: python3 tools/lego_pipeline/test_track_hinge_validator.py
+      - name: Test hinge-constrained 34-link loop generator
+        run: python3 evaluations/lego-a01/test_rebuild_track_d05.py
       - name: Intake exact Phase 3 Killdozer candidate
         shell: bash
         run: |
@@ -77,6 +79,12 @@ jobs:
             exit 1
           fi
           echo "### D04: candidate tread hinge feature test correctly FAILS; do not assume 32-LDU nominal centers imply joined links." >> "$GITHUB_STEP_SUMMARY"
+          python3 evaluations/lego-a01/rebuild_track_d05.py "$RUNNER_TEMP/lego/b03-bearing-centered.mpd" "$RUNNER_TEMP/lego/d05-loop-candidate.mpd"
+          python3 tools/lego_pipeline/track_hinge_validator.py "$RUNNER_TEMP/lego/d05-loop-candidate.mpd" --report "$RUNNER_TEMP/lego/d05-hinge-report.json"
+          python3 tools/lego_pipeline/axis_validator.py "$RUNNER_TEMP/lego/d05-loop-candidate.mpd" --report "$RUNNER_TEMP/lego/d05-axles.json"
+          python3 tools/lego_pipeline/bearing_validator.py "$RUNNER_TEMP/lego/d05-loop-candidate.mpd" --report "$RUNNER_TEMP/lego/d05-bearings.json"
+          python3 tools/lego_pipeline/pipeline.py "$RUNNER_TEMP/lego/d05-loop-candidate.mpd" --out "$RUNNER_TEMP/lego/d05-intake"
+          echo "### D05: exact feature-closed 34-link candidate, but wheel tooth engagement/collision UNVERIFIED" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Retain exact candidate and geometry evidence
         if: always()

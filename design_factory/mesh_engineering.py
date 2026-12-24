@@ -43,10 +43,17 @@ def _mesh(item, root):
         raise ValueError("non-finite or malformed mesh")
     tf = _rigid(item.get("transform", np.eye(4).tolist()))
     mesh = obj.copy()
+    source_vertex_count = len(mesh.vertices)
+    # STL commonly duplicates each triangle's vertices. Exact-coordinate welding
+    # is tracked as a topology normalization, not silent geometry repair.
+    mesh.merge_vertices()
+    welded_vertices = source_vertex_count - len(mesh.vertices)
     mesh.apply_transform(tf)
     areas = mesh.area_faces
     integrity = {
         "vertices": int(len(mesh.vertices)),
+        "source_vertices_before_weld": int(source_vertex_count),
+        "duplicate_vertices_welded": int(welded_vertices),
         "faces": int(len(mesh.faces)),
         "watertight": bool(mesh.is_watertight),
         "winding_consistent": bool(mesh.is_winding_consistent),

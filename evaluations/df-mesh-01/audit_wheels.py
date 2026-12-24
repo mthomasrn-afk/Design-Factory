@@ -11,7 +11,7 @@ import sys
 import tempfile
 import zipfile
 
-DIRECT = ("numpy==2.3.5", "trimesh==5.2.6", "python-fcl==0.7.0.11", "scipy==1.16.3")
+DIRECT = ("numpy==2.3.5", "trimesh==5.2.6", "python-fcl==0.7.0.11", "scipy==1.16.3", "Cython==3.3.2")
 
 
 def main():

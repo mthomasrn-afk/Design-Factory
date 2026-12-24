@@ -43,3 +43,6 @@ jobs:
             exit 1
           fi
           echo "### Support study: axis alignment FAIL, correctly identified; design NOT CONSTRUCTION-READY" >> "$GITHUB_STEP_SUMMARY"
+          python3 evaluations/lego-a01/align_axles_b02.py "$RUNNER_TEMP/lego/support-study.mpd" "$RUNNER_TEMP/lego/axes-aligned.mpd"
+          python3 tools/lego_pipeline/axis_validator.py "$RUNNER_TEMP/lego/axes-aligned.mpd" --report "$RUNNER_TEMP/lego/axes-aligned-report.json"
+          echo "### B02: all four axle centerlines aligned; bearing connections and track meshing remain UNVERIFIED" >> "$GITHUB_STEP_SUMMARY"

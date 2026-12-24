@@ -22,9 +22,9 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends leocad xvfb
-          test "$(dpkg-query -W -f='\${Version}' leocad)" = "21.06-1build2"
+          test "$(dpkg-query -W -f='${Version}' leocad)" = "21.06-1build2"
           leocad --version
-          dpkg-query -W -f='\${Package} \${Version}\n' leocad
+          dpkg-query -W -f='${Package} ${Version}\n' leocad
       - name: Synthetic fixture structural audit and headless LeoCAD render
         shell: bash
         run: |

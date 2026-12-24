@@ -42,6 +42,7 @@ jobs:
           curl --fail --location --max-time 30 --proto '=https' --proto-redir '=https' -o "$RUNNER_TEMP/lego-a01/phase3.mpd.gz.b64" "https://raw.githubusercontent.com/mthomasrn-afk/Evaluation-Sandbox/391430c58a18b5eee633b8f4b0b05bce5960e18d/evaluations/killdozer/phase3.mpd.gz.b64"
           python3 evaluations/lego-a01/decode_phase3.py "$RUNNER_TEMP/lego-a01/phase3.mpd.gz.b64" "$RUNNER_TEMP/lego-a01/phase3.mpd"
           python3 evaluations/lego-a01/audit.py "$RUNNER_TEMP/lego-a01/phase3.mpd"
+          python3 evaluations/lego-a01/track_a02.py "$RUNNER_TEMP/lego-a01/phase3.mpd"
           xvfb-run -a leocad --image "$RUNNER_TEMP/lego-a01/phase3.png" --width 640 --height 480 "$RUNNER_TEMP/lego-a01/phase3.mpd"
           test -s "$RUNNER_TEMP/lego-a01/phase3.png"
           file "$RUNNER_TEMP/lego-a01/phase3.png"

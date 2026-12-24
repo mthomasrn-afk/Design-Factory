@@ -26,6 +26,8 @@ jobs:
         run: python3 tools/lego_pipeline/test_track_hinge_validator.py
       - name: Test hinge-constrained 34-link loop generator
         run: python3 evaluations/lego-a01/test_rebuild_track_d05.py
+      - name: Test sprocket phase proxy with wrong-phase regression
+        run: python3 evaluations/lego-a01/test_phase_d06.py
       - name: Intake exact Phase 3 Killdozer candidate
         shell: bash
         run: |
@@ -85,6 +87,20 @@ jobs:
           python3 tools/lego_pipeline/bearing_validator.py "$RUNNER_TEMP/lego/d05-loop-candidate.mpd" --report "$RUNNER_TEMP/lego/d05-bearings.json"
           python3 tools/lego_pipeline/pipeline.py "$RUNNER_TEMP/lego/d05-loop-candidate.mpd" --out "$RUNNER_TEMP/lego/d05-intake"
           echo "### D05: exact feature-closed 34-link candidate, but wheel tooth engagement/collision UNVERIFIED" >> "$GITHUB_STEP_SUMMARY"
+          set +e
+          python3 tools/lego_pipeline/sprocket_phase_d06.py "$RUNNER_TEMP/lego/d05-loop-candidate.mpd" --report "$RUNNER_TEMP/lego/d05-phase-failure.json"
+          old_phase=$?
+          set -e
+          if [[ "$old_phase" -ne 3 ]]; then
+            echo "D05 wrong phase should fail; exit $old_phase" >&2
+            exit 1
+          fi
+          python3 evaluations/lego-a01/phase_sprockets_d06.py "$RUNNER_TEMP/lego/d05-loop-candidate.mpd" "$RUNNER_TEMP/lego/d06-phase-candidate.mpd"
+          python3 tools/lego_pipeline/sprocket_phase_d06.py "$RUNNER_TEMP/lego/d06-phase-candidate.mpd" --report "$RUNNER_TEMP/lego/d06-phase.json"
+          python3 tools/lego_pipeline/track_hinge_validator.py "$RUNNER_TEMP/lego/d06-phase-candidate.mpd" --report "$RUNNER_TEMP/lego/d06-hinges.json"
+          python3 tools/lego_pipeline/axis_validator.py "$RUNNER_TEMP/lego/d06-phase-candidate.mpd" --report "$RUNNER_TEMP/lego/d06-axles.json"
+          python3 tools/lego_pipeline/bearing_validator.py "$RUNNER_TEMP/lego/d06-phase-candidate.mpd" --report "$RUNNER_TEMP/lego/d06-bearings.json"
+          echo "### D06: tooth angular phase proxy passed after correction; full mesh/collision UNVERIFIED" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Retain exact candidate and geometry evidence
         if: always()

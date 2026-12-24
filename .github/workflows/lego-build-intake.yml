@@ -20,6 +20,8 @@ jobs:
         run: python3 tools/lego_pipeline/test_pipeline.py
       - name: Unit test real LDraw part-axis transforms
         run: python3 tools/lego_pipeline/test_axis_validator.py
+      - name: Unit test bearing hole frame offsets
+        run: python3 tools/lego_pipeline/test_bearing_validator.py
       - name: Intake exact Phase 3 Killdozer candidate
         shell: bash
         run: |
@@ -46,6 +48,19 @@ jobs:
           python3 evaluations/lego-a01/align_axles_b02.py "$RUNNER_TEMP/lego/support-study.mpd" "$RUNNER_TEMP/lego/axes-aligned.mpd"
           python3 tools/lego_pipeline/axis_validator.py "$RUNNER_TEMP/lego/axes-aligned.mpd" --report "$RUNNER_TEMP/lego/axes-aligned-report.json"
           echo "### B02: all four axle centerlines aligned; bearing connections and track meshing remain UNVERIFIED" >> "$GITHUB_STEP_SUMMARY"
+          set +e
+          python3 tools/lego_pipeline/bearing_validator.py "$RUNNER_TEMP/lego/axes-aligned.mpd" --report "$RUNNER_TEMP/lego/b02-bearing-failure.json"
+          bearing_rc=$?
+          set -e
+          if [[ "$bearing_rc" -ne 3 ]]; then
+            echo "B02 must fail bearing check; got exit $bearing_rc" >&2
+            exit 1
+          fi
+          python3 evaluations/lego-a01/align_bearings_b03.py "$RUNNER_TEMP/lego/axes-aligned.mpd" "$RUNNER_TEMP/lego/b03-bearing-centered.mpd"
+          python3 tools/lego_pipeline/axis_validator.py "$RUNNER_TEMP/lego/b03-bearing-centered.mpd" --report "$RUNNER_TEMP/lego/b03-axles.json"
+          python3 tools/lego_pipeline/bearing_validator.py "$RUNNER_TEMP/lego/b03-bearing-centered.mpd" --report "$RUNNER_TEMP/lego/b03-bearings.json"
+          python3 tools/lego_pipeline/pipeline.py "$RUNNER_TEMP/lego/b03-bearing-centered.mpd" --out "$RUNNER_TEMP/lego/b03-intake"
+          echo "### B03: bearing-axis geometry passed; actual connections/collisions/track engagement remain UNVERIFIED" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Retain exact candidate and geometry evidence
         if: always()

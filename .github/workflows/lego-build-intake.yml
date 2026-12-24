@@ -28,6 +28,8 @@ jobs:
         run: python3 evaluations/lego-a01/test_rebuild_track_d05.py
       - name: Test sprocket phase proxy with wrong-phase regression
         run: python3 evaluations/lego-a01/test_phase_d06.py
+      - name: Regression test 3D surface intersection math
+        run: python3 tools/lego_pipeline/test_mesh_clearance_d07.py
       - name: Check official LDraw tooth geometry and freeze source identity
         shell: bash
         run: |
@@ -115,6 +117,11 @@ jobs:
           python3 tools/lego_pipeline/axis_validator.py "$RUNNER_TEMP/lego/d06-phase-candidate.mpd" --report "$RUNNER_TEMP/lego/d06-axles.json"
           python3 tools/lego_pipeline/bearing_validator.py "$RUNNER_TEMP/lego/d06-phase-candidate.mpd" --report "$RUNNER_TEMP/lego/d06-bearings.json"
           echo "### D06: tooth angular phase proxy passed after correction; full mesh/collision UNVERIFIED" >> "$GITHUB_STEP_SUMMARY"
+          timeout 150s python3 tools/lego_pipeline/mesh_clearance_d07.py \
+            "$RUNNER_TEMP/lego/d06-phase-candidate.mpd" \
+            --source-dir "$RUNNER_TEMP/lego/official" \
+            --report "$RUNNER_TEMP/lego/d07-surface-probe.json"
+          echo "### D07: sampled official 3D surface intersection; full solid/movement acceptance UNVERIFIED" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Retain exact candidate and geometry evidence
         if: always()

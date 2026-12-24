@@ -23,7 +23,7 @@ jobs:
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends leocad xvfb
           test "$(dpkg-query -W -f='${Version}' leocad)" = "21.06-1build2"
-          leocad --version
+          xvfb-run -a leocad --version
           dpkg-query -W -f='${Package} ${Version}\n' leocad
       - name: Synthetic fixture structural audit and headless LeoCAD render
         shell: bash

@@ -13,7 +13,6 @@ import struct
 
 from .contracts import (CAD,SCENE,REGISTRY,JobError,bounded,json_load,local_artifact,read_root,require,sha,
                         validate_concept,validate_task,write_json)
-from .execution import run
 from .oracle import mesh_checks,supporting_files
 from .stock_contract import DESCRIPTOR as STOCK, OP as STOCK_OP, validate_task_v2
 from .stock_oracle import verify_exchange
@@ -50,6 +49,7 @@ for role,(_,media,unit) in (practical.V5_ROLES | angled.V7_ROLES).items():
     UNITS.setdefault(role,unit)
 
 def execute(argv,work,limits,records,*,scratch_mib=0):
+    from .execution import run
     info=run(argv,work,limits,scratch_mib=scratch_mib)
     records.append(info)
     if info["timed_out"]:
@@ -387,6 +387,9 @@ def main():
     parser.add_argument("--version",action="version",version="design-factory 0.10.0")
     p=parser.add_subparsers(dest="cmd",required=True)
     p.add_parser("capabilities")
+    mesh=p.add_parser("mesh",help="bounded static mesh pairwise clearance assessment (optional pinned backend)")
+    mesh.add_argument("--input",required=True)
+    mesh.add_argument("--output",required=True)
     r=p.add_parser("run")
     for name in ("task","input-root","output-root","approved-concept"):
         r.add_argument("--"+name,required=True)
@@ -394,10 +397,17 @@ def main():
         r.add_argument("--"+name)
     r.add_argument("--approved-stock-source",action="append",default=[])
     a=parser.parse_args()
+    if a.cmd=="mesh":
+        try:
+            from .mesh_engineering import main as mesh_main
+        except ImportError:
+            print(json.dumps({"status":"blocked","code":"MISSING_MESH_DEPENDENCIES"}),file=sys.stderr)
+            return 6
+        return mesh_main(a.input,a.output)
     if a.cmd=="capabilities":
         from .optimization.report import ROLES as STOCK_OPTIMIZATION_ROLES
         print(json.dumps({**REGISTRY,STOCK_OP:STOCK.assets,STOCK_SCENE_OP:STOCK_SCENE.assets,JOINERY_OP:{r:x[0] for r,x in JOINERY_ROLES.items()},JOINERY_SCENE_OP:JOINERY_SCENE_OUTPUTS,
-            STOCK_OPTIMIZATION_OP:{r:z[0] for r,z in STOCK_OPTIMIZATION_ROLES.items()},**{
+            "mesh.assess":{"mesh-report":"report.json"}, STOCK_OPTIMIZATION_OP:{r:z[0] for r,z in STOCK_OPTIMIZATION_ROLES.items()},**{
             op:{r:row[0] for r,row in wire.ROLES[v].items()} for wire in (practical,angled,profile) for v,op in wire.OPS.items()}},sort_keys=True))
         return 0
     result={"schema_version":1,"task_id":None,"operation":None,"status":"failed","code":"UNPROVEN",

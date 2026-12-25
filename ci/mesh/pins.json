@@ -1,0 +1,56 @@
+[
+  {
+    "bytes": 3482201,
+    "filename": "cython-3.3.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "835fb36d75736f24792e4c056772dd920b037f0015cf7a618badcc1c8f52816c",
+    "upstream_url": "https://files.pythonhosted.org/packages/fc/c2/097ed36b207497e0a870faae403bc7741433ee8fff027e1bd57f7a921f7c/cython-3.3.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+    "bytes": 2864994,
+    "filename": "cython-3.3.2-cp311-cp311-win_amd64.whl",
+    "sha256": "b553d3ad24c9fdb5f62c0d34eb4224bf0c7e349ce76b48a8295e6e6b1ffaeac2",
+    "upstream_url": "https://files.pythonhosted.org/packages/65/b5/ff98e8f2ce560a51ae11fd777f858e1f7db10e1b99fd72e573409f7f312b/cython-3.3.2-cp311-cp311-win_amd64.whl"
+  },
+  {
+    "bytes": 16897903,
+    "filename": "numpy-2.3.5-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "8cba086a43d54ca804ce711b2a940b16e452807acebe7852ff327f1ecd49b0d4",
+    "upstream_url": "https://files.pythonhosted.org/packages/65/fb/2b23769462b34398d9326081fad5655198fcf18966fcb1f1e49db44fbf31/numpy-2.3.5-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+    "bytes": 13078442,
+    "filename": "numpy-2.3.5-cp311-cp311-win_amd64.whl",
+    "sha256": "a414504bef8945eae5f2d7cb7be2d4af77c5d1cb5e20b296c2c25b61dff2900c",
+    "upstream_url": "https://files.pythonhosted.org/packages/aa/44/9fe81ae1dcc29c531843852e2874080dc441338574ccc4306b39e2ff6e59/numpy-2.3.5-cp311-cp311-win_amd64.whl"
+  },
+  {
+    "bytes": 4666250,
+    "filename": "python_fcl-0.7.0.11-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "08196821a2d903d389eb69ced3de4cc0352ed926074909bcff17d20256752d38",
+    "upstream_url": "https://files.pythonhosted.org/packages/99/3a/38ece5c5e171e82601b98a2a728592fd906e007068070395d734d3d45744/python_fcl-0.7.0.11-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+    "bytes": 1097590,
+    "filename": "python_fcl-0.7.0.11-cp311-cp311-win_amd64.whl",
+    "sha256": "131f6b0621fe0a57735ec5318f7e4aa705299c568aed48ff3bb1030ffd824cd3",
+    "upstream_url": "https://files.pythonhosted.org/packages/d8/52/8a639d5b8650f0e88fdd296cd7e49064ea18800c3f6e99f4b02ed81591d2/python_fcl-0.7.0.11-cp311-cp311-win_amd64.whl"
+  },
+  {
+    "bytes": 35899798,
+    "filename": "scipy-1.16.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "0151a0749efeaaab78711c78422d413c583b8cdd2011a3c1d6c794938ee9fdb2",
+    "upstream_url": "https://files.pythonhosted.org/packages/ca/6e/8942461cf2636cdae083e3eb72622a7fbbfa5cf559c7d13ab250a5dbdc01/scipy-1.16.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+  },
+  {
+    "bytes": 38722107,
+    "filename": "scipy-1.16.3-cp311-cp311-win_amd64.whl",
+    "sha256": "53c3844d527213631e886621df5695d35e4f6a75f620dca412bcd292f6b87d78",
+    "upstream_url": "https://files.pythonhosted.org/packages/f1/d0/22ec7036ba0b0a35bccb7f25ab407382ed34af0b111475eb301c16f8a2e5/scipy-1.16.3-cp311-cp311-win_amd64.whl"
+  },
+  {
+    "bytes": 761788,
+    "filename": "trimesh-5.2.6-py3-none-any.whl",
+    "sha256": "157a7a72b69928e3664e308635e9ab70cd494fa49d6dbaab8882b6d1e65a7ae4",
+    "upstream_url": "https://files.pythonhosted.org/packages/4f/08/d04a8366644150f260ff231ee56d944cfdb14fd142590f122e857d5e915d/trimesh-5.2.6-py3-none-any.whl"
+  }
+]

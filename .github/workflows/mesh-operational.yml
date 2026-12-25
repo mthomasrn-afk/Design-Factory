@@ -1,0 +1,67 @@
+name: Native generic mesh operational qualification
+on:
+  push:
+    branches: [eval/df-mesh-a04-op]
+    paths: ['design_factory/mesh_engineering.py','design_factory/__main__.py','ci/mesh/**','evaluations/df-mesh-op/**','.github/workflows/mesh-operational.yml','docs/mesh-assessment-contract.md']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.repository == 'mthomasrn-afk/Design-Factory' && github.event.repository.private == false
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            python: '3.11.14'
+          - runner: windows-2022
+            python: '3.11.9'
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: ${{ matrix.python }}
+          architecture: x64
+      - name: No-mesh-dependency discovery and unrelated CLI
+        shell: pwsh
+        run: |
+          python -c "import importlib.util; assert all(importlib.util.find_spec(x) is None for x in ('trimesh','fcl'))"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B -m design_factory --version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B -m design_factory capabilities
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Relevant Linux foundation regression
+        if: runner.os == 'Linux'
+        run: python -B -m unittest tests.test_foundation -v
+      - name: Provision exact wheel constituents in fresh environment
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force mesh-evidence | Out-Null
+          python -B ci/mesh/provision.py --public-content-witness --venv mesh-venv --receipt mesh-evidence/provision.json
+          exit $LASTEXITCODE
+      - name: Actual Factory CLI synthetic matrix and consumer
+        shell: pwsh
+        run: |
+          $py = if ($IsWindows) { "mesh-venv/Scripts/python.exe" } else { "mesh-venv/bin/python" }
+          & $py -B evaluations/df-mesh-op/qualify.py --evidence mesh-evidence
+          exit $LASTEXITCODE
+      - name: Reuse prior focused regression
+        shell: pwsh
+        run: |
+          $py = if ($IsWindows) { "mesh-venv/Scripts/python.exe" } else { "mesh-venv/bin/python" }
+          $env:PYTHONPATH = (Get-Location).Path
+          & $py -B evaluations/df-mesh-op/prior_test.py
+          exit $LASTEXITCODE
+      - name: Return only compact generic test receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mesh-op-${{ matrix.runner }}
+          path: mesh-evidence/
+          retention-days: 2
+          if-no-files-found: warn

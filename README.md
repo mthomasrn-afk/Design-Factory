@@ -4,6 +4,22 @@ For rectangular cutting plans, see [stock optimization v11](docs/stock-optimizat
 
 Run two explicit native tools from an agent-neutral Python CLI. FreeCAD produces an editable five-part table, STEP, a millimetre mesh, BOM, dimensioned SVG and provisional concept preview. Blender turns the verified mesh into an editable scene, CPU-rendered PNG and camera/light settings. It does not replace authoritative CAD. All included samples are synthetic and non-load-rated. Not for fabrication, structural evaluation, public uploads of personal files or untrusted CAD/scripts.
 
+## Admitted standalone dependency distributions
+
+The [accepted dependency licensing policy](docs/Factory_Dependency_Licensing_Policy_Amendment.md) and [DF-MESH-01-R1 A02 distribution admission](docs/DF-MESH-01-R1_A02_Distribution_Admission.md) govern these separately usable distributions. A02 admits the administrative register and legal companions, not dependency payloads or new runtime capabilities. The linked admission is the authoritative inventory of exact filenames, platform/ABI, byte counts, SHA-256 pins, acquisition URLs and controlling licensing companion identities.
+
+| Product | Accepted distribution/acquisition disposition (Windows and Linux x64, CPython 3.11) |
+| --- | --- |
+| Trimesh 5.2.6 (projected wheel `1dfmeshreview`) | Exact notice distribution retained privately; owner-host candidate, not published. Resource exclusions remain applicable. |
+| Cython 3.3.2 | Exact platform-specific wheels in complete notice distribution retained privately; owner-host candidates, not published. |
+| python-fcl 0.7.0.11 | PASS-UPSTREAM: exact publisher wheel only; no owner mirror. |
+| NumPy 2.3.5 | PASS-UPSTREAM: exact publisher wheel only; no owner mirror or separate proprietary-runtime redistribution. |
+| SciPy 1.16.3 | PASS-UPSTREAM: exact publisher wheel only; no owner mirror. |
+
+Verify exact publisher, name, size, SHA-256 and ABI against the register before acquisition; fail closed without automatic substitutions. Preserve all notice, source, relinking, privacy and eligibility holds. Full legal companions and accepted register are retained privately; their content identities are in the linked admission. Optional mise 2026.12.13 remains direct hash-pinned publisher acquisition only (owner-host redistribution HOLD); ScanCode remains an Evaluation Lab instrument, not a Factory dependency.
+
+Existing standalone installation/import/pip-check evidence is bounded to the accepted distributions; it does not establish integrated runtime, numerical, mechanical, consumer, complete offline or local-host qualification. The existing Design Factory CLI capability catalog (`python3 -B -m design_factory capabilities`), dependency provisioning and supported runtime routes remain unchanged; these entries are not callable Factory operations. Factory Contract Standard v1.0.0 is unchanged.
+
 ### Reproduce on Linux
 Preferred synthetic qualification: Ubuntu 24.04 x64, FreeCAD 26.3.0 and Blender 4.5.17 LTS, qualified on GitHub-hosted runners. Exact SHA-256-pinned upstream provisioning and native test commands are in `.github/workflows/modern.yml`. The accepted 0.1.1 baseline also passed the pinned workflow in the public repository. The B-01 stock assembly operation passed bounded independent engineering review and hosted synthetic qualification; no physical or local-host acceptance is implied.
 

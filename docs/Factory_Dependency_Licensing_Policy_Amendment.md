@@ -1,0 +1,14 @@
+# Factory Dependency Licensing Policy Amendment
+**Status:** proposed for owner acceptance; policy decision authorized in DF-MESH-01-R1-L08, not production admission.
+
+**Scope:** Software Factory and Design Factory. The frozen Factory Contract Standard v1.0.0 is unchanged.
+
+1. Prefer maintained open-source dependencies when they satisfy reliability, portability, availability and cost requirements. Proprietary or source-unavailable licensing alone is not a rejection criterion.
+2. Separate **use eligibility** from **redistribution eligibility**. License grants, exact artifact scope, host prerequisites, third-party dependencies, required notices and corresponding-source/relink obligations must be established independently. Do not assume a publisher's distribution grant transfers downstream.
+3. Owner-controlled hosting is preferred where lawful. Host only exact accepted artifacts with all accompanying legal requirements and privacy clearance; do not mirror a binary merely because it is publicly downloadable. Preserve original notices, copyright, source offers and modifications where required; self-host source where lawful and practically necessary, otherwise provide license-compliant exact recipient access.
+4. If owner-hosted redistribution is unavailable or unverified, authorized upstream acquisition is acceptable. Pin publisher, exact release, artifact filename, architecture/ABI, SHA-256 and byte count. Verify the exact download and fail closed on mismatch; retain an authorized private cache when permitted. No public re-hosting or automatic substitution. Document external availability, license/usage conditions, and any unavailable offline recovery.
+5. No recurring licensing costs, paid subscriptions or paid dependency services without explicit owner approval. Distinguish distribution fees, user prerequisites, separate license acceptance and execution costs.
+6. Keep independently usable products and native Windows/Linux qualification boundaries intact. All legal, privacy and integrity holds remain until specifically resolved. A policy amendment is not a license exception, functional qualification, production merge, or publication approval.
+7. Classify each proposed distribution as PASS (owner-hosting compliant), PASS-UPSTREAM (verified upstream acquisition; owner hosting not cleared), CONDITIONAL (specific actionable residual obligation), BLOCKED (material conflict), or EXCLUDED (unneeded). Record exact identities, evidence, notice/source and dependency bindings, disposition, retention purpose and recovery lane. Preserve prior accepted evidence and avoid unnecessary reconstruction.
+
+**Precedence:** this general amendment supersedes older blanket open-source-only dependency criteria. Any explicit stricter campaign-specific requirement remains controlling within that campaign unless amended by the owner. No change to the Factory Contract Standard schemas and no production repository modification.
